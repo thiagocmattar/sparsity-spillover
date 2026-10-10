@@ -5,6 +5,10 @@ Compact current state; full history belongs to numbered runs and analyses.
 
 ## Current status
 
+[Run070](../runs/070-2026-10-10-pythia14m-t2-p0-p2-rebuttal/README.md)
+has approved 14M T2/P0 and T2/P2 five-kappa sweeps with final latency benchmarks.
+Implementation and local verification are complete; launch approval is pending.
+
 [Analysis043](../analyses/043-2026-10-09-global-tile-head-frontier/README.md)
 consolidates 87 retained 14M execution points, common latency decomposition and
 Ph versus Ph+head global OL1 geometry. No head point extends the observed
