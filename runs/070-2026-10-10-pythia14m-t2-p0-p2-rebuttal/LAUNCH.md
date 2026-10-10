@@ -1,6 +1,8 @@
 # Run070 launch proposal
 
-Status: design approved; launch approval pending. No cloud resources were created.
+Status: design and A100 launch approved. The user said "Go with A100" after
+reviewing the implemented run and the live cheaper-GPU comparison. This replaces
+the H100 proposal within the same USD100 ceiling and 2h/3h creation-time limits.
 The approved scientific contract is in [README.md](README.md) and
 [config.yaml](config.yaml). Approval is explicit user confirmation, not a config flag.
 
@@ -40,19 +42,19 @@ the approved cloud preflights. No local test is presented as a GPU benchmark.
 
 ## Resource definition and live quote
 
-Source: [live catalog/inventory](prelaunch/live-catalog-final.json), RunPod MCP
-`get_gpu_type` for POD with CUDA floor12.8,8/2 H100s and1 RTX5090.
+Source: [A100 live catalog/inventory](prelaunch/live-catalog-a100.json), RunPod MCP
+`get_gpu_type` for POD with CUDA floor 12.8, 8/2 A100s and 1 RTX5090.
 
 | Role/name | Cloud | GPUs | Live GPU hourly rate | Maximum lease | Disk / workspace |
 |---|---|---|---:|---:|---|
-| training-a / run070-training-a-001 | Secure |8 H100 SXM80GB |USD31.92/h |2h from creation |50GB /80GB |
-| training-b / run070-training-b-001 | Secure |2 H100 SXM80GB |USD7.98/h |2h from creation |50GB /80GB |
+| training-a / run070-training-a-001 | Secure |8 A100 SXM80GB |USD14.32/h |2h from creation |50GB /80GB |
+| training-b / run070-training-b-001 | Secure |2 A100 SXM80GB |USD3.58/h |2h from creation |50GB /80GB |
 | latency / run070-latency-001 | Community |1 RTX5090 32GB |USD.69/h |3h from creation |50GB /40GB |
 
-H100 is USD3.99/GPU-hour. The8-card read has LOW availability in EUR-NO-2;
-the2-card read has HIGH aggregate availability across its listed data centers.
-Use EUR-NO-2 for training-a and another listed placement for training-b to
-avoid competing for the same8-card host. RTX5090 Community availability is
+A100 SXM is USD1.79/GPU-hour. The 8-card read has LOW availability in US-MD-1;
+the 2-card read has MEDIUM aggregate availability across EUR-IS-1, US-KS-2,
+US-MD-1 and US-WA-1. Use US-MD-1 for training-a and EUR-IS-1 for training-b
+to avoid competing for the same 8-card host. RTX5090 Community availability is
 LOW. Its read does not identify a data center; use flexible placement with
 direct SSH and a public IP. Refresh price/stock before creation. Do not exceed
 the quoted GPU rates or create replacement/additional Pods without recording
@@ -80,21 +82,22 @@ reserved61,412,999,168 bytes (57.20GiB) on H100s with85,017,493,504 bytes
 capacity (79.18GiB), so production does not fit locally. Local CPU checks are
 appropriate for implementation mechanics, not this training workload.
 
-Run058 P2's two representative medians are3.471902/3.476091 seconds/update,
-five timed updates per threshold after warmup. Individual timed boundaries
-range3.467538--3.485784s. Full validation took.409906/.417990s; activation and
-logical diagnostics took1.883071--1.928863s and6.703704--6.755884s; model
-serialization took.087585--.108078s. 712 updates project41.20--41.25 minutes
-of training per P2 worker. P0 and the other thresholds are unmeasured here;
-use the same conservative planning rate until their actual preflights.
-Eight-way host/storage contention also remains to be measured.
+Related Run009 A100 80GB h-only OL1 production sustained approximately
+360k--370k input tokens/s. The approved 1,493,172,224 input tokens project
+67.26--69.13 minutes of training per worker at those rates. Its synthetic
+MB32/GAS32/T2048 preflight also allocated 54,945,782,272 bytes (51.18GiB) and
+reserved 61,152,952,320 bytes (56.95GiB). These support 80GB fit and planning,
+but are a different h-only topology/pressure workload, not an exact T2/P2
+A100 calibration. Exact P0/P2 and eight-way contention remain unknown until
+the ten real-data production preflights. The matched Run058 H100 preflights
+remain useful for artifact/diagnostic scope, not A100 throughput estimates.
 
-Expected end-to-end ETC:100--150 minutes, including provisioning/setup,
+Expected end-to-end ETC:120--175 minutes, including provisioning/setup,
 parallel cache/source upload, simultaneous training, ten-condition retrieval,
 paired RTX5090 qualification/timing, local hash/scientific verification and
-report/PDF QA. Training Pods are expected to live about65--90 minutes;
+report/PDF QA. Training Pods are expected to live about90--110 minutes;
 the separate latency Pod overlaps setup/training and is expected to finish
-in about90--150 minutes. Run059 warm two-checkpoint leaves took99--168s;
+in about120--175 minutes. Run059 warm two-checkpoint leaves took99--168s;
 this run has additional references and controls, so plan150--270s per leaf
 plus cold setup/precompilation and five excluded smokes. These expanded-leaf
 times are estimates, not measurements. Calibrate and refresh ETC at runtime.
@@ -109,9 +112,9 @@ under/workspace; runtime/compiler/source acceleration copies may live under/tmp.
 
 ## Billable envelope
 
-Ten H100s totalUSD39.90/hour; with RTX5090, peak GPU rateUSD40.59/hour.
+Ten A100s total USD17.90/hour; with RTX5090, peak GPU rate USD18.59/hour.
 Creation-time ceilings give maximum GPU cost:
-`10 * 3.99 * 2 + .69 * 3 = USD81.87`.
+`10 * 1.79 * 2 + .69 * 3 = USD37.87`.
 
 Official [Pod pricing](https://docs.runpod.io/pods/pricing) quotes running
 container/workspace storage atUSD.10/GB/month, stopped workspace atUSD.20,
@@ -121,12 +124,13 @@ of stopped200GB workspace would add aboutUSD.11. Storage billing conventions
 and posted GPU buckets are reconciled from the final ledger rather than
 treating this estimate as an invoice.
 
-Expected total:approximatelyUSD45--65, conditional on normal setup/transfer.
+Expected total: approximately USD28--36, conditional on normal setup/transfer.
 Proposed aggregate ceiling:USD100, covering preflights, training, benchmarking,
 storage and retrieval. No unbounded retry or alternative-GPU spending is
-authorized by this proposal. H100 is selected using measured matched workload
-evidence and current10-worker capacity; there is no measured evidence here
-that a more expensive GPU would shorten this exact workload's total ETC.
+authorized by this proposal. A100 is the user's selected cost/speed compromise,
+supported by related production evidence, 80GB memory and current 8/2 capacity.
+The unchanged preflight median limit of 6.8s/update and absolute lease projection
+still prevent starting production on an unsuitable slow placement.
 
 Each lease gets an identity-scoped hidden workstation provider-stop guard
 and a credential-free remote workload deadline. Stop preserves workspace for
@@ -165,9 +169,10 @@ inspect compiler activity before declaring a stale scientific process.
 Latency leaves have600-second timeouts and reserve300s for retrieval; warm
 leaf timing/coverage is fixed and is not tuned after results are seen.
 
-## Approval requested
+## Authorization
 
-Approve the three-Pod definition above,100--150-minute projected ETC,
-creation-time2h/3h backstops,USD100 aggregate ceiling, confirmed artifact
-inventory, monitoring and verified teardown. This is the repository-required
-launch confirmation; the earlier confirmation approved design/implementation.
+The original "confirm" approved design. After implementation, tests, transfer,
+monitoring and deadline/cost review, "Go with A100" approved launch with the
+selected cheaper class. All three named Pods retain the reviewed storage,
+artifact inventory, monitoring, verified teardown and 2h/3h backstops.
+No scientific input, batch decomposition or latency hardware is changed.

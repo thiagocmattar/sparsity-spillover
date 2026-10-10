@@ -1,9 +1,11 @@
 # Run070: 14M T2/P0 and T2/P2 rebuttal sweep
 
 Status: design and diagnostic inventory confirmed by the user on 10 October
-2026. Implementation and local verification are complete; cloud launch approval
-is pending. No billable resource, scientific attempt or accepted latency result
-exists for this run. The concrete proposal is in [LAUNCH.md](LAUNCH.md).
+2026. The user approved launch with A100 on 10 October 2026 after reviewing the
+implemented run and selecting the cheaper GPU alternative. Ten Secure A100 SXM
+80GB workers replace the initial H100 proposal within the same USD100 envelope
+and creation-time 2h training / 3h latency limits. The final definition and
+qualification requirements are in [LAUNCH.md](LAUNCH.md).
 
 ## Question and matched design
 

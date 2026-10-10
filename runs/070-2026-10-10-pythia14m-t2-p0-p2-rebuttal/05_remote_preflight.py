@@ -32,6 +32,9 @@ def main():
              'torch':torch.__version__.split('+')[0],'transformers':transformers.__version__,
              'cuda_runtime':torch.version.cuda}
     if runtime!=c['runtime']:raise RuntimeError(f'Runtime mismatch: {runtime}')
+    expected_gpu=c['runpod']['gpu_type_by_worker'][args.worker]
+    if torch.cuda.get_device_name()!=expected_gpu:
+        raise RuntimeError(f'GPU mismatch: expected {expected_gpu}, got {torch.cuda.get_device_name()}')
     train,val,tm,vm,cache_seconds=load_verified_caches(c,np=np)
     starts,schedule_hash,schedule=build_schedule(c,tm,np=np)
     if schedule_hash!=EXPECTED_SCHEDULE_SHA256:raise RuntimeError('Data order mismatch')
