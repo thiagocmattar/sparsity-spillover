@@ -5,10 +5,12 @@ Compact current state; full history belongs to numbered runs and analyses.
 
 ## Current status
 
-[Run070](../runs/070-2026-10-10-pythia14m-t2-p0-p2-rebuttal/README.md)
-has approved 14M T2/P0 and T2/P2 five-kappa sweeps with final latency benchmarks.
-Implementation and local verification are complete; the user approved an A100
-launch within the reviewed cost and deadline envelope. Cloud preflights are next.
+[Run070](../runs/070-2026-10-10-pythia14m-t2-p0-p2-rebuttal/results/REPORT.md)
+completed ten 14M T2/P0-P2 conditions and fifteen qualified RTX5090 latency
+processes. P2 improves quality/latency over P0 at kappa 0/.01/.05 but worsens
+quality at .1/.5; matched Ph has lower loss at every threshold. All artifacts
+are locally verified, the PDF passed visual QA, and all three owned Pods are
+deleted. GPU cost is estimated USD31.75; final billing is still pending.
 
 [Analysis043](../analyses/043-2026-10-09-global-tile-head-frontier/README.md)
 consolidates 87 retained 14M execution points, common latency decomposition and

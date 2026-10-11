@@ -1,0 +1,972 @@
+{
+  "arguments": {
+    "attempt": "smoke-0p5-001",
+    "job": "provenance/jobs/kappa-0p5.json",
+    "replicate": 1,
+    "smoke": true
+  },
+  "checkpoints": {
+    "p0": {
+      "canonical_logical_products": {
+        "architecture_maximum": {
+          "R_model_max_fraction": 0.053471467958893806,
+          "R_model_max_percent": 5.347146795889381,
+          "active_sites": [
+            "h",
+            "z"
+          ],
+          "block_product_count": 5638717440,
+          "ffn_size": 512,
+          "hidden_size": 128,
+          "layers": 6,
+          "lm_head_product_count": 13186891776,
+          "model_product_count": 18825609216,
+          "per_block_operation_products": {
+            "attention_output_projection": 33554432,
+            "mlp_w1": 134217728,
+            "mlp_w2": 134217728,
+            "probability_value": 268566528,
+            "qk_scores": 268566528,
+            "qkv_projection": 100663296
+          },
+          "reachable_operations": [
+            "attention_output_projection",
+            "mlp_w2"
+          ],
+          "reachable_product_count": 1006632960,
+          "sequence_length": 2048,
+          "topology_id": "HZ",
+          "unit": "logical scalar multiplication products per one complete uncached sequence across all layers and LM head",
+          "valid_causal_pairs_per_sequence": 2098176,
+          "vocabulary_size": 50304
+        },
+        "coverage": {
+          "batches": 338,
+          "complete_block_coverage": true,
+          "excluded_tail_tokens": 1444,
+          "input_tokens": 692224,
+          "loss": 5.40887279693897,
+          "sequences": 338,
+          "source_tokens": 693668
+        },
+        "interpretation": "logical zero-product opportunities; not removed FLOPs or measured speedup",
+        "measured": {
+          "R_block": 0.17640018044904193,
+          "R_model": 0.052836047030647114,
+          "block_product_count": 1905886494720,
+          "block_zero_product_count": 336198721584,
+          "lm_head_product_count": 4457169420288,
+          "model_product_count": 6363055915008,
+          "per_operation": {
+            "attention_output_projection": {
+              "product_count": 68048388096,
+              "zero_product_count": 67549694080,
+              "zero_product_fraction": 0.9926714793699968
+            },
+            "mlp_w1": {
+              "product_count": 272193552384,
+              "zero_product_count": 0,
+              "zero_product_fraction": 0.0
+            },
+            "mlp_w2": {
+              "product_count": 272193552384,
+              "zero_product_count": 268649016704,
+              "zero_product_fraction": 0.9869778852255857
+            },
+            "probability_value": {
+              "product_count": 544652918784,
+              "zero_product_count": 6081,
+              "zero_product_fraction": 1.1164908495444271e-08
+            },
+            "qk_scores": {
+              "product_count": 544652918784,
+              "zero_product_count": 4719,
+              "zero_product_fraction": 8.664233381023108e-09
+            },
+            "qkv_projection": {
+              "product_count": 204145164288,
+              "zero_product_count": 0,
+              "zero_product_fraction": 0.0
+            }
+          }
+        }
+      },
+      "canonical_validation_loss": 5.408864754896897,
+      "checkpoint": "inputs/checkpoints/t2-p0-kappa-0p5",
+      "dose": 0.5,
+      "family": "T2/P0",
+      "files": [
+        {
+          "bytes": 1915,
+          "path": "inputs/checkpoints/t2-p0-kappa-0p5/config.json",
+          "sha256": "ccc4cd1c56a4d0485bdefaed30daccdb2831a6b9ad0c19811c43a6b9552d6eb6"
+        },
+        {
+          "bytes": 56279344,
+          "path": "inputs/checkpoints/t2-p0-kappa-0p5/model.safetensors",
+          "sha256": "54541136bc0bc6604d160a5eb13b8b53a39babb99c816fb3ece04de3cfa58498"
+        },
+        {
+          "bytes": 308,
+          "path": "inputs/checkpoints/t2-p0-kappa-0p5/checkpoint_metadata.json",
+          "sha256": "1f15393c77d2a3c28e6ca0012f077f306ffdc77454632282b306e42baadefec9"
+        },
+        {
+          "bytes": 195,
+          "path": "inputs/checkpoints/t2-p0-kappa-0p5/generation_config.json",
+          "sha256": "ba94d7eb4a38969fc8c3813fefe9b32eb5c1980e7db6f1eaa5da7c04de6c144e"
+        }
+      ],
+      "final_checkpoint_content_sha256": "1e06d5e94950cd2f122cfd6d50eaf1d66d4bdee68e2b035d84e2cf826ec7178d",
+      "id": "t2-p0-kappa-0p5",
+      "provenance": [
+        {
+          "bytes": 14195,
+          "path": "provenance/originals/t2-p0-kappa-0p5/manifest.json",
+          "sha256": "051abb56114cfa15bc3c103ff7e1605188007a12a08868e82528a4b9a53c9c87"
+        },
+        {
+          "bytes": 5685,
+          "path": "provenance/originals/t2-p0-kappa-0p5/config.yaml",
+          "sha256": "fcc2f4dc2967dadb4f5d0df657b54f2c438da91353595750600319175532e056"
+        },
+        {
+          "bytes": 29936,
+          "path": "provenance/originals/t2-p0-kappa-0p5/metrics.json",
+          "sha256": "c8ce111af321256e8aa3bba66b5d5d54efc9b6f9363fe11e4d3f4065586130f6"
+        },
+        {
+          "bytes": 2560,
+          "path": "provenance/originals/t2-p0-kappa-0p5/diagnostics/logical_products.json",
+          "sha256": "75eabe23132899357c4996961a1853b805f5c7385aac668f56a269469a0e2018"
+        }
+      ],
+      "source": "runs/070-2026-10-10-pythia14m-t2-p0-p2-rebuttal/artifacts/attempts/005-20261011-001502-db017656",
+      "source_condition": {
+        "active_sites": [
+          "h",
+          "z"
+        ],
+        "gate_operator": "one_sided_threshold",
+        "gate_threshold": 0.5,
+        "id": "t2-p0-kappa-0p5",
+        "is_control": true,
+        "order": 5,
+        "pressure_method": "none",
+        "pressure_recipe": "p0",
+        "pressure_sites": [],
+        "pressure_weight": 0.0,
+        "step_budget": null,
+        "topology_id": "HZ"
+      }
+    },
+    "p2": {
+      "canonical_logical_products": {
+        "architecture_maximum": {
+          "R_model_max_fraction": 0.053471467958893806,
+          "R_model_max_percent": 5.347146795889381,
+          "active_sites": [
+            "h",
+            "z"
+          ],
+          "block_product_count": 5638717440,
+          "ffn_size": 512,
+          "hidden_size": 128,
+          "layers": 6,
+          "lm_head_product_count": 13186891776,
+          "model_product_count": 18825609216,
+          "per_block_operation_products": {
+            "attention_output_projection": 33554432,
+            "mlp_w1": 134217728,
+            "mlp_w2": 134217728,
+            "probability_value": 268566528,
+            "qk_scores": 268566528,
+            "qkv_projection": 100663296
+          },
+          "reachable_operations": [
+            "attention_output_projection",
+            "mlp_w2"
+          ],
+          "reachable_product_count": 1006632960,
+          "sequence_length": 2048,
+          "topology_id": "HZ",
+          "unit": "logical scalar multiplication products per one complete uncached sequence across all layers and LM head",
+          "valid_causal_pairs_per_sequence": 2098176,
+          "vocabulary_size": 50304
+        },
+        "coverage": {
+          "batches": 338,
+          "complete_block_coverage": true,
+          "excluded_tail_tokens": 1444,
+          "input_tokens": 692224,
+          "loss": 5.5917054372426325,
+          "sequences": 338,
+          "source_tokens": 693668
+        },
+        "interpretation": "logical zero-product opportunities; not removed FLOPs or measured speedup",
+        "measured": {
+          "R_block": 0.17810695861343515,
+          "R_model": 0.05334726766055351,
+          "block_product_count": 1905886494720,
+          "block_zero_product_count": 339451647037,
+          "lm_head_product_count": 4457169420288,
+          "model_product_count": 6363055915008,
+          "per_operation": {
+            "attention_output_projection": {
+              "product_count": 68048388096,
+              "zero_product_count": 67954484096,
+              "zero_product_fraction": 0.9986200407882179
+            },
+            "mlp_w1": {
+              "product_count": 272193552384,
+              "zero_product_count": 0,
+              "zero_product_fraction": 0.0
+            },
+            "mlp_w2": {
+              "product_count": 272193552384,
+              "zero_product_count": 271497157120,
+              "zero_product_fraction": 0.9974415438650157
+            },
+            "probability_value": {
+              "product_count": 544652918784,
+              "zero_product_count": 567,
+              "zero_product_fraction": 1.0410299485145373e-09
+            },
+            "qk_scores": {
+              "product_count": 544652918784,
+              "zero_product_count": 5254,
+              "zero_product_fraction": 9.646510316570333e-09
+            },
+            "qkv_projection": {
+              "product_count": 204145164288,
+              "zero_product_count": 0,
+              "zero_product_fraction": 0.0
+            }
+          }
+        }
+      },
+      "canonical_validation_loss": 5.591691429093039,
+      "checkpoint": "inputs/checkpoints/t2-p2-kappa-0p5",
+      "dose": 0.5,
+      "family": "T2/P2",
+      "files": [
+        {
+          "bytes": 1915,
+          "path": "inputs/checkpoints/t2-p2-kappa-0p5/config.json",
+          "sha256": "ccc4cd1c56a4d0485bdefaed30daccdb2831a6b9ad0c19811c43a6b9552d6eb6"
+        },
+        {
+          "bytes": 56279344,
+          "path": "inputs/checkpoints/t2-p2-kappa-0p5/model.safetensors",
+          "sha256": "138bece3009f861cc5b14c29ce4549569f8a2f1437425b5a561de78884a7412b"
+        },
+        {
+          "bytes": 308,
+          "path": "inputs/checkpoints/t2-p2-kappa-0p5/checkpoint_metadata.json",
+          "sha256": "1f15393c77d2a3c28e6ca0012f077f306ffdc77454632282b306e42baadefec9"
+        },
+        {
+          "bytes": 195,
+          "path": "inputs/checkpoints/t2-p2-kappa-0p5/generation_config.json",
+          "sha256": "ba94d7eb4a38969fc8c3813fefe9b32eb5c1980e7db6f1eaa5da7c04de6c144e"
+        }
+      ],
+      "final_checkpoint_content_sha256": "f26abb378f8e7ce25b33338db01e904ce694f2bc06387c054eb419e5a822abfa",
+      "id": "t2-p2-kappa-0p5",
+      "provenance": [
+        {
+          "bytes": 14265,
+          "path": "provenance/originals/t2-p2-kappa-0p5/manifest.json",
+          "sha256": "b580e926790dfe2fe718f341f39774b957d78afd69850dfd2cc13eaaf7321b6c"
+        },
+        {
+          "bytes": 5721,
+          "path": "provenance/originals/t2-p2-kappa-0p5/config.yaml",
+          "sha256": "1308486f8daf05da7a48d89c79580f1aeb6fcb94452f288d5e451e9aae81c26d"
+        },
+        {
+          "bytes": 30984,
+          "path": "provenance/originals/t2-p2-kappa-0p5/metrics.json",
+          "sha256": "290a09a27f449ca0af2399c57be28075a9f24eb635f982539b4a15942c20d392"
+        },
+        {
+          "bytes": 2560,
+          "path": "provenance/originals/t2-p2-kappa-0p5/diagnostics/logical_products.json",
+          "sha256": "69f403c4caef0927035004bdd1e184011f46d3622304ae07a6ace910e0262c29"
+        }
+      ],
+      "source": "runs/070-2026-10-10-pythia14m-t2-p0-p2-rebuttal/artifacts/attempts/010-20261011-001501-82929f13",
+      "source_condition": {
+        "active_sites": [
+          "h",
+          "z"
+        ],
+        "gate_operator": "one_sided_threshold",
+        "gate_threshold": 0.5,
+        "id": "t2-p2-kappa-0p5",
+        "is_control": false,
+        "order": 10,
+        "pressure_method": "orthogonal_l1",
+        "pressure_recipe": "p2",
+        "pressure_sites": [
+          "h",
+          "z"
+        ],
+        "pressure_weight": 1.0,
+        "step_budget": 1.0,
+        "topology_id": "HZ"
+      }
+    },
+    "ph": {
+      "canonical_logical_products": {
+        "architecture_maximum": {
+          "R_model_max_fraction": 0.053471467958893806,
+          "R_model_max_percent": 5.347146795889381,
+          "active_sites": [
+            "h",
+            "z"
+          ],
+          "block_product_count": 5638717440,
+          "ffn_size": 512,
+          "hidden_size": 128,
+          "layers": 6,
+          "lm_head_product_count": 13186891776,
+          "model_product_count": 18825609216,
+          "per_block_operation_products": {
+            "attention_output_projection": 33554432,
+            "mlp_w1": 134217728,
+            "mlp_w2": 134217728,
+            "probability_value": 268566528,
+            "qk_scores": 268566528,
+            "qkv_projection": 100663296
+          },
+          "reachable_operations": [
+            "attention_output_projection",
+            "mlp_w2"
+          ],
+          "reachable_product_count": 1006632960,
+          "sequence_length": 2048,
+          "topology_id": "HZ",
+          "valid_causal_pairs_per_sequence": 2098176,
+          "vocabulary_size": 50304
+        },
+        "coverage": {
+          "batches": 338,
+          "complete_block_coverage": true,
+          "excluded_tail_tokens": 1444,
+          "input_tokens": 692224,
+          "loss": 5.536269663353644,
+          "sequences": 338,
+          "source_tokens": 693668
+        },
+        "interpretation": "logical zero-product opportunities; not removed FLOPs or measured speedup",
+        "measured": {
+          "R_block": 0.17823757627597153,
+          "R_model": 0.05338639075523084,
+          "block_product_count": 1905886494720,
+          "block_zero_product_count": 339700589476,
+          "lm_head_product_count": 4457169420288,
+          "model_product_count": 6363055915008,
+          "per_operation": {
+            "attention_output_projection": {
+              "product_count": 68048388096,
+              "zero_product_count": 67940159488,
+              "zero_product_fraction": 0.9984095345822547
+            },
+            "mlp_w1": {
+              "product_count": 272193552384,
+              "zero_product_count": 0,
+              "zero_product_fraction": 0.0
+            },
+            "mlp_w2": {
+              "product_count": 272193552384,
+              "zero_product_count": 271760420096,
+              "zero_product_fraction": 0.9984087342106144
+            },
+            "probability_value": {
+              "product_count": 544652918784,
+              "zero_product_count": 5166,
+              "zero_product_fraction": 9.484939530910228e-09
+            },
+            "qk_scores": {
+              "product_count": 544652918784,
+              "zero_product_count": 4726,
+              "zero_product_fraction": 8.677085602609707e-09
+            },
+            "qkv_projection": {
+              "product_count": 204145164288,
+              "zero_product_count": 0,
+              "zero_product_fraction": 0.0
+            }
+          }
+        }
+      },
+      "canonical_validation_loss": 5.536254620410987,
+      "checkpoint": "inputs/checkpoints/t2-ph-kappa-0p5",
+      "dose": 0.5,
+      "family": "T2/Ph",
+      "files": [
+        {
+          "bytes": 1877,
+          "path": "inputs/checkpoints/t2-ph-kappa-0p5/config.json",
+          "sha256": "cd4fc671f2e6a9c1aa1f5ae97608d5975e3e23eb5d776526c4362e739c68673b"
+        },
+        {
+          "bytes": 56279344,
+          "path": "inputs/checkpoints/t2-ph-kappa-0p5/model.safetensors",
+          "sha256": "6fa668749e2417a3e1e7d633f9926b9237f4cb3a96601d8877450e945591f335"
+        },
+        {
+          "bytes": 308,
+          "path": "inputs/checkpoints/t2-ph-kappa-0p5/checkpoint_metadata.json",
+          "sha256": "1f15393c77d2a3c28e6ca0012f077f306ffdc77454632282b306e42baadefec9"
+        },
+        {
+          "bytes": 195,
+          "path": "inputs/checkpoints/t2-ph-kappa-0p5/generation_config.json",
+          "sha256": "ba94d7eb4a38969fc8c3813fefe9b32eb5c1980e7db6f1eaa5da7c04de6c144e"
+        }
+      ],
+      "final_checkpoint_content_sha256": "474e4da76122f96c454ef8424dbdb60838dbe3569adf278970e8a56c5d434fe7",
+      "id": "t2-ph-kappa-0p5",
+      "provenance": [
+        {
+          "bytes": 12910,
+          "path": "provenance/originals/t2-ph-kappa-0p5/manifest.json",
+          "sha256": "2a77e2bf5e9eada2de39333b830c5bebba9a82b4f52dd9d0434777a9713ad22d"
+        },
+        {
+          "bytes": 4984,
+          "path": "provenance/originals/t2-ph-kappa-0p5/config.yaml",
+          "sha256": "ff01e163f9160e99781993000f56d02a9dcfaf0b3fe1e7fea218f9f9a59c521b"
+        },
+        {
+          "bytes": 30874,
+          "path": "provenance/originals/t2-ph-kappa-0p5/metrics.json",
+          "sha256": "5934a536edf75e7151a519935f2ec8804194767a59786f77a74bc5abce296d11"
+        },
+        {
+          "bytes": 2440,
+          "path": "provenance/originals/t2-ph-kappa-0p5/diagnostics/logical_products.json",
+          "sha256": "8493da972f685ac404fe7cf7a892c2b9029287fb00c78b10582bcf231a2be8e0"
+        }
+      ],
+      "source": "runs/044-2026-09-20-pythia14m-hz-h-only-ol1-kappa05/artifacts/attempts/001-20260920-155324-3f581047",
+      "source_condition": {
+        "active_sites": [
+          "h",
+          "z"
+        ],
+        "gate_threshold": 0.5,
+        "id": "hz-h-ol1-kappa-0p5",
+        "is_control": false,
+        "label": "kappa=0.5, lambda=1",
+        "one_sided_sites": [
+          "h",
+          "z"
+        ],
+        "order": 1,
+        "pressure_method": "orthogonal_l1",
+        "pressure_sites": [
+          "h"
+        ],
+        "pressure_weight": 1.0,
+        "step_budget": 1.0,
+        "symmetric_sites": [],
+        "topology_id": "HZ"
+      }
+    }
+  },
+  "config": {
+    "bytes": 1435,
+    "path": "config.json",
+    "sha256": "b9546f0f253a23fe1d51e94431b532f638c53a0f4692436ebd6b60e28e5ce84c"
+  },
+  "configuration": {
+    "candidate": "k050",
+    "family": 28,
+    "id": "k050",
+    "note": "",
+    "original_iteration": 50,
+    "paper_iteration": 42,
+    "settings": {
+      "round_p": false,
+      "shortcut": false
+    },
+    "source_directory": "archive/root/runs/028-2026-09-06-pythia14m-all-site-sparse-kernels/candidates/k050",
+    "source_files": [
+      {
+        "bytes": 4072,
+        "path": "archive/root/runs/028-2026-09-06-pythia14m-all-site-sparse-kernels/candidates/k050/candidate.py",
+        "sha256": "207e5c30685515f07a399ecfb84c096cba5ebf846c189bfd22e20fc17c872949"
+      },
+      {
+        "bytes": 3464,
+        "path": "archive/root/runs/028-2026-09-06-pythia14m-all-site-sparse-kernels/candidates/k050/LICENSE-PYTORCH",
+        "sha256": "bd018feef8825e88181c84eb7e3aa4eafb8f08a20d9fd6ef948569610c4a3e43"
+      },
+      {
+        "bytes": 3824,
+        "path": "archive/root/runs/028-2026-09-06-pythia14m-all-site-sparse-kernels/candidates/k050/norm.cu",
+        "sha256": "a78415cba25b21c50350294dafa815d09a9464cc96b7712f7dc2f3f9f7d3ecdb"
+      }
+    ],
+    "status": "eligible"
+  },
+  "implementation_coverage": {
+    "p0_candidate": {
+      "attention": "k035 split KV plus coalesced64-token segmented exact-grid prefix",
+      "attention_counter_unit": "issued/skipped MMA atoms; each atom is 2048 FMA-equivalent terms including padding",
+      "attention_skip_granularity": "16x8x16 MMA atoms with a fully zero A or B operand fragment",
+      "attention_skipping_enabled": true,
+      "dense_operations": [
+        "lm_head"
+      ],
+      "input_projection_skip_granularity": "wholly zero 16x16 activation fragment; no weight-fragment test",
+      "input_projections": "k042 pinned CUTLASS32x64x64 BF16 MMA sparse atom pipeline",
+      "normalization": "k050 shared-input width128 Welford pair, distinct affine, existing a/m BF16 gates fused",
+      "normalization_attribution": "Identical fusion in all skip controls; compare unfused K049 separately",
+      "output_projection_counter_limits": "MMA bypass includes replacement by SIMT; report executed SIMT products separately",
+      "output_projection_skip_granularity": "wholly zero gated 16x16 activation fragment",
+      "output_projections": "k049 M8N128 padded-M16 fallback: <=2 rows use SIMT; complex-row K16 support masks jump over empty tiles",
+      "precision": "UNFUSE_FMA, no fast-math, native two-split softmax and recombination",
+      "prefix_enabled": false,
+      "prefix_safety": "all causal64-token segments through query tile end: K finite, V zero or0.5<=abs(V)<=64;64 queries zero",
+      "projection_skipping_enabled": true,
+      "sparse_operations": [
+        "qkv_projection",
+        "mlp_w1",
+        "mlp_w2",
+        "attention_output_projection",
+        "qk_scores",
+        "probability_value"
+      ]
+    },
+    "p0_no_skip": {
+      "attention": "k035 split KV plus coalesced64-token segmented exact-grid prefix",
+      "attention_counter_unit": "issued/skipped MMA atoms; each atom is 2048 FMA-equivalent terms including padding",
+      "attention_skip_granularity": "16x8x16 MMA atoms with a fully zero A or B operand fragment",
+      "attention_skipping_enabled": true,
+      "control": "Only h/z tile bypass and short-row substitution disabled; gates, attention and input projections unchanged",
+      "dense_operations": [
+        "lm_head"
+      ],
+      "hz_skip": false,
+      "input_projection_skip_granularity": "wholly zero 16x16 activation fragment; no weight-fragment test",
+      "input_projections": "k042 pinned CUTLASS32x64x64 BF16 MMA sparse atom pipeline",
+      "normalization": "k050 shared-input width128 Welford pair, distinct affine, existing a/m BF16 gates fused",
+      "normalization_attribution": "Identical fusion in all skip controls; compare unfused K049 separately",
+      "output_projection_counter_limits": "MMA bypass includes replacement by SIMT; report executed SIMT products separately",
+      "output_projection_skip_granularity": "wholly zero gated 16x16 activation fragment",
+      "output_projections": "k049 M8N128 padded-M16 fallback: <=2 rows use SIMT; complex-row K16 support masks jump over empty tiles",
+      "precision": "UNFUSE_FMA, no fast-math, native two-split softmax and recombination",
+      "prefix_enabled": false,
+      "prefix_safety": "all causal64-token segments through query tile end: K finite, V zero or0.5<=abs(V)<=64;64 queries zero",
+      "projection_skipping_enabled": true,
+      "sparse_operations": [
+        "qkv_projection",
+        "mlp_w1",
+        "mlp_w2",
+        "attention_output_projection",
+        "qk_scores",
+        "probability_value"
+      ]
+    },
+    "p2_candidate": {
+      "attention": "k035 split KV plus coalesced64-token segmented exact-grid prefix",
+      "attention_counter_unit": "issued/skipped MMA atoms; each atom is 2048 FMA-equivalent terms including padding",
+      "attention_skip_granularity": "16x8x16 MMA atoms with a fully zero A or B operand fragment",
+      "attention_skipping_enabled": true,
+      "dense_operations": [
+        "lm_head"
+      ],
+      "input_projection_skip_granularity": "wholly zero 16x16 activation fragment; no weight-fragment test",
+      "input_projections": "k042 pinned CUTLASS32x64x64 BF16 MMA sparse atom pipeline",
+      "normalization": "k050 shared-input width128 Welford pair, distinct affine, existing a/m BF16 gates fused",
+      "normalization_attribution": "Identical fusion in all skip controls; compare unfused K049 separately",
+      "output_projection_counter_limits": "MMA bypass includes replacement by SIMT; report executed SIMT products separately",
+      "output_projection_skip_granularity": "wholly zero gated 16x16 activation fragment",
+      "output_projections": "k049 M8N128 padded-M16 fallback: <=2 rows use SIMT; complex-row K16 support masks jump over empty tiles",
+      "precision": "UNFUSE_FMA, no fast-math, native two-split softmax and recombination",
+      "prefix_enabled": false,
+      "prefix_safety": "all causal64-token segments through query tile end: K finite, V zero or0.5<=abs(V)<=64;64 queries zero",
+      "projection_skipping_enabled": true,
+      "sparse_operations": [
+        "qkv_projection",
+        "mlp_w1",
+        "mlp_w2",
+        "attention_output_projection",
+        "qk_scores",
+        "probability_value"
+      ]
+    },
+    "p2_no_skip": {
+      "attention": "k035 split KV plus coalesced64-token segmented exact-grid prefix",
+      "attention_counter_unit": "issued/skipped MMA atoms; each atom is 2048 FMA-equivalent terms including padding",
+      "attention_skip_granularity": "16x8x16 MMA atoms with a fully zero A or B operand fragment",
+      "attention_skipping_enabled": true,
+      "control": "Only h/z tile bypass and short-row substitution disabled; gates, attention and input projections unchanged",
+      "dense_operations": [
+        "lm_head"
+      ],
+      "hz_skip": false,
+      "input_projection_skip_granularity": "wholly zero 16x16 activation fragment; no weight-fragment test",
+      "input_projections": "k042 pinned CUTLASS32x64x64 BF16 MMA sparse atom pipeline",
+      "normalization": "k050 shared-input width128 Welford pair, distinct affine, existing a/m BF16 gates fused",
+      "normalization_attribution": "Identical fusion in all skip controls; compare unfused K049 separately",
+      "output_projection_counter_limits": "MMA bypass includes replacement by SIMT; report executed SIMT products separately",
+      "output_projection_skip_granularity": "wholly zero gated 16x16 activation fragment",
+      "output_projections": "k049 M8N128 padded-M16 fallback: <=2 rows use SIMT; complex-row K16 support masks jump over empty tiles",
+      "precision": "UNFUSE_FMA, no fast-math, native two-split softmax and recombination",
+      "prefix_enabled": false,
+      "prefix_safety": "all causal64-token segments through query tile end: K finite, V zero or0.5<=abs(V)<=64;64 queries zero",
+      "projection_skipping_enabled": true,
+      "sparse_operations": [
+        "qkv_projection",
+        "mlp_w1",
+        "mlp_w2",
+        "attention_output_projection",
+        "qk_scores",
+        "probability_value"
+      ]
+    },
+    "ph_candidate": {
+      "attention": "k035 split KV plus coalesced64-token segmented exact-grid prefix",
+      "attention_counter_unit": "issued/skipped MMA atoms; each atom is 2048 FMA-equivalent terms including padding",
+      "attention_skip_granularity": "16x8x16 MMA atoms with a fully zero A or B operand fragment",
+      "attention_skipping_enabled": true,
+      "dense_operations": [
+        "lm_head"
+      ],
+      "input_projection_skip_granularity": "wholly zero 16x16 activation fragment; no weight-fragment test",
+      "input_projections": "k042 pinned CUTLASS32x64x64 BF16 MMA sparse atom pipeline",
+      "normalization": "k050 shared-input width128 Welford pair, distinct affine, existing a/m BF16 gates fused",
+      "normalization_attribution": "Identical fusion in all skip controls; compare unfused K049 separately",
+      "output_projection_counter_limits": "MMA bypass includes replacement by SIMT; report executed SIMT products separately",
+      "output_projection_skip_granularity": "wholly zero gated 16x16 activation fragment",
+      "output_projections": "k049 M8N128 padded-M16 fallback: <=2 rows use SIMT; complex-row K16 support masks jump over empty tiles",
+      "precision": "UNFUSE_FMA, no fast-math, native two-split softmax and recombination",
+      "prefix_enabled": false,
+      "prefix_safety": "all causal64-token segments through query tile end: K finite, V zero or0.5<=abs(V)<=64;64 queries zero",
+      "projection_skipping_enabled": true,
+      "sparse_operations": [
+        "qkv_projection",
+        "mlp_w1",
+        "mlp_w2",
+        "attention_output_projection",
+        "qk_scores",
+        "probability_value"
+      ]
+    },
+    "ph_no_skip": {
+      "attention": "k035 split KV plus coalesced64-token segmented exact-grid prefix",
+      "attention_counter_unit": "issued/skipped MMA atoms; each atom is 2048 FMA-equivalent terms including padding",
+      "attention_skip_granularity": "16x8x16 MMA atoms with a fully zero A or B operand fragment",
+      "attention_skipping_enabled": true,
+      "control": "Only h/z tile bypass and short-row substitution disabled; gates, attention and input projections unchanged",
+      "dense_operations": [
+        "lm_head"
+      ],
+      "hz_skip": false,
+      "input_projection_skip_granularity": "wholly zero 16x16 activation fragment; no weight-fragment test",
+      "input_projections": "k042 pinned CUTLASS32x64x64 BF16 MMA sparse atom pipeline",
+      "normalization": "k050 shared-input width128 Welford pair, distinct affine, existing a/m BF16 gates fused",
+      "normalization_attribution": "Identical fusion in all skip controls; compare unfused K049 separately",
+      "output_projection_counter_limits": "MMA bypass includes replacement by SIMT; report executed SIMT products separately",
+      "output_projection_skip_granularity": "wholly zero gated 16x16 activation fragment",
+      "output_projections": "k049 M8N128 padded-M16 fallback: <=2 rows use SIMT; complex-row K16 support masks jump over empty tiles",
+      "precision": "UNFUSE_FMA, no fast-math, native two-split softmax and recombination",
+      "prefix_enabled": false,
+      "prefix_safety": "all causal64-token segments through query tile end: K finite, V zero or0.5<=abs(V)<=64;64 queries zero",
+      "projection_skipping_enabled": true,
+      "sparse_operations": [
+        "qkv_projection",
+        "mlp_w1",
+        "mlp_w2",
+        "attention_output_projection",
+        "qk_scores",
+        "probability_value"
+      ]
+    }
+  },
+  "input_manifest": {
+    "bytes": 18526,
+    "path": "provenance/jobs/kappa-0p5.json",
+    "sha256": "0eb9443291f3e29a9f75575630b6566dd75933e426947ee4f5c625095294b21d"
+  },
+  "kappa": 0.5,
+  "runtime": {
+    "cuda": "12.8",
+    "eager_anchor": "each checkpoint has its own unmodified native forward",
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "gpu_properties": "_CudaDeviceProperties(name='NVIDIA GeForce RTX 5090', major=12, minor=0, total_memory=32109MB, multi_processor_count=170, uuid=e9b8e6eb-534d-4b40-b1ac-1e1cb0670f6c, pci_bus_id=69, pci_device_id=0, pci_domain_id=0, L2_cache_size=96MB)",
+    "gpu_uuid": "e9b8e6eb-534d-4b40-b1ac-1e1cb0670f6c",
+    "numpy": "2.5.0",
+    "python": "3.12.3",
+    "setup_seconds": {
+      "p0": {
+        "candidate_graph": 1.0394053340423852,
+        "native": 7.243908476084471e-05,
+        "native_graph": 0.3927753360476345,
+        "no_skip_graph": 0.7305989289889112
+      },
+      "p2": {
+        "candidate_graph": 0.7322190259583294,
+        "native": 3.337999805808067e-05,
+        "native_graph": 0.016723923035897315,
+        "no_skip_graph": 0.7452799490420148
+      },
+      "ph": {
+        "candidate_graph": 0.7344478670274839,
+        "native": 3.256008494645357e-05,
+        "native_graph": 0.017220746027305722,
+        "no_skip_graph": 0.731289049028419
+      }
+    },
+    "timer": "randomized same-input/pass paired synchronized host full-logit graph replay; equal staging excluded",
+    "topologies": {
+      "p0_candidate": {
+        "active_sites": [
+          "h",
+          "z"
+        ],
+        "qk_placement": null,
+        "site_gate": null,
+        "site_gates": {
+          "h": {
+            "kappa": 0.5,
+            "operator": "one_sided_threshold"
+          },
+          "z": {
+            "kappa": 0.5,
+            "operator": "one_sided_threshold"
+          }
+        },
+        "topology_id": "HZ"
+      },
+      "p0_native": {
+        "active_sites": [
+          "h",
+          "z"
+        ],
+        "qk_placement": null,
+        "site_gate": null,
+        "site_gates": {
+          "h": {
+            "kappa": 0.5,
+            "operator": "one_sided_threshold"
+          },
+          "z": {
+            "kappa": 0.5,
+            "operator": "one_sided_threshold"
+          }
+        },
+        "topology_id": "HZ"
+      },
+      "p0_no_skip": {
+        "active_sites": [
+          "h",
+          "z"
+        ],
+        "qk_placement": null,
+        "site_gate": null,
+        "site_gates": {
+          "h": {
+            "kappa": 0.5,
+            "operator": "one_sided_threshold"
+          },
+          "z": {
+            "kappa": 0.5,
+            "operator": "one_sided_threshold"
+          }
+        },
+        "topology_id": "HZ"
+      },
+      "p2_candidate": {
+        "active_sites": [
+          "h",
+          "z"
+        ],
+        "qk_placement": null,
+        "site_gate": null,
+        "site_gates": {
+          "h": {
+            "kappa": 0.5,
+            "operator": "one_sided_threshold"
+          },
+          "z": {
+            "kappa": 0.5,
+            "operator": "one_sided_threshold"
+          }
+        },
+        "topology_id": "HZ"
+      },
+      "p2_native": {
+        "active_sites": [
+          "h",
+          "z"
+        ],
+        "qk_placement": null,
+        "site_gate": null,
+        "site_gates": {
+          "h": {
+            "kappa": 0.5,
+            "operator": "one_sided_threshold"
+          },
+          "z": {
+            "kappa": 0.5,
+            "operator": "one_sided_threshold"
+          }
+        },
+        "topology_id": "HZ"
+      },
+      "p2_no_skip": {
+        "active_sites": [
+          "h",
+          "z"
+        ],
+        "qk_placement": null,
+        "site_gate": null,
+        "site_gates": {
+          "h": {
+            "kappa": 0.5,
+            "operator": "one_sided_threshold"
+          },
+          "z": {
+            "kappa": 0.5,
+            "operator": "one_sided_threshold"
+          }
+        },
+        "topology_id": "HZ"
+      },
+      "ph_candidate": {
+        "active_sites": [
+          "h",
+          "z"
+        ],
+        "qk_placement": null,
+        "site_gate": null,
+        "site_gates": {
+          "h": {
+            "kappa": 0.5,
+            "operator": "one_sided_threshold"
+          },
+          "z": {
+            "kappa": 0.5,
+            "operator": "one_sided_threshold"
+          }
+        },
+        "topology_id": "HZ"
+      },
+      "ph_native": {
+        "active_sites": [
+          "h",
+          "z"
+        ],
+        "qk_placement": null,
+        "site_gate": null,
+        "site_gates": {
+          "h": {
+            "kappa": 0.5,
+            "operator": "one_sided_threshold"
+          },
+          "z": {
+            "kappa": 0.5,
+            "operator": "one_sided_threshold"
+          }
+        },
+        "topology_id": "HZ"
+      },
+      "ph_no_skip": {
+        "active_sites": [
+          "h",
+          "z"
+        ],
+        "qk_placement": null,
+        "site_gate": null,
+        "site_gates": {
+          "h": {
+            "kappa": 0.5,
+            "operator": "one_sided_threshold"
+          },
+          "z": {
+            "kappa": 0.5,
+            "operator": "one_sided_threshold"
+          }
+        },
+        "topology_id": "HZ"
+      }
+    },
+    "torch": "2.11.0+cu128",
+    "torch_git": "70d99e998b4955e0049d13a98d77ae1b14db1f45",
+    "transformers": "5.12.1"
+  },
+  "source_files": [
+    {
+      "bytes": 818,
+      "path": "00_precompile_hz.py",
+      "sha256": "ff1864fb1e828e0dd198008a0800e8a9871f9d4ad8ed3c18044e755a439973d3"
+    },
+    {
+      "bytes": 8249,
+      "path": "01_prepare.py",
+      "sha256": "0192eb808f4da82ae971cc5e748b3eca0cad6e416ca0ce60c38fc42aa7ed0916"
+    },
+    {
+      "bytes": 10755,
+      "path": "02b_benchmark_hz.py",
+      "sha256": "4108dea8ad57f26ade4bafc534e4403dba797c5765717ae1569a153cbe2235e4"
+    },
+    {
+      "bytes": 3096,
+      "path": "03_execute.py",
+      "sha256": "0aaae307f2ad1e49e397b9cecb7199a09e3ef6f38c4776ff9027c4348a06f0af"
+    },
+    {
+      "bytes": 1145,
+      "path": "04_setup.sh",
+      "sha256": "cebfb599e6b4d9ffddb9a19c5fa1db9b0300f89c585af7a72f1669d85816775a"
+    },
+    {
+      "bytes": 957,
+      "path": "05_local_sources.py",
+      "sha256": "d083ef6695135021b71aeb9a6261eca69ca890a845492bc287576b6eec30c375"
+    },
+    {
+      "bytes": 1993,
+      "path": "06_seal.py",
+      "sha256": "24bccd492b12d07553d7082a5d5c22763c4b2cf93c97bf44b0b7bb1dce06c977"
+    },
+    {
+      "bytes": 2716,
+      "path": "11_cpu_install.py",
+      "sha256": "fa52e290522069c9da08808834ad2dddecfeb643b393db8a5a65a64e76ee80b6"
+    },
+    {
+      "bytes": 6309,
+      "path": "20_analyze.py",
+      "sha256": "e696e6df22f8e40577872d6ced948e01a2ec6dceadccd587978a8b8fdd1015d0"
+    },
+    {
+      "bytes": 3477,
+      "path": "hz_adapter.py",
+      "sha256": "03a627664a87f4a229813b9fb8fde3fc71960fc1fb39cbb5dc37683cd78e344a"
+    },
+    {
+      "bytes": 2069,
+      "path": "io_utils.py",
+      "sha256": "8d739609b93b41aa301dd48e762b5036f76f7522662c92c9108bac2ab86009cb"
+    },
+    {
+      "bytes": 3018,
+      "path": "replay_hz.py",
+      "sha256": "97eb70ba62ada9d1f239aa77d4b3cc8ed20cc673d0de219929404d91e8d6f7e1"
+    },
+    {
+      "bytes": 1138,
+      "path": "test_latency.py",
+      "sha256": "ac859767cbfd004cb32eb1178b3fe3990b1658d08e90165841868775f7e463bb"
+    }
+  ],
+  "status": "running"
+}

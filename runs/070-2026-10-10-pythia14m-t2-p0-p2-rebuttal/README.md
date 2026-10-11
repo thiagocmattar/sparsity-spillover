@@ -1,6 +1,18 @@
 # Run070: 14M T2/P0 and T2/P2 rebuttal sweep
 
-Status: design and diagnostic inventory confirmed by the user on 10 October
+Status: complete. All ten conditions completed 712 real optimizer updates; all
+training artifacts passed local scientific and hash verification. All fifteen
+RTX5090 latency processes qualified on all 338 blocks with exact logits and loss
+relative to their own native anchors. All three owned Pods were deleted after
+verified retrieval; no new volume remains. The PDF passed rendered visual QA.
+
+See [results and interpretation](results/REPORT.md), [observation](observations/001-quality-sparsity-latency.md),
+[PDF](figures/01-quality-sparsity-latency.pdf), [compute closeout](results/compute-closeout.json),
+and [deployment/retry evidence](prelaunch/DEPLOYMENT-001.md). Estimated GPU cost:
+USD31.75 including setup/idle/transfers; provider billing is still partial.
+No manuscript revision or finding promotion was performed.
+
+Authorization: design and diagnostic inventory confirmed by the user on 10 October
 2026. The user approved launch with A100 on 10 October 2026 after reviewing the
 implemented run and selecting the cheaper GPU alternative. Ten Secure A100 SXM
 80GB workers replace the initial H100 proposal within the same USD100 envelope
