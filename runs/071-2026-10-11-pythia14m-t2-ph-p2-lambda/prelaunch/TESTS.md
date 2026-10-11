@@ -12,6 +12,7 @@ Executed in the repository Windows `.venv`; all exit codes0.
 | `python runs/071-2026-10-11-pythia14m-t2-ph-p2-lambda/inference/01_prepare.py verify` |1399 source/input identities verified |
 | `python -m compileall -q runs/071-2026-10-11-pythia14m-t2-ph-p2-lambda -x archive` |All run-local Python parses |
 | Git Bash `bash -n` separately for each of00_setup_remote.sh,08_pipeline.sh,inference/04_setup.sh |All three parse |
+| `python runs/071-2026-10-11-pythia14m-t2-ph-p2-lambda/07_prepare.py --tag 001` |Canonical cache byte/hash checks passed;223,688,275-byte committed source bundle sealed |
 
 The report's h/z count parser was also exercised on the existing complete
 Run070 P2/kappa0 BF16 diagnostic. Its integer pooled counters reproduce the

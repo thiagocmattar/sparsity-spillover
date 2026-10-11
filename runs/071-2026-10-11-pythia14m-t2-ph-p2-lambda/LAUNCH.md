@@ -132,6 +132,13 @@ buckets may lag teardown; distinguish posted billing from a time-based estimate.
 
 ## Transfer inventory and teardown
 
+- Prepared source bundle:223,688,275 bytes, SHA256
+  b7f6f7809c80c9110582162be1cf442260be65215282f1a14237648250cbb63b;
+  deployment commit28531a9159a6286e93563f6c9dee47dfda887d63. The actual Git
+  commit is retained in the bundle; no fabricated deployment commit is used.
+  [Canonical cache inventory](prelaunch/cache-inventory.json) passed a fresh
+  local byte/hash verification during packaging. This later documentation and
+  cache-ledger closeout does not change executable source identities.
 - Upload the committed source bundle, its SHA256 receipt and the56.3MB
   untrained random initialization snapshot. Build caches once from pinned HF
   revisions and require the canonical train/validation hashes before any
