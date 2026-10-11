@@ -19,6 +19,19 @@ contain their full range. Rendered visual review passed. Its
 [provenance](data/pressure-budget-provenance.json) and
 [visual QA](data/pressure-budget-visual-qa.json) are retained separately.
 
+The [31M/70M T2/Ph companion](figures/03-t2-ph-31m-70m-pressure-budget-by-kappa.pdf)
+extends the pressure-budget view to the larger models, with one panel per size
+and the same five-kappa key and logarithmic axes. Run054 supplies the completed
+31M cohort; Runs043/046 supply 70M. All ten conditions have 712 audited updates,
+lambda=b=1 and no overflow/skipped steps. The retired 31M partial attempt is
+excluded in favor of its completed replacement. All 7,120 plotted values match
+the raw events exactly; rendered visual review passed. See the
+[table](results/PRESSURE-BUDGET-SCALES.md),
+[observation and caption](observations/003-t2-ph-pressure-budget-scales.md),
+[full traces and provenance](data/pressure-budget-scales.json) and
+[visual QA](data/pressure-budget-scales-visual-qa.json). This extension uses only
+retained evidence, with no new training or cloud work.
+
 ## Scope and sources
 
 The exact retained scalar T2/Ph cohort used in Run070's latency comparison
@@ -72,6 +85,7 @@ or finding is promoted.
 ```powershell
 .venv/Scripts/python.exe analyses/044-2026-10-11-t2-ph-p2-ol1-geometry/01_geometry.py
 .venv/Scripts/python.exe analyses/044-2026-10-11-t2-ph-p2-ol1-geometry/02_pressure_budget.py
+.venv/Scripts/python.exe analyses/044-2026-10-11-t2-ph-p2-ol1-geometry/03_pressure_budget_scales.py
 .venv/Scripts/python.exe -m pytest -q analyses/044-2026-10-11-t2-ph-p2-ol1-geometry/test_geometry.py analyses/021-2026-09-10-training-results-figures/test_ol1_geometry.py
 ```
 
