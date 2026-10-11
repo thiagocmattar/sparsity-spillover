@@ -5,9 +5,12 @@ Compact current state; full history belongs to numbered runs and analyses.
 
 ## Current status
 
-[Run071](../runs/071-2026-10-11-pythia14m-t2-ph-p2-lambda/README.md) implements the
-confirmed 14M T2/Ph-P2 lambda1.5/2/5 sweep at kappa0/b1. Local checks passed;
-the tested RunPod launch proposal awaits separate approval. No new Pod exists.
+[Run071](../runs/071-2026-10-11-pythia14m-t2-ph-p2-lambda/results/REPORT.md) completed
+the confirmed 14M T2/Ph-P2 lambda1.5/2/5 sweep at kappa0/b1. Higher lambda worsens
+canonical FP16 loss in both recipes. Nine Blackwell benchmark processes qualify
+native modes; frozen K050 fails the unchanged logit bound, so sparse speedup is
+unestablished. All artifacts are locally verified; both Pods deleted. Estimated
+cost USD21.13 within USD30; posted billing remains partial.
 
 [Run070](../runs/070-2026-10-10-pythia14m-t2-p0-p2-rebuttal/results/REPORT.md)
 completed ten 14M T2/P0-P2 conditions and fifteen qualified RTX5090 latency

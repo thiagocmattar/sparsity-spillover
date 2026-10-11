@@ -1,6 +1,10 @@
 # Run071: 14M T2/Ph and T2/P2 lambda sweep at kappa=0
 
-Status: launch approved on 11 October 2026; training Pod created and setup in progress.
+Status: complete evidence collection and verified local retrieval. All six scientific
+training conditions and nine full benchmark processes completed. Native eager/graph
+qualified; frozen K050 and its no-skip control failed the unchanged numerical bound.
+Both owned Pods are deleted. See [results](results/REPORT.md),
+[observation](observations/01-lambda-sweep.md) and [cost](results/COST.md).
 The user confirmed the design and separately approved [LAUNCH.md](LAUNCH.md)
 with the combined USD30 ceiling. Execution receipts below record actual state.
 
@@ -187,3 +191,95 @@ volume is planned.
   All1399 frozen reference/source identities were reverified before packaging.
   Benchmark Pod creation is deferred until training progresses, reducing idle
   billing while leaving setup time before checkpoint arrival.
+- Pinned MiniPile caches rebuilt once: train1,000,000 documents/
+  1,491,711,416 tokens and validation500 documents/693,668 tokens, both exact
+  canonical SHA256. Training tokenization took900.47s; validation.45s.
+- All six completed preflight receipts were copied and audited locally:
+  exact runtime source/init/order, all338 validation blocks,36 successful
+  boundaries, complete diagnostics and checkpoint round-trips. Peak reserved
+  bytes61,400,416,256 in every condition. Median updates5.739--5.751s for
+  Ph and5.880--5.883s for P2, predicting68.1--69.8min of scientific training.
+  The lease validator passed the twenty-minute retrieval reserve. Preflight
+  receipts remain non-evidence mechanics checks; training restarted from the
+  canonical random step-zero bytes.
+- Benchmark Pod `1mp9zj77fys43l`, RTX PRO6000 Blackwell Server Edition96GB,
+  Secure US-NE-1, created UTC2026-10-11 15:08:28.588. Read-back matches the
+  approved image/GPU/workspace/rate USD2.49/hour; stop deadline UTC18:08:28.588.
+  [Lease](prelaunch/lease-latency-001.json) and
+  [fresh stock read](prelaunch/latency-launch-read-001.json). Provider/process
+  guards are armed. Exact58-package freeze and1399 input/source checks passed;
+  fixed kernel precompilation is underway before any trained checkpoint job.
+- Transport-only retries preserve the same sealed references-002 bundle:
+  direct SFTP001 averaged.28--.31MiB/s; larger-buffer retry002 measured about
+  .40--.47MiB/s; a hash-matched16MiB raw-SSH probe003 measured.403MiB/s.
+  Relay probe004 through the already-owned training Pod measured5.173MiB/s
+  on the same16MiB/hash. Resume through that relay completed the remaining
+  archive at5.224MiB/s, followed by full SHA256 verification before extraction.
+  No private key left the workstation, no added port or billable resource,
+  and no training/runtime scientific input changed. Exact probe results and
+  retry scripts are in `prelaunch/attempts/latency-upload-00{2,3,4}/`.
+  The two temporary remote probe files were hash-checked and removed after
+  their measurements were retained locally. Future pair delivery uses relay004
+  while the training Pod remains available; delete it only after all jobs arrive.
+
+- All six conditions completed712 updates with zero skipped updates/overflows.
+  Each worker archive and all62 member hashes passed local retrieval; all28
+  training control files also passed. The complete local cohort verifier passed.
+  All72 model snapshots and18 optimizer/scaler/RNG recovery states are retained
+  locally, outside Git. Every final checkpoint has all338 validation blocks.
+- All three immutable benchmark jobs arrived and each passed1415 identities.
+  The training Pod was terminated after these checks; the provider read confirms
+  its absence and its owned workstation guard was disarmed. See
+  [teardown receipt](prelaunch/teardown-training-a-001.json).
+- The initial detached benchmark wrapper lacked the venv Ninja PATH although
+  precompilation had succeeded inside the setup shell. The failed lambda2 smoke
+  was retained in the first infrastructure-attempt directory. Retry002 preserved
+  these files but attempted to reread guard settings that the guard deletes after
+  arming; retry003 started using the already-recorded approved deadline and
+  correct PATH. Neither attempt changed kernels, inputs or numerical bounds.
+- The lambda1.5 smoke completed but failed the unchanged elementwise logit
+  criterion for K050 and its no-skip control; native eager/graph passed.
+  Representative maximum absolute errors were1.25 on new P2 and.5625 on Base,
+  while relativeL2 and pooled smoke loss deltas remained within their bounds.
+  This is a numerical qualification failure, not a qualified speedup. Runtime
+  cause remains unresolved; no kernel retuning or tolerance relaxation was made.
+- Collection attempt004 runs the same frozen benchmark leaf/protocol for all
+  nine full processes, accepting only complete338-block evidence and qualified
+  native modes while retaining each sparse failure flag. Its completion means
+  evidence collection, not sparse qualification. The failed early smoke and
+  prior launch logs remain preserved. A separate sealer/retriever/report keeps
+  qualification failures explicit; the original qualified-only reducer remains
+  unchanged. Four focused tests passed for retaining negative flags, rejecting
+  incomplete coverage/mislabeled passes, and requiring qualified native modes.
+- Direct SSH monitoring later timed out while provider reads showed RUNNING
+  with GPU activity. Read-only container logs showed successful startup but
+  did not establish the connection-failure cause. The provider SSH proxy
+  requires a PTY; access005 retained its unsupported-PTY response, and access006
+  rejected unverified echoed markers. Access007 used complete-line markers and
+  a single base64-encoded command to read the terminal safely. No Pod restart,
+  image/port/GPU change or extra billable resource was needed.
+- The queue completed all nine full processes in833.75s. Every checkpoint's
+  native eager/graph passed all338 blocks in every process; all candidate and
+  no-skip modes failed numerical qualification. Their timings are diagnostic
+  evidence only. Three preliminary smokes remain excluded from final timing.
+- Access007 sealed and retrieved the same byte-identical archive through the
+  PTY proxy:5,656,463 bytes, SHA256
+  4d096ce206e6e60dedc141cac6ad4650563e574bd65e6aa452e74a5c7ebea8d4.
+  All189 member hashes passed locally. The report then audited all source,
+  checkpoint, GPU UUID, complete validation and paired timing identities,
+  preserving every negative qualification flag. Six scientific training
+  conditions were reverified against their retained checkpoints/inventories.
+- Benchmark Pod was terminated after verified retrieval and its workstation
+  guard disarmed. The account read-back contains only the original three EXITED
+  Pods and two unrelated volumes; no owned billable resource remains. See
+  [teardown](prelaunch/teardown-latency-001.json). Estimated GPU plus running
+  disk cost is USD21.13 versus the approved USD30 ceiling; posted billing is
+  partial and is not the final invoice. [Cost provenance](results/COST.json).
+- Higher lambda increases the measured BF16 candidate-path h zeros and MMA
+  bypass, but worsens canonical FP16 loss in both recipes. Qualified native
+  latency remains close to the retimed recipe-matched lambda1 control. A useful
+  sparse quality/latency gain is not established because sparse qualification
+  failed. No manuscript edit or research-finding promotion was made.
+  Raw failure captures containing validation token IDs, datasets, model weights,
+  recovery binaries, caches, transfer archives and transient logs remain outside
+  Git; their local retention and hashes are recorded in the transfer inventory.

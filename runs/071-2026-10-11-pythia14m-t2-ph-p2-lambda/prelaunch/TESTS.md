@@ -23,3 +23,22 @@ The CPU smoke was refreshed after deployment-source edits so its run-code
 identity matches the implemented files. None of these checks establishes
 CUDA FP16 production fit, CUDA numerical equivalence or benchmark latency.
 Full production preflights and scientific qualification require launch approval.
+
+## Post-approval transport correction
+
+Before benchmark deployment, `06_seal.py` was corrected to require this sweep's
+exact nine unique full processes, replacing an inherited fifteen-process count.
+`python -m pytest -q runs/071-2026-10-11-pythia14m-t2-ph-p2-lambda/inference/test_latency.py --basetemp=.pytest_tmp/run071-seal-fix`
+passed4 tests in.13s, including actual archive/member-hash verification and
+missing/duplicate-process rejection. Training runtime identity still matches
+the prelaunch CPU smoke and deployed commit28531a91. All1399 frozen identities
+passed again before sealing replacement benchmark bundle references-002.
+
+## Collection and report after numerical qualification failure
+
+Four focused recovery tests passed: two in
+`prelaunch/attempts/latency-execution-004/test_collection.py` and two in
+`test_evidence_report.py`. Complete unqualified sparse evidence retains its
+negative flag; incomplete blocks/predictions, unqualified native modes,
+duplicate/missing gate indices and incorrectly promoted qualification are
+rejected. Kernels, benchmark leaf, bounds and training inputs are unchanged.

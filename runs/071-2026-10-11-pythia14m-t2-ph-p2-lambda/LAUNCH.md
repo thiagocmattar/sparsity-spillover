@@ -1,9 +1,9 @@
 # Run071 launch proposal
 
-Status: awaiting explicit launch approval. Design confirmed on11 October2026;
-implementation and the checks below are complete. This document and
-[launch-definition.json](prelaunch/launch-definition.json) define the proposed
-billable work. No new Pod or network volume exists.
+Status: explicitly approved on11 October2026 within the combined USD30 ceiling.
+This document and [launch-definition.json](prelaunch/launch-definition.json)
+preserve the definition reviewed at approval. Actual creation, deployment and
+verification receipts are appended to the [execution record](README.md).
 
 ## Workload
 
