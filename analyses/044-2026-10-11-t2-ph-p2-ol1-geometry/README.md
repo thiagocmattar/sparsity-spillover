@@ -10,6 +10,15 @@ Start with the [figure](figures/01-t2-ph-p2-ol1-geometry.pdf),
 [numerical table](results/REPORT.md), [observation and caption](observations/001-t2-ph-p2-geometry.md),
 or [full reduction and provenance](data/geometry.json).
 
+The companion [pressure-budget figure by kappa](figures/02-t2-ph-p2-pressure-budget-by-kappa.pdf)
+separates T2/Ph and T2/P2 into two panels, identifying all five unsmoothed
+trajectories with the same color, line style and marker key in both panels.
+All 7,120 plotted ordinates match the retained traces exactly; shared axes
+contain their full range. Rendered visual review passed. Its
+[observation and caption](observations/002-pressure-budget-by-kappa.md),
+[provenance](data/pressure-budget-provenance.json) and
+[visual QA](data/pressure-budget-visual-qa.json) are retained separately.
+
 ## Scope and sources
 
 The exact retained scalar T2/Ph cohort used in Run070's latency comparison
@@ -62,6 +71,7 @@ or finding is promoted.
 
 ```powershell
 .venv/Scripts/python.exe analyses/044-2026-10-11-t2-ph-p2-ol1-geometry/01_geometry.py
+.venv/Scripts/python.exe analyses/044-2026-10-11-t2-ph-p2-ol1-geometry/02_pressure_budget.py
 .venv/Scripts/python.exe -m pytest -q analyses/044-2026-10-11-t2-ph-p2-ol1-geometry/test_geometry.py analyses/021-2026-09-10-training-results-figures/test_ol1_geometry.py
 ```
 

@@ -16,3 +16,8 @@
 One seed; historical Ph training sessions. Ph averages 6 tensors, P2 12; eligible pools are 65/69 tensors. Global geometry does not isolate z or demonstrate quality/latency gains.
 
 IQRs describe training-step variation. All aligned zeros and first zero-LR boundaries are included. The shaded left-axis region is linear below .001%; the right axis is logarithmic. The retained logs, executed geometry-code identities and full traces are in [geometry.json](../data/geometry.json).
+
+The companion [pressure-budget figure by kappa](../figures/02-t2-ph-p2-pressure-budget-by-kappa.pdf)
+shows the same unsmoothed traces in separate Ph/P2 panels with a common threshold
+legend and identical logarithmic axes. Its [observation](../observations/002-pressure-budget-by-kappa.md)
+includes per-threshold median and final ratios, source provenance and visual QA.
