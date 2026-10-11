@@ -11,6 +11,8 @@ canonical FP16 loss in both recipes. Nine Blackwell benchmark processes qualify
 native modes; frozen K050 fails the unchanged logit bound, so sparse speedup is
 unestablished. All artifacts are locally verified; both Pods deleted. Estimated
 cost USD21.13 within USD30; posted billing remains partial.
+[Analysis045](../analyses/045-2026-10-11-t2-ph-p2-lambda-sweep/README.md) provides
+loss, per-layer sparsity/MMA, latency, OL1, logical-product and weight-norm tables.
 
 [Run070](../runs/070-2026-10-10-pythia14m-t2-p0-p2-rebuttal/results/REPORT.md)
 completed ten 14M T2/P0-P2 conditions and fifteen qualified RTX5090 latency
