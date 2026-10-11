@@ -62,3 +62,9 @@ All fifteen scientific processes qualified every mode on all 338 blocks. Every r
 Ten training conditions completed 712 real updates with no skips. All 120 model checkpoints and 30 optimizer/scaler/RNG recovery states, full validation, activations/weight norms/logical counters and training-time gradient/OL1 geometry are retained locally. Sealed training/control/latency inventories were hash-verified before each owned Pod was deleted. Provider inventory confirms no experiment Pod or new volume remains. See [compute closeout](compute-closeout.json) and [deployment evidence](../prelaunch/DEPLOYMENT-001.md).
 
 The PDF was rendered with Poppler and visually reviewed: both panels, legends, symbols and axis labels are legible without clipping or overlap. No manuscript or research finding was promoted.
+
+## OL1 geometry: T2/Ph and T2/P2
+
+The requested companion [figure](../../../analyses/044-2026-10-11-t2-ph-p2-ol1-geometry/figures/01-t2-ph-p2-ol1-geometry.pdf) follows the manuscript two-panel style: median/IQR removed component across thresholds, and individual/pointwise-median pressure-budget trajectories. [Analysis044](../../../analyses/044-2026-10-11-t2-ph-p2-ol1-geometry/README.md) owns the [numerical table](../../../analyses/044-2026-10-11-t2-ph-p2-ol1-geometry/results/REPORT.md), full traces, provenance and caption.
+
+P2 has larger median pre-cap ratios at all thresholds, but lower median removed components at 0/.01/.05 and an exact zero median at .5 (481/712 aligned boundaries). The left axis retains that zero in a small linear region rather than imposing a positive floor. Ph and P2 average 6/12 captured tensors and use global pools of 65/69 eligible parameter tensors; this does not isolate z. All 7,120 boundaries passed the geometry audit. Seven tests and PDF visual QA passed; no new cloud work was needed.

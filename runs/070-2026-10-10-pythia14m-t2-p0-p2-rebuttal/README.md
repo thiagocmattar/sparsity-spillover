@@ -140,3 +140,7 @@ retained under `prelaunch/`.
 Artifacts become append-only after execution. Infrastructure retries receive
 new attempt records; changing a scientific input requires a new numbered run.
 Do not stage active artifacts, datasets, weights, runtime caches or credentials.
+
+## Added OL1 geometry comparison
+
+[Analysis044](../../analyses/044-2026-10-11-t2-ph-p2-ol1-geometry/README.md) adds the requested manuscript-style T2/Ph versus T2/P2 geometry [PDF](../../analyses/044-2026-10-11-t2-ph-p2-ol1-geometry/figures/01-t2-ph-p2-ol1-geometry.pdf), [table](../../analyses/044-2026-10-11-t2-ph-p2-ol1-geometry/results/REPORT.md) and source-linked observation. It audits all 7,120 retained optimizer boundaries and preserves the exact zero P2 median at kappa .5. Seven focused tests and rendered visual QA passed. This is local cross-run analysis of Runs041/044/070; the training and timing evidence remains unchanged.

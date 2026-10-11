@@ -11,6 +11,7 @@ processes. P2 improves quality/latency over P0 at kappa 0/.01/.05 but worsens
 quality at .1/.5; matched Ph has lower loss at every threshold. All artifacts
 are locally verified, the PDF passed visual QA, and all three owned Pods are
 deleted. GPU cost is estimated USD31.75; final billing is still pending.
+[Analysis044](../analyses/044-2026-10-11-t2-ph-p2-ol1-geometry/README.md) adds the requested Ph/P2 OL1 geometry figure.
 
 [Analysis043](../analyses/043-2026-10-09-global-tile-head-frontier/README.md)
 consolidates 87 retained 14M execution points, common latency decomposition and
