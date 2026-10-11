@@ -12,6 +12,23 @@ Qualified native graph latency remains close to the matched λ=1 controls.
 checkpoint/process. Their faster timings and MMA counters are descriptive
 evidence from an unqualified path; they establish no sparse speedup.**
 
+The [14M latency-quality figure](figures/01-14m-t2-ph-p2-latency-quality.pdf)
+combines all 16 measured recipe/κ/λ conditions, native/K050 execution,
+retimed λ=1 controls and Base references. RTX5090 and Blackwell occupy separate
+panels with shared axes; crossed Blackwell points remain unqualified.
+[Coordinates](results/LATENCY-QUALITY-POINTS.md),
+[source record](data/latency-quality.json), and
+[caption/limits](observations/002-latency-quality-grid.md) accompany the PDF.
+
+The [OL1 figure versus lambda](figures/02-14m-t2-ph-p2-ol1-by-lambda.pdf)
+holds κ=0 and b=1 fixed, showing median/IQR opposing component and pre-cap
+pressure budget for λ=1/1.5/2/5. It retains the earlier **unweighted**
+opposing-component definition; the budget ratio includes λ.
+[Table](results/LAMBDA-GEOMETRY.md), [full traces](data/lambda-geometry.json)
+and [caption](observations/003-ol1-geometry-by-lambda.md) explain the distinction.
+Both PDFs passed numerical [verification](data/figure-verification.json) and
+Poppler [visual QA](data/figure-visual-qa.json).
+
 ## Tables
 
 | Table | Contents |
@@ -103,6 +120,9 @@ run folders outside Git.
 ```powershell
 .venv/Scripts/python.exe analyses/045-2026-10-11-t2-ph-p2-lambda-sweep/01_tables.py
 .venv/Scripts/python.exe analyses/045-2026-10-11-t2-ph-p2-lambda-sweep/02_verify_tables.py
+.venv/Scripts/python.exe analyses/045-2026-10-11-t2-ph-p2-lambda-sweep/03_latency_quality.py
+.venv/Scripts/python.exe analyses/045-2026-10-11-t2-ph-p2-lambda-sweep/04_lambda_geometry.py
+.venv/Scripts/python.exe analyses/045-2026-10-11-t2-ph-p2-lambda-sweep/05_verify_figures.py
 ```
 
 The builder checks incoming transfer hashes and sealed job/diagnostic identities,
@@ -110,8 +130,11 @@ complete training and validation coverage, checkpoint matching, repeated
 control consistency, integer pooling, source-report agreement and paired timing
 ratios. Independent verification checks 115 source identities, 102 canonical
 and 108 BF16 site/layer records, 5,696 OL1 boundaries, rendered rate/loss tables,
-60 timing modes and their numerical qualification labels. All ten Markdown
+60 timing modes and their numerical qualification labels. All twelve Markdown
 table files pass column-count checks, including escaped mathematical vertical bars.
+Figure verification checks all 48 plotted latency observations, 12 numerical
+failure overlays, four Base observations, every opposing/budget trace, eight
+median/IQR summaries and their actual Matplotlib coordinates/intervals.
 
 The manuscript connection is the OL1 update/budget definition in
 `manuscript/draft/08-appendix-interventions.tex` and the quality/execution
