@@ -1,15 +1,15 @@
 {
   "status": "passed",
-  "reviewed_at": "2026-10-11T20:54:54.910404+00:00",
+  "reviewed_at": "2026-10-11T21:46:32.534986+00:00",
   "renderer": "pdftoppm -singlefile -png",
   "outputs": [
     {
       "path": "analyses/045-2026-10-11-t2-ph-p2-lambda-sweep/figures/01-14m-t2-ph-p2-latency-quality.pdf",
-      "bytes": 30552,
-      "sha256": "2ddc158f3538c05b383c57fe9b7619ed8f7b9dbf4266d7c289e45f504e3d5707",
-      "render_sha256": "9f160822b76613c924ec169ad31e2cb3f7c3cd87be276c3f22a2e97e6488512b",
-      "render_dpi": 140,
-      "review": "passed; labels/legend/axes/markers/intervals legible, no clipping or overlap",
+      "bytes": 27416,
+      "sha256": "61bbd8b9219f7285e1ebd62687fedccb0c03523a896032874768eb47d42f73c1",
+      "render_sha256": "7a7822226043f8eec7b0cdaa83d4fb5ee9c5b2cdcdc3215c3782859ef7bbc868",
+      "render_dpi": 145,
+      "review": "passed; qualified timings only; all requested parameters and Base references present; axes, labels, markers and ranges legible; no clipping or text overlap; coincident values retained",
       "temporary_render_retained": false
     },
     {
@@ -19,20 +19,42 @@
       "render_sha256": "528e6f0886256dd88af22e6bfa46eb0d78f88cd558f63b591faa327bcd4f5998",
       "render_dpi": 150,
       "review": "passed; labels/legend/axes/markers/intervals legible, no clipping or overlap",
+      "temporary_render_retained": false,
+      "reviewed_at": "2026-10-11T20:54:54.910404+00:00"
+    },
+    {
+      "path": "analyses/045-2026-10-11-t2-ph-p2-lambda-sweep/figures/03-14m-t2-ph-p2-lambda-quality-latency.pdf",
+      "bytes": 25847,
+      "sha256": "b68437c174c8dc435cc5e3733bb348b0bf5312ad97dcc85e23f5cd9c18d5b7a1",
+      "render_sha256": "842612109ff857f178878650b8c5bedb456a2ba7b7b7c2f4e4fc9d9006a06d94",
+      "render_dpi": 145,
+      "review": "passed; qualified timings only; all requested parameters and Base references present; axes, labels, markers and ranges legible; no clipping or text overlap; coincident values retained",
       "temporary_render_retained": false
     }
   ],
   "latency_checks": [
-    "16 measured recipe/kappa/lambda conditions; 14M only",
-    "separate GPU panels with shared axes",
-    "Base references and repeated lambda=1 controls visible",
-    "12 crossed sparse failures preserved",
-    "legend clear of title and axis labels"
+    "one panel; quality X / latency Y",
+    "all 16 measured Ph/P2 recipe/kappa/lambda conditions, 14M only",
+    "all five kappa labels and all new lambda labels present for both recipes",
+    "26 fastest qualified observations; zero unqualified plotted",
+    "four Base references and all separate lambda=1 controls retained",
+    "distinct RTX5090 K050 circles / Blackwell native squares; no hardware pooling or rescaling",
+    "slower same-checkpoint native controls omitted for clarity",
+    "legend, titles, axes and parameter labels clear"
   ],
   "geometry_checks": [
     "kappa=0/b=1; lambda=1/1.5/2/5",
     "unweighted opposing component explicit",
     "pressure budget includes lambda; cap line b=1",
     "all eight median/IQR points visible"
+  ],
+  "lambda_quality_latency_checks": [
+    "two panels; lambda X in both; quality left / latency right",
+    "eight checkpoints at kappa=0/b=1; lambda=1/1.5/2/5",
+    "15 qualified native Blackwell timings; no failed K050 points or labels",
+    "all three lambda=1 control retimings retained per recipe",
+    "Base no-OL1 reference loss and group-positioned timing stars explicit",
+    "true lambda positions, no jitter; coincident values retained",
+    "latency detail range 0.620-0.709 ms contains every process median"
   ]
 }

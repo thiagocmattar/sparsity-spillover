@@ -13,7 +13,8 @@ unestablished. All artifacts are locally verified; both Pods deleted. Estimated
 cost USD21.13 within USD30; posted billing remains partial.
 [Analysis045](../analyses/045-2026-10-11-t2-ph-p2-lambda-sweep/README.md) provides
 loss, per-layer sparsity/MMA and OL1 tables, plus the complete measured 14M
-Ph/P2 latency-quality grid and OL1 geometry versus lambda PDFs.
+Ph/P2 single-panel quality-X/latency-Y grid, quality/latency versus lambda,
+and OL1 geometry PDFs. [Plotting](PLOTTING.md) records the user's axis convention.
 
 [Run070](../runs/070-2026-10-10-pythia14m-t2-p0-p2-rebuttal/results/REPORT.md)
 completed ten 14M T2/P0-P2 conditions and fifteen qualified RTX5090 latency

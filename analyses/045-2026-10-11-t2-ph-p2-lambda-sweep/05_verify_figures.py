@@ -36,10 +36,11 @@ def checked(source):
 def main():
     latency = read(HERE / 'data/latency-quality.json')
     geometry = read(HERE / 'data/lambda-geometry.json')
-    identities = {s['path']: s for d in (latency, geometry) for s in d['sources']}
+    sweep = read(HERE / 'data/lambda-quality-latency.json')
+    identities = {s['path']: s for d in (latency, geometry, sweep) for s in d['sources']}
     for source in identities.values():
         checked(source)
-    for d in (latency, geometry):
+    for d in (latency, geometry, sweep):
         checked(d['output'])
         info = subprocess.run(['pdfinfo', str(REPO / d['output']['path'])],
                               capture_output=True, text=True, check=True).stdout
@@ -49,15 +50,54 @@ def main():
     assert sum(p['family'] == 'Base' for p in latency['points']) == 4
     plot = load('latency_plot_for_audit', '03_latency_quality.py')
     figure = plot.make_figure(latency); figure.canvas.draw()
-    for ax, gpu in zip(figure.axes, ('RTX5090', 'Blackwell')):
-        rows = [p for p in latency['points'] if p['gpu'] == gpu]
-        expected = [(p['latency_ms'], p['loss']) for p in rows]
-        expected += [(p['latency_ms'], p['loss']) for p in rows if not p['qualified']]
+    assert len(figure.axes) == 1, 'Standing user convention: one panel'
+    ax = figure.axes[0]; rows = plot.display_points(latency)
+    assert len(rows) == latency['plotted_observations'] == 26 and all(p['qualified'] for p in rows)
+    assert {(p['family'], p['kappa'], p['lambda']) for p in rows if p['family'] != 'Base'} == {
+        (p['family'], p['kappa'], p['lambda']) for p in latency['points'] if p['family'] != 'Base'}
+    for p in rows:
+        matched = [q for q in latency['points'] if q['qualified'] and
+                   all(q[k] == p[k] for k in ('gpu', 'family', 'kappa', 'lambda', 'benchmark_group'))]
+        assert p['latency_ms'] == min(q['latency_ms'] for q in matched)
+    expected = [(p['loss'], p['latency_ms']) for p in rows]
+    actual = [tuple(float(x) for x in offsets) for c in ax.collections for offsets in c.get_offsets()]
+    assert sorted(actual) == sorted(expected)
+    assert 'Quality' in ax.get_xlabel() and 'latency' in ax.get_ylabel()
+    assert all(ax.get_xlim()[0] < x < ax.get_xlim()[1] and ax.get_ylim()[0] < y < ax.get_ylim()[1]
+               for x, y in expected)
+    labels = [text.get_text() for text in ax.texts]
+    assert all(labels.count(f'κ={k:g}') == 2 for k in (0, .01, .05, .1, .5))
+    assert all(labels.count(f'λ={lam:g}') == 2 for lam in (1.5, 2, 5))
+    assert labels.count('λ=1 controls') == 2
+    bars = [line for line in ax.lines if len(line.get_xdata()) == 2 and
+            line.get_xdata()[0] == line.get_xdata()[1]]
+    assert sorted((tuple(line.get_xdata()), tuple(line.get_ydata())) for line in bars) == sorted(
+        ((p['loss'], p['loss']), (min(p['process_medians']), max(p['process_medians']))) for p in rows)
+    renderer = figure.canvas.get_renderer(); legend_box = figure.legends[0].get_window_extent(renderer)
+    assert all(not legend_box.overlaps(ax.xaxis.label.get_window_extent(renderer)) for ax in figure.axes)
+    plt.close(figure)
+    assert sweep['latency_points'] == [p for p in latency['points'] if p['gpu'] == 'Blackwell' and p['qualified']]
+    assert {(p['family'], p['lambda'], p['loss'], p['checkpoint_sha256']) for p in sweep['quality_points']} == {
+        (p['family'], p['lambda'], p['loss'], p['checkpoint_sha256']) for p in sweep['latency_points'] if p['family'] != 'Base'}
+    assert len(sweep['quality_points']) == 8 and len(sweep['latency_points']) == 15
+    assert all(p['qualified'] and p['mode'] == 'native' for p in sweep['latency_points'])
+    assert {p['loss'] for p in sweep['latency_points'] if p['family'] == 'Base'} == {sweep['base_loss']}
+    plot = load('lambda_quality_latency_for_audit', '06_lambda_quality_latency.py')
+    figure = plot.make_figure(sweep); figure.canvas.draw()
+    assert len(figure.axes) == 2
+    expected_quality = [(p['lambda'], p['loss']) for p in sweep['quality_points']]
+    expected_latency = [(plot.display_lambda(p), p['latency_ms']) for p in sweep['latency_points']]
+    for ax, expected in zip(figure.axes, (expected_quality, expected_latency)):
         actual = [tuple(float(x) for x in offsets) for c in ax.collections for offsets in c.get_offsets()]
         assert sorted(actual) == sorted(expected)
-        assert all(ax.get_xlim()[0] < x < ax.get_xlim()[1] and ax.get_ylim()[0] < y < ax.get_ylim()[1]
-                   for x, y in expected)
-    # Ensure legend and x labels occupy disjoint boxes after the layout repair.
+        assert all(ax.get_xlim()[0] < x < ax.get_xlim()[1] and ax.get_ylim()[0] < y < ax.get_ylim()[1] for x, y in expected)
+        assert list(ax.get_xticks()) == [1, 1.5, 2, 5]
+    assert any(list(line.get_ydata()) == [sweep['base_loss'], sweep['base_loss']] for line in figure.axes[0].lines)
+    bars = [line for line in figure.axes[1].lines if len(line.get_xdata()) == 2 and
+            line.get_xdata()[0] == line.get_xdata()[1]]
+    assert sorted((tuple(line.get_xdata()), tuple(line.get_ydata())) for line in bars) == sorted(
+        ((plot.display_lambda(p), plot.display_lambda(p)), (min(p['process_medians']), max(p['process_medians'])))
+        for p in sweep['latency_points'])
     renderer = figure.canvas.get_renderer(); legend_box = figure.legends[0].get_window_extent(renderer)
     assert all(not legend_box.overlaps(ax.xaxis.label.get_window_extent(renderer)) for ax in figure.axes)
     plt.close(figure)
@@ -87,11 +127,15 @@ def main():
             assert all(ax.get_ylim()[0] <= y <= ax.get_ylim()[1] for segment in expected for _, y in segment)
     plt.close(figure)
     report = dict(status='passed', source_identities=len(identities),
-        plotted_latency_observations=48, measured_grid_conditions=16, baseline_observations=4,
-        unqualified_sparse_observations=12, audited_optimizer_boundaries=5696,
+        retained_latency_observations=48, plotted_latency_observations=26,
+        measured_grid_conditions=16, baseline_observations=4,
+        unqualified_measurements_excluded=12, slower_qualified_native_observations_omitted=10,
+        unqualified_plotted_observations=0, audited_optimizer_boundaries=5696,
         geometry_summary_points=8, displayed_coordinate_and_iqr_checks='passed',
-        pdf_pages=[1, 1], legend_xlabel_overlap=False,
-        outputs=[d['output'] for d in (latency, geometry)],
+        tradeoff_layout='one panel; quality X, latency Y; explicit kappa/lambda labels',
+        lambda_quality_checkpoints=8, lambda_latency_observations=15,
+        pdf_pages=[1, 1, 1], legend_xlabel_overlap=False,
+        outputs=[d['output'] for d in (latency, geometry, sweep)],
         verifier_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
     (HERE / 'data/figure-verification.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8', newline='\n')
     print('PASS: all plotted coordinates, 5,696 opposing/budget values, quantiles, intervals, source/PDF hashes and qualification labels.')

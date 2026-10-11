@@ -3,6 +3,21 @@
 Every figure answers a stated research question and is owned by the numbered run
 or analysis that created it.
 
+## Standing user convention (11 October 2026)
+
+When the user asks for latency versus quality (including "latency by quality"),
+put **quality on X and latency on Y** and use **a single panel**, unless the
+user explicitly requests a different layout. Name the quality metric and its
+direction; validation loss is lower-is-better. Include the references the user
+mentioned and all measured conditions in the requested cohort, including each
+requested recipe, kappa and lambda. Label parameter values explicitly. Missing
+parameter combinations remain unmeasured; do not imply a fully crossed grid.
+
+Keep hardware/session identities and numerical qualification visible in that
+single panel. Combining the display does not authorize pooling or rescaling
+incompatible measurements or claiming cross-hardware speedup. Record the exact
+cohort and references in the observation and coordinate table.
+
 ## Required practice
 
 1. Put the plotting script beside the owning run/analysis as a numbered script.

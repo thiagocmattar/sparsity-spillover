@@ -25,6 +25,9 @@ manuscript, operational definitions, and implementation.
   reports, even when the user's message is in Portuguese.
 - Expect transcription errors, especially in technical terms, acronyms, names,
   and spelling.
+- For latency-quality plots, always put quality on X and latency on Y, use one
+  panel, and include the references and complete measured recipe/parameter
+  cohort requested by the user. See `research/PLOTTING.md` for this convention.
 - Use the conversation and repository context to recover the intended meaning
   when it is clear. If ambiguity remains and could change the scientific
   interpretation or requested action, ask for clarification before proceeding.
