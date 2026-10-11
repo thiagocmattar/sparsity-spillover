@@ -5,6 +5,10 @@ Compact current state; full history belongs to numbered runs and analyses.
 
 ## Current status
 
+[Run071](../runs/071-2026-10-11-pythia14m-t2-ph-p2-lambda/README.md) implements the
+confirmed 14M T2/Ph-P2 lambda1.5/2/5 sweep at kappa0/b1. Local checks passed;
+the tested RunPod launch proposal awaits separate approval. No new Pod exists.
+
 [Run070](../runs/070-2026-10-10-pythia14m-t2-p0-p2-rebuttal/results/REPORT.md)
 completed ten 14M T2/P0-P2 conditions and fifteen qualified RTX5090 latency
 processes. P2 improves quality/latency over P0 at kappa 0/.01/.05 but worsens

@@ -1,0 +1,101 @@
+{
+  "status": "awaiting_launch_approval",
+  "design_authorization": "User confirmed the six-condition 14M design, kappa=0, lambda=1.5/2/5, b=1, complete diagnostics and retained checkpoints",
+  "maximum_total_usd": 30,
+  "expected_elapsed_minutes": [
+    100,
+    140
+  ],
+  "pods": [
+    {
+      "role": "training-a",
+      "body": {
+        "image": "runpod/pytorch@sha256:0a360022e8de4375af99430f84e8b38951acc397252163a37ceac7204d01be35",
+        "ports": [
+          "22/tcp"
+        ],
+        "startSsh": true,
+        "startJupyter": false,
+        "cloud": "SECURE",
+        "disk": 50,
+        "name": "run071-training-a-001",
+        "gpu": {
+          "id": "NVIDIA A100-SXM4-80GB",
+          "count": 6,
+          "minCudaVersion": "12.8"
+        },
+        "dataCenterIds": [
+          "US-MD-1",
+          "EUR-IS-1",
+          "US-KS-2"
+        ],
+        "mounts": {
+          "persistent": {
+            "path": "/workspace",
+            "size": 80
+          }
+        }
+      },
+      "maximum_hours_from_creation": 2,
+      "hourly_gpu_rate_usd": 10.74
+    },
+    {
+      "role": "latency",
+      "body": {
+        "image": "runpod/pytorch@sha256:0a360022e8de4375af99430f84e8b38951acc397252163a37ceac7204d01be35",
+        "ports": [
+          "22/tcp"
+        ],
+        "startSsh": true,
+        "startJupyter": false,
+        "cloud": "SECURE",
+        "disk": 50,
+        "name": "run071-latency-001",
+        "gpu": {
+          "id": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+          "count": 1,
+          "minCudaVersion": "12.8"
+        },
+        "dataCenterIds": [
+          "US-MD-1",
+          "US-NE-1",
+          "US-NC-2",
+          "US-MO-2",
+          "US-PA-1",
+          "CA-MTL-3",
+          "EU-CZ-1",
+          "EUR-IS-1",
+          "EUR-IS-2"
+        ],
+        "mounts": {
+          "persistent": {
+            "path": "/workspace",
+            "size": 40
+          }
+        }
+      },
+      "maximum_hours_from_creation": 3,
+      "hourly_gpu_rate_usd": 2.49
+    }
+  ],
+  "maximum_gpu_usd": 28.95,
+  "storage": {
+    "source_url": "https://docs.runpod.io/pods/pricing",
+    "read_utc": "2026-10-11",
+    "running_disk_usd_per_gb_month": 0.1,
+    "stopped_workspace_usd_per_gb_month": 0.2,
+    "month_hours_for_estimate": 720,
+    "maximum_running_disk_usd": 0.07361111111111111,
+    "two_hour_stopped_workspace_reserve_usd": 0.06666666666666667,
+    "new_network_volumes": 0,
+    "transfer_provider_fee_usd": 0
+  },
+  "deadline_action": "stop_preserve_workspace; terminate only after complete locally hash-verified retrieval",
+  "monitor_interval_seconds": 60,
+  "stale_event_seconds": 600,
+  "training_retrieval_reserve_seconds": 1200,
+  "latency_leaf_timeout_seconds": 600,
+  "latency_retrieval_reserve_seconds": 300,
+  "retries": "No additional billable Pod or extended lease is approved; quote any replacement before creating it",
+  "image_source": "Fresh list_pods read: preexisting qa00sm05lmrs7w has the exact pinned digest; no mutation of it is authorized"
+}
