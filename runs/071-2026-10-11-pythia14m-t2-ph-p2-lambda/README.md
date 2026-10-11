@@ -1,9 +1,8 @@
 # Run071: 14M T2/Ph and T2/P2 lambda sweep at kappa=0
 
-Status: implemented and locally checked; awaiting separate launch approval.
-The user confirmed this design on 11 October 2026. No Pod has been created
-and no scientific condition has run. [LAUNCH.md](LAUNCH.md) is the concrete
-execution proposal, not an authorization record.
+Status: launch approved on 11 October 2026; training Pod created and setup in progress.
+The user confirmed the design and separately approved [LAUNCH.md](LAUNCH.md)
+with the combined USD30 ceiling. Execution receipts below record actual state.
 
 ## Question and scientific comparison
 
@@ -164,3 +163,27 @@ at creation-time deadlines, preserving workspace; terminate only after local
 hash/scientific verification. Final account audit preserves the three unrelated
 EXITED Pods and two unrelated volumes. No push, manuscript edit or new network
 volume is planned.
+
+## Execution record: attempt001
+
+- Training Pod `38t1uczrl6uyna`, six A100 SXM80GB, Secure US-MD-1, read-back
+  rate USD10.74/hour, created UTC2026-10-11 14:20:28.673. Exact approved image,
+  GPU count and workspace verified; creation-time deadline UTC16:20:28.673.
+  [Lease receipt](prelaunch/lease-training-a-001.json) and
+  [fresh catalog/approval read](prelaunch/launch-read-001.json).
+- Deployment uses the unchanged training source bundle from commit28531a91.
+  Both source and random step-zero model were SHA256 verified on the Pod.
+  A hidden workstation provider-stop guard and credential-free Pod process
+  guard are armed. The detached setup/cache/preflight/training pipeline started.
+- Before benchmark deployment, corrected the inherited latency sealer's old
+  fifteen-process count. It now requires the exact nine unique processes of
+  this approved sweep. This transport correction changes no scientific input
+  or training runtime identity. Four latency tests passed, including sealing
+  all nine qualified results and verifying every archived byte/hash, while
+  rejecting missing or duplicate processes.
+- Benchmark reference bundle `references-002.tar` supersedes the undeployed
+  `references-001.tar`:205,332,480 bytes, SHA256
+  395ddb32ef2a77ae977b04b6bad5861303ecb729bfaf71c595f95d1e85993033.
+  All1399 frozen reference/source identities were reverified before packaging.
+  Benchmark Pod creation is deferred until training progresses, reducing idle
+  billing while leaving setup time before checkpoint arrival.

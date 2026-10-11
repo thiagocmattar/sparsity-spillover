@@ -38,3 +38,34 @@ def test_lambda_job_retains_both_references_without_key_collision():
     with pytest.raises(ValueError,match='sites differ'):checkpoint_map(bad)
     bad=deepcopy(job);bad['checkpoints'][3]['source_condition']['pressure_weight']=2.
     with pytest.raises(ValueError,match='Lambda/budget'):checkpoint_map(bad)
+
+
+def test_seal_requires_all_nine_unique_qualified_processes(tmp_path, monkeypatch):
+    import json
+    import tarfile
+    from io_utils import write, sha
+    spec=importlib.util.spec_from_file_location('run071_latency_seal',Path(__file__).with_name('06_seal.py'))
+    sealer=importlib.util.module_from_spec(spec);spec.loader.exec_module(sealer)
+    root=tmp_path/'inference';control=tmp_path/'control';control.mkdir()
+    (control/'pipeline.exit').write_text('0\n')
+    monkeypatch.setattr(sealer,'RUN',root)
+    monkeypatch.setattr(sealer,'Path',lambda ignored:control)
+    monkeypatch.setattr(sealer,'record',lambda path:dict(path=path.relative_to(root).as_posix(),bytes=path.stat().st_size,sha256=sha(path)))
+    monkeypatch.setattr(sys,'argv',['06_seal.py','--tag','001'])
+    names=[f'lambda-{token}-r{replicate}-001' for token in ('1p5','2','5') for replicate in (1,2,3)]
+    write(root/'config.json',dict(lambda_tokens=['1p5','2','5'],process_replicates=3))
+    for name in names:
+        write(root/'artifacts/attempts'/name/'result.json',dict(status='complete',qualified=True))
+    for bad in (names[:-1],names[:-1]+names[:1],names+names):
+        write(root/'runtime/queue-status.json',dict(stage='complete',completed=bad))
+        with pytest.raises(RuntimeError,match='Complete queue'):sealer.main()
+    write(root/'runtime/queue-status.json',dict(stage='complete',completed=names))
+    sealer.main()
+    inventory=json.loads((root/'transfer/latency-001.tar.inventory.json').read_text())
+    assert sum(row['bytes'] for row in inventory['files'])==inventory['total_bytes']
+    assert len([row for row in inventory['files'] if row['path'].endswith('result.json')])==9
+    with tarfile.open(root/'transfer/latency-001.tar.gz') as archive:
+        for row in inventory['files']:
+            import hashlib
+            payload=archive.extractfile(row['path']).read()
+            assert len(payload)==row['bytes'] and hashlib.sha256(payload).hexdigest()==row['sha256']

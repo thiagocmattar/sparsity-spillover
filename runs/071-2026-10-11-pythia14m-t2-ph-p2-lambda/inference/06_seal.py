@@ -9,7 +9,12 @@ def main():
     parser=argparse.ArgumentParser();parser.add_argument('--tag',default='001');args=parser.parse_args()
     if not args.tag.isalnum():parser.error('Alphanumeric tag required')
     queue=read(RUN/'runtime/queue-status.json')
-    if queue['stage']!='complete' or len(queue['completed'])!=15:raise RuntimeError('Complete queue required')
+    config=read(RUN/'config.json')
+    expected={f'lambda-{token}-r{replicate}-001'
+              for token in config['lambda_tokens']
+              for replicate in range(1,config['process_replicates']+1)}
+    if queue['stage']!='complete' or len(queue['completed'])!=len(expected) or set(queue['completed'])!=expected:
+        raise RuntimeError('Complete queue required')
     for name in queue['completed']:
         r=read(RUN/'artifacts/attempts'/name/'result.json')
         if r['status']!='complete' or not r['qualified']:raise RuntimeError('Complete qualified leaf required')
