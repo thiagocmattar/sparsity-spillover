@@ -32,6 +32,15 @@ the raw events exactly; rendered visual review passed. See the
 [visual QA](data/pressure-budget-scales-visual-qa.json). This extension uses only
 retained evidence, with no new training or cloud work.
 
+The [sparsity and MMA-bypass table](results/SPARSITY-MMA.md) covers T2/Ph at
+14M/31M/70M and T2/P2 at 14M, all five kappas. It uses exact-zero BF16 runtime
+operands and MMA counters from the same full-validation pass for each checkpoint,
+pooling integers across all six layers. The [count/provenance record](data/sparsity-mma.json)
+retains per-layer counts and checkpoint identities; [O004](observations/004-sparsity-mma-table.md)
+documents precision, kernel differences and the SIMT/padded-MMA denominator.
+Two focused tests passed; all 80 displayed percentages and 92 source identities
+were verified. See the [verification record](data/sparsity-mma-verification.json).
+
 ## Scope and sources
 
 The exact retained scalar T2/Ph cohort used in Run070's latency comparison
@@ -86,7 +95,9 @@ or finding is promoted.
 .venv/Scripts/python.exe analyses/044-2026-10-11-t2-ph-p2-ol1-geometry/01_geometry.py
 .venv/Scripts/python.exe analyses/044-2026-10-11-t2-ph-p2-ol1-geometry/02_pressure_budget.py
 .venv/Scripts/python.exe analyses/044-2026-10-11-t2-ph-p2-ol1-geometry/03_pressure_budget_scales.py
+.venv/Scripts/python.exe analyses/044-2026-10-11-t2-ph-p2-ol1-geometry/04_sparsity_mma_table.py
 .venv/Scripts/python.exe -m pytest -q analyses/044-2026-10-11-t2-ph-p2-ol1-geometry/test_geometry.py analyses/021-2026-09-10-training-results-figures/test_ol1_geometry.py
+.venv/Scripts/python.exe -m pytest -q analyses/044-2026-10-11-t2-ph-p2-ol1-geometry/test_sparsity_mma.py
 ```
 
 The reference PDF and builder, retained source manifests/events, executed-code
