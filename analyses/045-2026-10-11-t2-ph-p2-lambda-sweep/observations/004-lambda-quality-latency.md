@@ -6,11 +6,11 @@ Question: how do quality and full-model latency change over λ=1/1.5/2/5 for
 Method and sources: [06_lambda_quality_latency.py](../06_lambda_quality_latency.py)
 reuses the hash-verified [latency-quality record](../data/latency-quality.json).
 Left-panel losses are deduplicated by recipe, λ and checkpoint identity, giving
-eight checkpoints. Right-panel timings use only the same physical RTX PRO 6000
-Blackwell GPU from Run071: 15 qualified observations, comprising six new-model
-native timings, six λ=1 native control retimings and three best-qualified Base
-references. Twelve numerically failed K050 observations are excluded from the
-figure. No cross-GPU timing is included in this λ figure. The λ=1 controls
+eight checkpoints. Right-panel timings use only Run072's physical RTX5090 UUID
+`d88ce4fd-739b-2c64-25cc-7157aabc257b`: 15 qualified observations, comprising
+six new-model K050 timings, six λ=1 K050 control retimings and three best-qualified
+native-graph Base references. Original Run071 Blackwell timings remain in the
+historical tables, outside this updated figure. The λ=1 controls
 remain separate by timing group; no control latencies are averaged. The
 [coordinate table](../results/LAMBDA-QUALITY-LATENCY.md) and
 [source receipt](../data/lambda-quality-latency.json) retain exact values.
@@ -29,21 +29,24 @@ at κ=0 and b=1.** λ is X in both panels at its true linear positions.
 (a) Canonical FP16 validation loss; labels give each checkpoint's loss. Teal
 circles/dashes denote Ph; orange diamonds/solid lines denote P2. The dotted
 horizontal guide gives Base loss; Base has no OL1 pressure weight.
-(b) Median BF16 full-forward latency on Blackwell. Hollow circles/diamonds
-denote qualified native CUDA graph. All three λ=1 control retimings remain
-visible at X=1. No numerically unqualified timing is plotted.
+(b) Median BF16 full-forward latency on the matched RTX5090. Filled teal
+circles/orange diamonds denote qualified K050. All three λ=1 control retimings
+per recipe are retained at X=1, including naturally coincident markers.
 Gray Base stars are positioned at each matched timing group's λ=1.5/2/5;
 these are reference measurements of one unchanged Base checkpoint, not Base
 trained at those λ values. Vertical bars span process medians, not seed-level
 confidence intervals. Lines join measured settings as visual guides. The
-right-axis detail range is 0.620–0.709 ms and contains every process median.
+right-axis detail range is 0.545–0.660 ms and contains every process median.
 
 Result: increasing λ worsens canonical FP16 loss monotonically in each recipe
 in this seed. Ph remains lower-loss than Base at all four λ values; P2 remains
-higher-loss than Base. Native graph latency changes little relative to the
-matched λ=1 controls; group-to-group timing shifts also affect unchanged Base
-and λ=1 checkpoints. The λ sweep establishes no qualified sparse acceleration;
-failed candidate results remain in the source tables, outside this figure.
+higher-loss than Base. Qualified K050 latency decreases with increasing λ,
+trading worse quality for lower latency relative to the matched λ=1 control.
+At λ=1.5/2/5, Ph medians are 0.583028/0.579698/0.560768 ms and P2 medians
+are 0.582468/0.572938/0.555323 ms, versus matched native-graph Base medians
+of 0.640628/0.641468/0.641378 ms. These are full-model BF16 B=1/T=2048
+measurements, not arithmetic-bypass estimates. The same precision/workload
+qualification bounds pass for all checkpoint/process combinations in Run072.
 
 Caveats: this fixed-κ figure isolates the available λ sweep. Other κ values
 have λ=1 data only and remain in the single-panel trade-off figure, not in a
@@ -51,10 +54,13 @@ fully crossed λ-by-κ experiment. Canonical FP16 quality and BF16 runtime are
 different precision contracts. Training sessions/hardware differ for historical
 controls; Ph and P2 use different normalized global pressure objectives.
 One seed and descriptive process ranges do not establish statistical or causal
-claims. The cause of the failed candidate logit bound remains unresolved.
+claims. This rerun establishes qualified RTX5090 measurements; hardware and
+driver/session effects are not independently isolated as causes of the earlier
+Blackwell failure. No tolerance or kernel implementation was changed.
 
 Verification: exact checkpoint/loss deduplication, all four λ values, 15 qualified
-timing coordinates, exclusion of all 12 failed observations, Base references, source/PDF hashes and
+timing coordinates from Run072, matched Base references, raw process medians,
+GPU identity, source/PDF hashes and
 in-bounds plotted coordinates are checked in
 [figure verification](../data/figure-verification.json). The PDF is rendered
 with Poppler and reviewed for labels, spacing and marker legibility in

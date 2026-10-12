@@ -1,5 +1,11 @@
 # O001: higher OL1 lambda at kappa zero
 
+Scope note, 12 October: this observation and the original ten tables retain
+Run071's historical Blackwell measurements. Updated qualified RTX5090 K050
+latencies from Run072 are covered by [O002](002-latency-quality-grid.md) and
+[O004](004-lambda-quality-latency.md), with separate coordinate tables. The
+failure statements below describe Run071, not the replacement figure cohort.
+
 Question: how do λ=1.5, 2 and 5 change loss, layerwise h/z activation sparsity,
 MMA bypass, latency and pressure-budget use for 14M T2/Ph and T2/P2 relative
 to the retained λ=1 models?

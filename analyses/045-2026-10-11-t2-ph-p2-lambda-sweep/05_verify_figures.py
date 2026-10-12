@@ -46,7 +46,9 @@ def main():
                               capture_output=True, text=True, check=True).stdout
         assert re.search(r'^Pages:\s+1\s*$', info, re.MULTILINE)
     assert latency['grid_conditions'] == 16
-    assert len(latency['points']) == 48 and sum(not p['qualified'] for p in latency['points']) == 12
+    assert len(latency['points']) == 48 and all(p['qualified'] and p['gpu'] == 'RTX5090' for p in latency['points'])
+    assert {p['benchmark_run'] for p in latency['points']} == {70, 72}
+    assert latency['lambda_benchmark_run'] == 72
     assert sum(p['family'] == 'Base' for p in latency['points']) == 4
     plot = load('latency_plot_for_audit', '03_latency_quality.py')
     figure = plot.make_figure(latency); figure.canvas.draw()
@@ -57,8 +59,23 @@ def main():
         (p['family'], p['kappa'], p['lambda']) for p in latency['points'] if p['family'] != 'Base'}
     for p in rows:
         matched = [q for q in latency['points'] if q['qualified'] and
-                   all(q[k] == p[k] for k in ('gpu', 'family', 'kappa', 'lambda', 'benchmark_group'))]
+                   all(q[k] == p[k] for k in ('benchmark_run', 'family', 'kappa', 'lambda', 'benchmark_group'))]
         assert p['latency_ms'] == min(q['latency_ms'] for q in matched)
+    assert all(p['mode'] == ('native' if p['family'] == 'Base' else 'candidate') for p in rows)
+    matched_run = REPO / 'runs/072-2026-10-12-pythia14m-lambda-rtx5090/inference'
+    source = read(matched_run / 'results/latency-evidence.json')
+    new_points = [p for p in latency['points'] if p['benchmark_run'] == 72]
+    assert len(new_points) == 27 and {p['gpu_uuid'] for p in new_points} == {source['gpu_uuid']}
+    for p in new_points:
+        group = next(g for g in source['rows'] if g['pressure_weight'] == float(p['benchmark_group'].split('=')[1]))
+        key = 'base' if p['family'] == 'Base' else p['family'].lower() + ('_l1' if p['lambda'] == 1 else '')
+        mode = key + '_' + p['mode']
+        assert p['loss'] == group['canonical_fp16_losses'][key]
+        assert p['latency_ms'] == group['median_host_ms'][mode] and group['qualified_modes'][mode]
+        raw_processes = [read(matched_run / 'artifacts/attempts' / process['attempt'] / 'timing.json')
+                         for process in group['processes']]
+        assert p['process_medians'] == [float(np.median([s['host_ms'] for s in raw['samples'] if s['mode'] == mode]))
+                                        for raw in raw_processes]
     expected = [(p['loss'], p['latency_ms']) for p in rows]
     actual = [tuple(float(x) for x in offsets) for c in ax.collections for offsets in c.get_offsets()]
     assert sorted(actual) == sorted(expected)
@@ -76,11 +93,13 @@ def main():
     renderer = figure.canvas.get_renderer(); legend_box = figure.legends[0].get_window_extent(renderer)
     assert all(not legend_box.overlaps(ax.xaxis.label.get_window_extent(renderer)) for ax in figure.axes)
     plt.close(figure)
-    assert sweep['latency_points'] == [p for p in latency['points'] if p['gpu'] == 'Blackwell' and p['qualified']]
+    assert sweep['latency_points'] == [p for p in rows if p['benchmark_run'] == 72]
+    assert sweep['benchmark_run'] == 72 and sweep['gpu_uuid'] == source['gpu_uuid']
     assert {(p['family'], p['lambda'], p['loss'], p['checkpoint_sha256']) for p in sweep['quality_points']} == {
         (p['family'], p['lambda'], p['loss'], p['checkpoint_sha256']) for p in sweep['latency_points'] if p['family'] != 'Base'}
     assert len(sweep['quality_points']) == 8 and len(sweep['latency_points']) == 15
-    assert all(p['qualified'] and p['mode'] == 'native' for p in sweep['latency_points'])
+    assert all(p['qualified'] and p['mode'] == ('native' if p['family'] == 'Base' else 'candidate')
+               for p in sweep['latency_points'])
     assert {p['loss'] for p in sweep['latency_points'] if p['family'] == 'Base'} == {sweep['base_loss']}
     plot = load('lambda_quality_latency_for_audit', '06_lambda_quality_latency.py')
     figure = plot.make_figure(sweep); figure.canvas.draw()
@@ -129,11 +148,13 @@ def main():
     report = dict(status='passed', source_identities=len(identities),
         retained_latency_observations=48, plotted_latency_observations=26,
         measured_grid_conditions=16, baseline_observations=4,
-        unqualified_measurements_excluded=12, slower_qualified_native_observations_omitted=10,
+        unqualified_measurements_excluded=0, slower_qualified_native_observations_omitted=22,
         unqualified_plotted_observations=0, audited_optimizer_boundaries=5696,
         geometry_summary_points=8, displayed_coordinate_and_iqr_checks='passed',
         tradeoff_layout='one panel; quality X, latency Y; explicit kappa/lambda labels',
         lambda_quality_checkpoints=8, lambda_latency_observations=15,
+        lambda_benchmark_run=72, lambda_gpu_uuid=source['gpu_uuid'],
+        lambda_recipe_mode='qualified K050; matched Base native graph',
         pdf_pages=[1, 1, 1], legend_xlabel_overlap=False,
         outputs=[d['output'] for d in (latency, geometry, sweep)],
         verifier_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())

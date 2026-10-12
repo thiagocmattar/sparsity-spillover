@@ -1,25 +1,35 @@
 # Analysis045: 14M T2/Ph and T2/P2 lambda sweep
 
-Status: complete. This analysis consolidates the six completed Run071 models
-at κ=0, OL1 λ=1.5/2/5 and relative budget b=1, alongside the retained λ=1
-Ph/P2 and native Base controls. It uses existing artifacts only; no training,
-evaluation, benchmark, cloud resource or manuscript edit was started.
+Status: complete; latency figures updated on 12 October with qualified Run072
+RTX5090 K050 measurements. This analysis consolidates the six completed
+Run071 models at κ=0, OL1 λ=1.5/2/5 and relative budget b=1, alongside the
+retained λ=1 Ph/P2 and native Base controls. The update uses existing artifacts
+only; no new training, evaluation, benchmark, cloud resource or manuscript edit
+was started by this analysis.
 
-Start with the [overview table](results/SUMMARY.md).
 Higher λ worsens canonical FP16 validation loss in both recipes in this seed.
-Qualified native graph latency remains close to the matched λ=1 controls.
-**K050 and its h/z no-skip control failed numerical qualification on every
-checkpoint/process. Their faster timings and MMA counters are descriptive
-evidence from an unqualified path; they establish no sparse speedup.**
+On the matched RTX5090, qualified K050 latency falls with λ and is lower than
+the matched native-graph Base. Ph retains lower canonical loss than Base;
+P2 has higher loss than Base. The [Run072 report](../../runs/072-2026-10-12-pythia14m-lambda-rtx5090/results/REPORT.md)
+contains the matched latency comparisons and qualification evidence.
+
+The original [overview table](results/SUMMARY.md) and ten experiment tables
+below retain the historical Run071 RTX PRO 6000 Blackwell measurements.
+K050 and its h/z no-skip control failed numerical qualification there on every
+checkpoint/process. Those historical timings and MMA counters establish no
+qualified sparse speedup on that device/environment; they are not the runtime
+measurements now plotted. The two figure-coordinate tables use Run072 instead.
 
 The [14M latency-quality figure](figures/01-14m-t2-ph-p2-latency-quality.pdf)
-combines all 16 measured recipe/κ/λ conditions, fastest qualified native/K050 execution,
+combines all 16 measured recipe/κ/λ conditions, qualified K050 execution,
 retimed λ=1 controls and Base references. It follows the standing user convention:
-one panel, quality on X and latency on Y. Explicit κ/λ labels and distinct GPU
-markers identify the entire measured grid. Unqualified timings are excluded;
-slower native controls on the same RTX5090 checkpoints are omitted for clarity.
+one panel, quality on X and latency on Y. Explicit κ/λ labels and distinct run
+markers identify the entire measured grid: Run070's κ sweep and Run072's λ
+sweep, both on RTX5090. Slower qualified native controls on the same checkpoints
+are omitted for clarity.
 All 48 evidence rows remain in the coordinate table, with a plotted flag;
-26 qualified observations are displayed. Absolute GPU timings remain distinct.
+26 qualified observations are displayed. Separate physical cards/sessions are
+identified; latency ratios require matched same-session references.
 [Coordinates](results/LATENCY-QUALITY-POINTS.md),
 [source record](data/latency-quality.json), and
 [caption/limits](observations/002-latency-quality-grid.md) accompany the PDF.
@@ -33,8 +43,8 @@ and [caption](observations/003-ol1-geometry-by-lambda.md) explain the distinctio
 The [λ-quality/latency figure](figures/03-14m-t2-ph-p2-lambda-quality-latency.pdf)
 uses λ on X in two panels: canonical FP16 loss on the left and BF16 latency
 on the right, holding κ=0/b=1. It includes all four λ values, both recipes,
-qualified native graph, separate λ=1 retimings and Base references. Timing
-uses only the matched Blackwell cohort; Base has no OL1 λ and its right-panel
+qualified K050, separate λ=1 retimings and native-graph Base references. Timing
+uses only Run072's single physical RTX5090; Base has no OL1 λ and its right-panel
 positions identify the benchmark groups.
 [Coordinates](results/LAMBDA-QUALITY-LATENCY.md),
 [source record](data/lambda-quality-latency.json) and
@@ -42,7 +52,12 @@ positions identify the benchmark groups.
 All three PDFs passed numerical [verification](data/figure-verification.json) and
 Poppler [visual QA](data/figure-visual-qa.json).
 
-## Tables
+## Historical Run071 tables
+
+These ten tables preserve the original Blackwell benchmark and training
+diagnostics. Current RTX5090 timings appear in the two coordinate tables above
+and the linked Run072 report; do not combine historical MMA counters with the
+new latency measurements as if they came from one execution.
 
 | Table | Contents |
 | --- | --- |
@@ -79,10 +94,10 @@ documents through all 338 complete 2,048-token blocks: 692,224 input tokens,
 691,886 predicted tokens, and 1,444 excluded tail tokens. Near-zero thresholds
 are raw |x|≤0.001/0.01 and include exact zeros. Canonical Base did not capture
 the z port, so that historical statistic remains unknown. Its z operands were
-captured by the current BF16 benchmark.
+captured by the BF16 benchmarks.
 
-BF16 latency and candidate-path operand/MMA counters use one physical RTX PRO
-6000 Blackwell Server Edition GPU, Torch 2.11.0+cu128, CUDA 12.8 and
+Historical BF16 latency and candidate-path operand/MMA counters use one physical
+RTX PRO 6000 Blackwell Server Edition GPU, Torch 2.11.0+cu128, CUDA 12.8 and
 Transformers 5.12.1. B=1/T=2048 is an uncached causal full forward returning
 all 50,304 logits. Synchronized-host latency includes recurring gates,
 detection, packing and output production; it excludes equal input staging,
@@ -92,13 +107,24 @@ fixed validation inputs × seven randomized paired passes × three fresh
 processes = 1,344 samples per mode/comparison. Numerical qualification uses
 all 338 blocks in each process. Preliminary smokes are excluded.
 
-Native eager and native CUDA graph passed every checkpoint/process. Frozen
-K050 and no-skip failed the unchanged elementwise logit gate
+In that historical Run071 session, native eager and native CUDA graph passed
+every checkpoint/process. Frozen K050 and no-skip failed the unchanged logit gate
 (atol=0.25, rtol=0.02). Across 45 checkpoint/process combinations, candidate
 failures occur in 48–336 blocks of 338; maximum absolute logit error is 5.1875.
 Maximum relative L2 is 0.008740 (bound 0.02), and maximum pooled loss difference
 is 0.000120337 (bound 0.001). Passing aggregate loss/L2 criteria does not
 override a failed elementwise gate. The numerical cause remains unresolved.
+
+The replacement λ timings use the same retained checkpoints and frozen K050
+implementation in Run072 on RTX5090 UUID
+`d88ce4fd-739b-2c64-25cc-7157aabc257b`, driver 580.126.16. Library/compiler
+versions, workload, full validation, three-process protocol and bounds are matched
+to Run071; the Run071 driver was 595.91.07. All 45 checkpoint/process K050
+checks pass in Run072, with zero failed block gates. No qualification tolerance
+was relaxed. This establishes qualified measurements in the RTX5090 environment;
+it does not isolate GPU hardware from driver/session effects as the cause of
+the earlier failure. Run070's retained κ timings use a different RTX5090 UUID,
+`e9b8e6eb-534d-4b40-b1ac-1e1cb0670f6c`.
 
 MMA bypass pools integer bypassed/(issued+bypassed) atoms, including SIMT
 substitution and kernel padding. It is distinct from exact-zero sparsity,
@@ -112,11 +138,12 @@ is not a bound on this broader measured numerator.
 λ=1 Ph, λ=1 P2 and Base come from Runs041, 070 and 004. Ph λ=1 was trained
 on H100; P2 λ=1/Base and the six new models used A100s, in different sessions.
 Training hardware/session nondeterminism is not isolated by matching seeds,
-parameter bytes and data order. All runtime controls in the tables and λ figure
-were remeasured on the current physical GPU; only the combined trade-off figure
-imports the separately identified historical RTX5090 timings. Repeated
-control losses and counters were identical across the three lambda groups
-and are shown once; latency controls remain separated by group.
+parameter bytes and data order. All runtime controls in the historical tables
+were remeasured on the Run071 GPU. All runtime controls in the updated λ figure
+were remeasured on the Run072 RTX5090. The combined trade-off figure also imports
+the separately identified Run070 RTX5090 timings. Repeated historical control
+losses/counters are shown once; figure latency controls remain separated by
+group. Canonical FP16 checkpoint losses are unchanged by the timing update.
 
 OL1 summaries include all 712 boundaries, including the first zero-learning-rate
 boundary. IQRs and process min–max ranges are descriptive intervals, not
@@ -132,12 +159,12 @@ run folders outside Git.
 ## Reproduce and verify
 
 ```powershell
-.venv/Scripts/python.exe analyses/045-2026-10-11-t2-ph-p2-lambda-sweep/01_tables.py
-.venv/Scripts/python.exe analyses/045-2026-10-11-t2-ph-p2-lambda-sweep/02_verify_tables.py
-.venv/Scripts/python.exe analyses/045-2026-10-11-t2-ph-p2-lambda-sweep/03_latency_quality.py
-.venv/Scripts/python.exe analyses/045-2026-10-11-t2-ph-p2-lambda-sweep/04_lambda_geometry.py
-.venv/Scripts/python.exe analyses/045-2026-10-11-t2-ph-p2-lambda-sweep/06_lambda_quality_latency.py
-.venv/Scripts/python.exe analyses/045-2026-10-11-t2-ph-p2-lambda-sweep/05_verify_figures.py
+.venv/Scripts/python.exe -X utf8 analyses/045-2026-10-11-t2-ph-p2-lambda-sweep/01_tables.py
+.venv/Scripts/python.exe -X utf8 analyses/045-2026-10-11-t2-ph-p2-lambda-sweep/02_verify_tables.py
+.venv/Scripts/python.exe -X utf8 analyses/045-2026-10-11-t2-ph-p2-lambda-sweep/03_latency_quality.py
+.venv/Scripts/python.exe -X utf8 analyses/045-2026-10-11-t2-ph-p2-lambda-sweep/04_lambda_geometry.py
+.venv/Scripts/python.exe -X utf8 analyses/045-2026-10-11-t2-ph-p2-lambda-sweep/06_lambda_quality_latency.py
+.venv/Scripts/python.exe -X utf8 analyses/045-2026-10-11-t2-ph-p2-lambda-sweep/05_verify_figures.py
 ```
 
 The builder checks incoming transfer hashes and sealed job/diagnostic identities,
@@ -147,17 +174,20 @@ ratios. Independent verification checks 115 source identities, 102 canonical
 and 108 BF16 site/layer records, 5,696 OL1 boundaries, rendered rate/loss tables,
 60 timing modes and their numerical qualification labels. All thirteen Markdown
 table files pass column-count checks, including escaped mathematical vertical bars.
-Figure verification checks 48 retained latency observations, selection of 26
-qualified displayed points (all 16 conditions plus retimings), exclusion of
-12 numerical failures, four Base observations, every opposing/budget trace, eight
-median/IQR summaries and their actual Matplotlib coordinates/intervals. It also
+Figure verification checks 48 retained RTX5090 latency observations, selection
+of 26 qualified displayed points (all 16 conditions plus retimings), omission
+of 22 slower native alternatives, four Base observations, every opposing/budget
+trace, eight median/IQR summaries and their Matplotlib coordinates/intervals. It also
 checks the one-panel orientation and all κ/λ labels, eight λ-quality checkpoints
-and 15 qualified λ-latency observations (including separate retimings and Base references).
+and 15 qualified λ-latency observations (12 K050 recipe observations and three
+native-graph Base references). It independently reconciles the Run072 report,
+raw process medians and physical GPU identity; all current evidence rows qualify.
 
 After a figure/table change, run `02_verify_tables.py` again, then regenerate
 `03`, `04` and `06` before `05`: figure receipts include the table-verification
-identity. Scientific values and the original ten tables are unchanged by the
-11 October user-requested orientation/layout update.
+identity. Training/quality values, OL1 geometry and the original ten historical
+tables are unchanged by the 12 October RTX5090 timing update. Figure coordinate
+tables and their provenance receipts now use Run072 K050 measurements.
 
 The manuscript connection is the OL1 update/budget definition in
 `manuscript/draft/08-appendix-interventions.tex` and the quality/execution
