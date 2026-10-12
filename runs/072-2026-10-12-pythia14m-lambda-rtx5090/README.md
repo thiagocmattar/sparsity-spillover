@@ -1,8 +1,10 @@
 # Run072: retained 14M lambda checkpoints on RTX5090
 
 Status: design confirmed on12 October2026; implemented and locally checked.
-Launch approval is pending. No Pod has been created and no new GPU evidence
-exists. See [launch proposal](LAUNCH.md) and [checks](prelaunch/TESTS.md).
+Launch approved explicitly on12 October2026; awaiting matching RTX5090 stock.
+No Pod has been created and no new GPU evidence exists. See the
+[approval receipt](prelaunch/launch-approval.json), [launch proposal](LAUNCH.md)
+and [checks](prelaunch/TESTS.md).
 
 ## Approved question
 

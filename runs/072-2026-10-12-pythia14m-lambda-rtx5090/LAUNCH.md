@@ -1,6 +1,6 @@
 # Run072 launch proposal
 
-Status: design confirmed; implementation/checks complete; **launch approval pending**.
+Status: design confirmed; implementation/checks complete; **launch approved**.
 No billable resource or GPU benchmark has been started.
 
 ## Exact workload and checks
@@ -154,10 +154,14 @@ The user confirmed the scientific design, including retained diagnostics.
 The pre-launch post-hoc question was answered: keep the confirmed measurements.
 All checkpoint/cache/training-trace identities remain retained.
 Launch approval explicitly authorizes this resource/envelope and normal
-retrieval/verified teardown; it has not yet been received.
+retrieval/verified teardown; it was explicitly received on12 October2026
+([approval receipt](prelaunch/launch-approval.json)).
 
 Capacity update UTC2026-10-12 11:40:47: both clouds reportNONE
 ([latest read](prelaunch/latest-capacity.json)).
 The earlierLOW snapshot is retained as history; it is not current capacity.
 Refresh both cloud reads before creation. If no matching card is available,
 wait without creating a billable resource; do not substitute another GPU.
+
+Post-approval refresh UTC2026-10-12 11:54:02: both clouds reportNONE
+([retained read](prelaunch/capacity-20261012-115402.json)). No Pod created.
