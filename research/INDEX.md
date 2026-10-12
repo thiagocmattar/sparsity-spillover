@@ -5,9 +5,10 @@ Compact current state; full history belongs to numbered runs and analyses.
 
 ## Current status
 
-[Run072](../runs/072-2026-10-12-pythia14m-lambda-rtx5090/README.md) prepares the
-confirmed retained-lambda RTX5090 diagnostic. Local checks passed; launch
-approval is received; waiting for matching stock. No new GPU measurement exists.
+[Run072](../runs/072-2026-10-12-pythia14m-lambda-rtx5090/results/REPORT.md) completed
+the retained-lambda RTX5090 diagnostic: all nine full processes qualify frozen
+K050, including lambda1 controls and Base. Evidence verified; Pod deleted.
+GPU/driver environment changed together, so hardware alone is not isolated.
 
 [Run071](../runs/071-2026-10-11-pythia14m-t2-ph-p2-lambda/results/REPORT.md) completed
 the confirmed 14M T2/Ph-P2 lambda1.5/2/5 sweep at kappa0/b1. Higher lambda worsens

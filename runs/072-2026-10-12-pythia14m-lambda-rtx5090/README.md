@@ -1,8 +1,8 @@
 # Run072: retained 14M lambda checkpoints on RTX5090
 
-Status: design confirmed on12 October2026; implemented and locally checked.
-Launch approved explicitly on12 October2026; awaiting matching RTX5090 stock.
-No Pod has been created and no new GPU evidence exists. See the
+Status: completed and evidence verified on12 October2026; owned Pod deleted.
+All nine full processes passed K050/native/no-skip qualification. See the
+[result report](results/REPORT.md), [observation](observations/01-matched-rtx5090.md),
 [approval receipt](prelaunch/launch-approval.json), [launch proposal](LAUNCH.md)
 and [checks](prelaunch/TESTS.md).
 
@@ -136,7 +136,8 @@ would require a separately approved diagnostic.
 all13 focused tests passed, all242 bootstrap tests passed, all nine retained
 CPU native forwards/BF16 adapter installations passed, and Python/Bash/PowerShell
 syntax checks passed. These establish local mechanics/source identity only.
-GPU compilation, full validation and CUDA qualification remain pending launch.
+GPU compilation, full validation and CUDA qualification subsequently passed;
+the execution record below distinguishes them from the local pre-launch checks.
 
 ## Launch, monitoring and closeout
 
@@ -161,3 +162,50 @@ Stop guards preserve workspace at the deadline; stopping is not deletion and
 disk bills until retrieval/deletion. Terminate after verified retrieval and confirm
 absence by provider read. Preserve the three foreign EXITED Pods and two foreign
 volumes. Commit coherent closeout evidence; no push.
+
+## Execution and verified closeout
+
+Explicit launch approval received12 October2026. Both cloud tiers initially
+reportedNONE; read-only waits created no resource. The11:57:41UTC refresh found
+Secure RTX5090 LOW inEUR-IS-2 atUSD1.19/hour; Community remainedNONE.
+Selected the reviewed Secure config and archive001; scientific input/source
+bytes stayed unchanged. Deployment commit `fe9d51e3`.
+
+Pod `hfm3zd8xzd4gx6`, created11:58:30.624UTC, used oneRTX5090,
+UUID `d88ce4fd-739b-2c64-25cc-7157aabc257b`. Driver580.126.16,
+nvcc12.8.93; exact pinned Python/Torch/Transformers/NumPy/package freeze.
+The input archive uploaded at6.30MiB/s, passed its SHA256, and verified all1455
+input/five frozen implementation identities. Detached setup/precompile completed;
+five dependencies compiled in237.76s. Both scoped guards were armed.
+
+Three excluded smokes and all nine full processes passed. The fixed queue
+took936.52s including smokes/verification; maximum reserved memory7.34765625GiB.
+K050/native-graph/no-skip each had45 checkpoint/process checks covering338
+blocks each and zero failed blocks. K050 maximum logit absolute error.25,
+maximum relativeL2 0.0000196582; native-graph/no-skip were numerically equal to
+their native anchors on this device. No tolerance/kernel/source retuning.
+These positive RTX5090 results support device/environment dependence of the
+previous failure; they do not isolate hardware from the changed driver/host.
+
+[Retrieval receipt](prelaunch/retrieved-latency-001.json):113 files verified,
+archive3,639,553 bytes/SHA256
+`916b999bb544c1c8e3961642dca39597c6a8c60e7f88e8d4e48d34fe1ad296cb`.
+The frozen report audit verified complete inputs, source/runtime/checkpoint
+identities, one physical GPU, full validation, paired timing and diagnostics
+before deletion. [22_tables.py](22_tables.py) exports the measured tables,
+checks integer pooling/RMS/per-layer coverage and corrects generated report links.
+Its code executes locally after retrieval and is outside the frozen benchmark.
+
+Pod deletion returned204; fresh inventory confirmed absence at12:22:22UTC.
+The scoped workstation guard was then disarmed. Three foreign EXITED Pods and
+two foreign network volumes remain untouched; no new billable resource remains.
+The creation-to-absence upper duration is23.8563min, within90min.
+Estimated GPUUSD.47315 plus running storageUSD.00490 =USD.47805,
+withinUSD3. [Cost estimate](results/cost-estimate.json) remains provisional:
+the immediate filtered billing read returned no posted records, not a free run.
+
+An initial Windows status print encountered a CP1252 Unicode display error;
+repeating that read with PythonUTF8 succeeded. The remote job continued
+unchanged; there was no infrastructure execution retry or scientific input fix.
+All logs/environment captures are retained locally through the verified transfer
+inventory; runtime/cache/model/archive binaries remain excluded from Git.

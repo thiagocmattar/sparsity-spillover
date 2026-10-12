@@ -27,3 +27,24 @@ CPU checks do not establish custom CUDA execution, full-validation qualification
 RTX5090 memory fit or runtime gains. Those measurements require launch approval.
 Source scripts and receipts remain beside the run; model/data/cache/archive
 binaries and raw failure token captures stay outside Git.
+
+## Post-launch verification
+
+After explicit approval, all five frozen dependencies compiled on theRTX5090.
+Three excluded smokes and nine full processes passed complete qualification;
+45 checkpoint/process checks per implementation,338 blocks each, zero failed
+blocks. Each full timing mode has64 inputs x7 passes/process and full logits.
+Peak reserved7.34765625GiB passes the10% headroom requirement.
+
+The3,639,553-byte archive and all113 transferred members passed SHA256
+verification. `inference/21_report.py` reverified1455 input/five frozen source
+identities, source/config/jobs/checkpoints, full validation, paired timing,
+complete diagnostics and one physical GPU. This passed before Pod deletion.
+
+`22_tables.py` exported15 checkpoint/group,90 layer and1140 weight rows;
+checks enforce integer count pooling, complete per-layer activation counts,
+finite statistics and RMS identities. The closeout check verified every
+table source/output hash, nine unique retained checkpoints, three groups,
+qualification-summary coverage, report links and the90min/USD3 envelope.
+Python syntax/diff checks passed. The unchanged pre-launch bootstrap suite
+was not rerun merely to repeat an already passed check.

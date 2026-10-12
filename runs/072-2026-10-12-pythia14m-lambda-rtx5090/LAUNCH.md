@@ -1,7 +1,10 @@
 # Run072 launch proposal
 
-Status: design confirmed; implementation/checks complete; **launch approved**.
-No billable resource or GPU benchmark has been started.
+Status: **executed and closed after verified retrieval**. The proposal below
+records the reviewed launch definition. All nine processes qualified; Pod
+`hfm3zd8xzd4gx6` was deleted and its absence verified. See
+[execution record](README.md#execution-and-verified-closeout) and
+[results](results/REPORT.md).
 
 ## Exact workload and checks
 
