@@ -1,0 +1,86 @@
+{
+  "status": "proposed_launch_pending_approval",
+  "design_confirmed": true,
+  "posthoc_choice": "keep_confirmed_measurements",
+  "resource": {
+    "name": "run072-lambda-rtx5090-001",
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "gpu_count": 1,
+    "cuda_floor": "12.8",
+    "image": "runpod/pytorch@sha256:0a360022e8de4375af99430f84e8b38951acc397252163a37ceac7204d01be35",
+    "container_disk_gb": 50,
+    "workspace_gb": 40,
+    "workspace_path": "/workspace",
+    "ports": [
+      "22/tcp"
+    ],
+    "start_ssh": true,
+    "data_center_constraint": null,
+    "cloud_selection": "First available COMMUNITY or SECURE RTX5090; prefer COMMUNITY if both available",
+    "public_ip_for_community": true
+  },
+  "protocol_config": "inference/config.json",
+  "input_archive_member_count": 1473,
+  "budget": {
+    "maximum_aggregate_gpu_hours": 1.5,
+    "maximum_total_usd": 3,
+    "maximum_compute_usd": 1.785,
+    "running_storage_rate_gb_month_usd": 0.1,
+    "month_hours": 730,
+    "maximum_running_storage_usd": 0.018493150684931507,
+    "nominal_maximum_usd": 1.8034931506849314,
+    "allowed_cloud_gpu_rates_usd": {
+      "COMMUNITY": 0.69,
+      "SECURE": 1.19
+    },
+    "maximum_gpu_rate_usd": 1.19
+  },
+  "calibration": {
+    "source_run": 71,
+    "queue_seconds": 833.75,
+    "sum_leaf_seconds": 795.3044773074798,
+    "max_reserved_gib": 7.345703125,
+    "max_allocated_gib": 6.533906936645508
+  },
+  "expected_etc_minutes": [
+    30,
+    60
+  ],
+  "monitor_interval_seconds": 60,
+  "retrieval_reserve_seconds": 300,
+  "tests": {
+    "focused_passed": 13,
+    "bootstrap_passed": 242,
+    "retained_cpu_models_passed": 9,
+    "verified_inputs": 1455,
+    "frozen_implementation_files": 5
+  },
+  "price_source": {
+    "gpu": "prelaunch/live-catalog.json",
+    "storage": "https://docs.runpod.io/pods/pricing",
+    "storage_read_date": "2026-10-12"
+  },
+  "teardown": "Hash verification and full evidence report audit before Pod termination; fresh account inventory afterward; no foreign changes",
+  "launch_approval_received": false,
+  "input_archive_variants": {
+    "secure": {
+      "tag": "001",
+      "archive": {
+        "bytes": 472259990,
+        "path": "bundles/inputs-001.tar.gz",
+        "sha256": "d2d469f3703edd7a5d862b7facabb341bf2d21ba3fe531c0314c0ecb1d2b639e"
+      },
+      "config": "prelaunch/config-secure.json"
+    },
+    "community": {
+      "tag": "002",
+      "archive": {
+        "bytes": 472259985,
+        "path": "bundles/inputs-002.tar.gz",
+        "sha256": "c06d176ebdb4fca4f11bdfb779863b00a6c1045912e3dbcd30075ccc3d1c5b21"
+      },
+      "config": "prelaunch/config-community.json"
+    }
+  },
+  "default_preexecution_config": "COMMUNITY; select matching reviewed config/package before upload"
+}

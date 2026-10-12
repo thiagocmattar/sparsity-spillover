@@ -5,6 +5,10 @@ Compact current state; full history belongs to numbered runs and analyses.
 
 ## Current status
 
+[Run072](../runs/072-2026-10-12-pythia14m-lambda-rtx5090/README.md) prepares the
+confirmed retained-lambda RTX5090 diagnostic. Local checks passed; launch
+approval is pending and stock must be refreshed. No new GPU measurement exists.
+
 [Run071](../runs/071-2026-10-11-pythia14m-t2-ph-p2-lambda/results/REPORT.md) completed
 the confirmed 14M T2/Ph-P2 lambda1.5/2/5 sweep at kappa0/b1. Higher lambda worsens
 canonical FP16 loss in both recipes. Nine Blackwell benchmark processes qualify
