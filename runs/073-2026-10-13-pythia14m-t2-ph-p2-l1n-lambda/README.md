@@ -1,8 +1,10 @@
 # Run073: 14M T2/Ph–P2 regular-L1 lambda sweep
 
-Status: design and diagnostic retention explicitly confirmed; implementation
-verified locally; **launch approval pending**. No new model has been trained and
-no cloud resource has been created. See [launch definition](LAUNCH.md) and
+Status: design, diagnostics and **USD30 launch explicitly approved**.
+Training Pod `u2rf7ly40mkbt5` was created at 2026-10-13 13:22:12 UTC,
+with two A100s at USD3.58/hour; setup/preflights are in progress.
+Scientific training and RTX5090 benchmarking have not completed.
+See [launch definition](LAUNCH.md), [approval](prelaunch/approval-001.json) and
 [verification](TESTS.md).
 
 ## Approved question

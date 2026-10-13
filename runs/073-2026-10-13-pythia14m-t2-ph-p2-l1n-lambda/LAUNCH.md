@@ -1,7 +1,10 @@
 # Run073 launch definition
 
-**Pending explicit launch approval.** Design and diagnostics are already
-confirmed. No billable resource has been created.
+**Explicit USD30 launch approval received.** The design and diagnostics were
+confirmed separately. The following reviewed definition remains the execution
+contract; [approval](prelaunch/approval-001.json) and
+[training lease](prelaunch/lease-training-a-001.json) record authorization and
+the owned Pod, creation-based deadline and read-back rate.
 
 ## Proposed allocation and price
 
