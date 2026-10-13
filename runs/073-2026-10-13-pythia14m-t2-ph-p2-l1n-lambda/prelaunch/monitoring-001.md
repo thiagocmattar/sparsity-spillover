@@ -72,3 +72,25 @@ with throughput 366k/357k tokens/sec and no skipped updates. The 17:53 catalog
 read found SECURE RTX5090 availability LOW in EU-RO-1 at USD1.19/hour, CUDA13.2.
 This was a read only; stock will be refreshed before provisioning. No benchmark
 Pod or new volume has been created.
+
+At 19:05:42 UTC the final lambda5 pair was at Ph708/P2691, with no skipped
+updates. System logs then recorded `stop container` at 19:06:07 UTC and
+`remove container` at 19:06:08 UTC. Read-back status was EXITED and no runtime
+remained. The workstation guard still logged only ARMED for 19:52:12.113 UTC;
+it did not request this earlier stop. The system log does not identify the
+initiator or directly establish the cause of the stop.
+
+An owned-Pod start request returned HTTP402. A confirming scoped runpodctl2.15
+start returned `Your account balance is too low to rent a pod. Please add funds
+to your account.` No restart succeeded. The user's funding response is pending.
+The original deadline remains armed. Final lambda5 artifact completeness cannot
+be assumed; saved model/recovery states must be inspected after access returns.
+No recovery source change, scientific retry or benchmark Pod was launched.
+
+The 19:05 catalog read found SECURE RTX5090 LOW in EUR-IS-1, CUDA12.8, at the
+approved USD1.19/hour. Funding, rather than that read's stock, blocked further
+execution. [Training snapshot](../results/TRAINING-SNAPSHOT-001.md) retains
+the six locally verified conditions, full-validation loss and FP16 per-layer
+activation statistics; missing latency/MMA cells remain empty. The stopped
+training volume continues to incur storage billing until verified rescue and
+deletion. Foreign Pods/volumes remain untouched.

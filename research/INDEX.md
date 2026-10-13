@@ -7,9 +7,10 @@ Compact current state; full history belongs to numbered runs and analyses.
 
 [Run073](../runs/073-2026-10-13-pythia14m-t2-ph-p2-l1n-lambda/README.md) has a
 confirmed eight-condition 14M L1N Ph/P2 lambda1/1.5/2/5 design and verified local
-implementation. The USD30 launch is approved; all eight two-A100 preflights
-passed and fresh training is in progress. Matched RTX5090 K050 execution follows
-verified checkpoint retrieval.
+implementation. All eight two-A100 preflights passed; six conditions are
+[locally verified](../runs/073-2026-10-13-pythia14m-t2-ph-p2-l1n-lambda/results/TRAINING-SNAPSHOT-001.md).
+The final lambda5 pair was interrupted by a Pod stop; restart is blocked by
+insufficient RunPod balance. Its volume is retained; RTX5090 execution is pending.
 
 [Run072](../runs/072-2026-10-12-pythia14m-lambda-rtx5090/results/REPORT.md) completed
 the retained-lambda RTX5090 diagnostic: all nine full processes qualify frozen

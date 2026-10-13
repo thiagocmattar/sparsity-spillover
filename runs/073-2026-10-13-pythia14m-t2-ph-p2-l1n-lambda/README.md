@@ -2,12 +2,16 @@
 
 Status: design, diagnostics and **USD30 launch explicitly approved**.
 Training Pod `u2rf7ly40mkbt5` was created at 2026-10-13 13:22:12 UTC,
-with two A100s at USD3.58/hour. All eight exact CUDA preflights passed;
-fresh training is in progress. Lambda1 Ph/P2 completed and all 124 files were
-copied and hash-verified locally. Lambda1.5 and lambda2 Ph/P2 also completed;
-all 372 files from the first six conditions were hash-verified locally. The
-final lambda5 pair is training.
-Scientific training and RTX5090 benchmarking have not completed.
+with two A100s at USD3.58/hour. All eight exact CUDA preflights passed.
+Lambda1/1.5/2 Ph/P2 completed; all 372 files from those six conditions were
+copied and hash-verified locally. At 19:06:07 UTC the training Pod stopped,
+interrupting the final lambda5 pair. Last observed progress was Ph708/P2691;
+its final saved state still requires inspection. Restart is blocked by RunPod's
+explicit insufficient account balance error. The stopped Pod and its 80GB
+persistent volume remain retained; **do not delete unverified evidence**.
+No RTX5090 Pod was created and no new latency or MMA/SIMT benchmark exists.
+See the [partial verified training tables](results/TRAINING-SNAPSHOT-001.md).
+Scientific training and RTX5090 benchmarking remain incomplete.
 See [launch definition](LAUNCH.md), [approval](prelaunch/approval-001.json) and
 [verification](TESTS.md).
 The user requested longer monitoring sleeps after launch: normal status checks

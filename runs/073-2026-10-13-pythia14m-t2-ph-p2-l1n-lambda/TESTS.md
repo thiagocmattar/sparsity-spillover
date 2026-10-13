@@ -46,7 +46,18 @@ The five files are byte-identical to Run072, including their historical private
 aliases. Dataset/model weights, archives, caches and raw failure tokens remain
 local/remote retained artifacts and are excluded from Git.
 
-After launch, exact CUDA preflights must establish FP16 memory/headroom and ETC,
-and the RTX5090 B1/T2048 smokes/full338-block qualification must establish
-runtime compatibility and correctness. Until then no latency, final loss or
-training completion is claimed.
+All eight exact CUDA preflights subsequently passed, with zero skipped updates
+and reserved memory 61,400,416,256 bytes on 80GB A100s. Six completed scientific
+conditions passed `03_verify.verify_attempt`, including source/configuration,
+all338-block validation, all712 gradient records and every checkpoint hash.
+Their archives and all372 members were verified locally before installation.
+
+`23_training_snapshot.py` re-ran those six scientific verifiers and emitted six
+checkpoint rows and36 per-layer rows. A separate output audit checked every
+recorded source/output SHA and byte size, integer-count pooling from layers,
+and empty latency/MMA cells. Its Python AST and the control seal helpers'
+Bash syntax checks passed. Deployed scientific code/configuration is unchanged.
+
+The two lambda5 conditions were interrupted and have not passed final artifact
+verification. RTX5090 B1/T2048 smokes and full338-block qualification remain
+unexecuted. No new latency or executed MMA/SIMT result is claimed.
