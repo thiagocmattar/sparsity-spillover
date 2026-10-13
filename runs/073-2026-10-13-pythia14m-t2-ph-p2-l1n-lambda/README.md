@@ -4,8 +4,9 @@ Status: design, diagnostics and **USD30 launch explicitly approved**.
 Training Pod `u2rf7ly40mkbt5` was created at 2026-10-13 13:22:12 UTC,
 with two A100s at USD3.58/hour. All eight exact CUDA preflights passed;
 fresh training is in progress. Lambda1 Ph/P2 completed and all 124 files were
-copied and hash-verified locally. Lambda1.5 Ph/P2 also completed and their 124
-files were hash-verified locally; lambda2 is training, with lambda5 queued.
+copied and hash-verified locally. Lambda1.5 and lambda2 Ph/P2 also completed;
+all 372 files from the first six conditions were hash-verified locally. The
+final lambda5 pair is training.
 Scientific training and RTX5090 benchmarking have not completed.
 See [launch definition](LAUNCH.md), [approval](prelaunch/approval-001.json) and
 [verification](TESTS.md).

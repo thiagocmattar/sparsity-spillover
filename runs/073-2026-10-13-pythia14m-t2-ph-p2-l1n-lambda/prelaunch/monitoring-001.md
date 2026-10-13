@@ -58,3 +58,17 @@ The lambda2 pair started fresh attempts `003-20261013-164002-05fd887b` and
 Completed-worker seal helpers use separate detached processes and preserve
 the deployed scientific code/configuration. Normal monitoring still sleeps
 600 seconds before each read; no RTX5090 Pod has been provisioned yet.
+
+At 17:53:00 UTC both lambda2 workers had completed 712 successful updates,
+without overflow/skips. Their 124 files were retrieved and SHA-verified locally
+by about 18:05 UTC; full-validation losses are 5.134059302200227 (Ph) and
+5.28838052128899 (P2). The matched five-checkpoint benchmark job passed all
+1,415 input/source identities; its 112,742,400-byte bundle has SHA-256
+`03781e9e8b63422ea319138b8dfcc59afea69db51aaeff7aa22ec0a49d813705`.
+
+Fresh lambda5 attempts are `004-20261013-175631-cf74cbd1` and
+`008-20261013-175631-eafc76db`. At 18:03:24 UTC they were at 59/58 updates,
+with throughput 366k/357k tokens/sec and no skipped updates. The 17:53 catalog
+read found SECURE RTX5090 availability LOW in EU-RO-1 at USD1.19/hour, CUDA13.2.
+This was a read only; stock will be refreshed before provisioning. No benchmark
+Pod or new volume has been created.
