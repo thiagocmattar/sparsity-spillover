@@ -114,9 +114,12 @@ deadline guard stops the workload; a hidden workstation provider guard stops
 only the scoped Pod at its creation-based deadline and preserves /workspace.
 Use pinned runpodctl2.15.0 and re-read SSH details for each connection.
 
-Read-only monitoring every60sec reports condition/update, current task/L1 loss,
+The original launch definition used read-only monitoring every60sec. On
+2026-10-13 the user explicitly requested longer `-Seconds` sleeps. Normal
+monitoring now sleeps600sec between checks, with shorter completion-window
+or warning checks. Each snapshot reports condition/update, current task/L1 loss,
 tokens/sec, refreshed training/benchmark ETC, memory/disk and progress.
-If projected completion is sooner than60sec, check in that completion window.
+If projected completion is sooner than600sec, check in that completion window.
 Warn/check sooner for nonfinite loss, any skipped scientific update, failed
 native qualification, memory>90%, stale event>10min, disk pressure, process
 failure, source/cache mismatch or an ETC that exceeds the lease/reserve.
