@@ -7,8 +7,9 @@ Compact current state; full history belongs to numbered runs and analyses.
 
 [Run074](../runs/074-2026-10-13-pythia14m-t2-ph-p2-lambda10/README.md) has a
 confirmed four-condition14M lambda10/kappa0 OL1/L1N Ph/P2 design. Training and
-frozen RTX5090 K050 comparison with retimed lambda5/Base are prepared and
-locally verified; launch approval pending. Proposed total capUSD25; no resource created.
+frozen RTX5090 K050 comparison with retimed lambda5/Base are locally verified.
+User approvedUSD25; four-A100 stock unavailable, so the approved two-A100
+fallback is selected for launch. No new resource exists yet.
 
 [Run073](../runs/073-2026-10-13-pythia14m-t2-ph-p2-l1n-lambda/results/REPORT.md)
 completed eight14M L1N Ph/P2 lambda1/1.5/2/5 conditions and twelve matched

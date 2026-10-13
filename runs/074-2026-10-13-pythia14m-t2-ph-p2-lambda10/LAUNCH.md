@@ -1,7 +1,12 @@
 # Run074 proposed launch
 
-Pending explicit launch approval. Four confirmed14M lambda10 conditions at
+User explicitly approved the USD25 envelope. Four confirmed14M lambda10 conditions at
 kappa0: OL1/L1N crossed with Ph/P2. Training/diagnostics/retention are in README.md.
+
+Launch-time stock refresh: four-A100 shape NONE; two-A100 shape LOW atUSD3.58/hour.
+Select the approved two-A100/five-hour fallback, two waves, ETC3-4hours.
+The original four-A100 prepared bundle remains historical; the deployment bundle002
+records the selected infrastructure, with scientific inputs unchanged.
 
 ## Billable definition
 

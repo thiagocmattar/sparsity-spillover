@@ -1,7 +1,9 @@
 # Run074: 14M T2/Ph and T2/P2 at lambda10 with OL1 and L1N
 
-Status: scientific design and retention confirmed by the user; implementation
-verified locally. Launch approval remains pending. No Run074 cloud resource exists.
+Status: scientific design, retention and USD25 launch explicitly approved by
+the user; implementation verified locally. Four-A100 stock became unavailable
+at launch, so the approved two-A100/five-hour fallback is selected. Scientific
+conditions are unchanged. No Run074 cloud resource exists yet.
 
 Question: does increasing lambda from5 to10 expose a useful sparsity/quality/latency
 trade-off, and does OL1's relative budget limit its response? The comparison extends
