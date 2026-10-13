@@ -4,7 +4,8 @@ Status: design, diagnostics and **USD30 launch explicitly approved**.
 Training Pod `u2rf7ly40mkbt5` was created at 2026-10-13 13:22:12 UTC,
 with two A100s at USD3.58/hour. All eight exact CUDA preflights passed;
 fresh training is in progress. Lambda1 Ph/P2 completed and all 124 files were
-copied and hash-verified locally; lambda1.5 is training, with lambda2/5 queued.
+copied and hash-verified locally. Lambda1.5 Ph/P2 also completed and their 124
+files were hash-verified locally; lambda2 is training, with lambda5 queued.
 Scientific training and RTX5090 benchmarking have not completed.
 See [launch definition](LAUNCH.md), [approval](prelaunch/approval-001.json) and
 [verification](TESTS.md).
@@ -132,7 +133,8 @@ benchmark BF16 validation remain explicitly identified.
 
 [21_report.py](inference/21_report.py) consolidates qualified paired comparisons;
 [22_tables.py](22_tables.py) exports loss, per-layer sparsity/MMA, qualification
-and provenance tables after verified retrieval. No scientific result exists yet.
+and provenance tables after verified retrieval. Final latency and the complete
+eight-condition results remain pending.
 
 ## Files and execution
 

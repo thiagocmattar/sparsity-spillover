@@ -43,3 +43,18 @@ The 16:09 UTC scheduled proxy monitor received scoped CLI identity without an
 `ssh_key` field. A fresh API/CLI read restored complete metadata, and the proxy
 retry confirmed uninterrupted training at 16:10:38 UTC (Ph/P2 lambda1.5 steps
 504/492, zero skipped updates). Provider `startedAt` remained 13:22:12 UTC.
+
+By 16:33:50 UTC both lambda1.5 workers completed 712 successful updates, without
+overflow or skipped updates. Their archives and all 124 members were copied and
+SHA-verified locally at about 16:46 UTC. Canonical full-validation losses are
+5.115077292425393 (Ph) and 5.283594072217772 (P2). All checkpoints and recovery
+states remain retained. The matched five-checkpoint lambda1.5 benchmark job
+passed 1,415 source/input identities; its 112,742,400-byte bundle has SHA-256
+`73ea82bd92cec085600e6a84e6413cfd570079f49a93c16c61ca2275cd09262a`.
+
+The lambda2 pair started fresh attempts `003-20261013-164002-05fd887b` and
+`007-20261013-164001-a1c2a5fa`; the 16:44:14 UTC snapshot showed both at 27/712,
+365k/357k tokens/sec and zero skipped updates. Lambda5 remains queued.
+Completed-worker seal helpers use separate detached processes and preserve
+the deployed scientific code/configuration. Normal monitoring still sleeps
+600 seconds before each read; no RTX5090 Pod has been provisioned yet.
