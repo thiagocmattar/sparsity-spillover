@@ -62,8 +62,7 @@ The original lambda5 conditions were interrupted. Ph has since completed its
 step712 diagnostic-only recovery, passed the original per-attempt verifier and
 been retrieved: its archive and all120 members, including the interrupted
 origin, are SHA/byte verified. P2 step512 continuation also completed and passed the complete cohort/origin audit. RTX5090
-lambda1 smoke and all three full338-block processes passed. Remaining groups
-and final local benchmark evidence verification are pending.
+lambda1 smoke and all three full338-block processes passed. All remaining groups completed; full local benchmark evidence verification passed.
 
 ## Infrastructure recovery checks
 
@@ -103,3 +102,30 @@ identity now passes unchanged. `28_training_tables.py` exported8 checkpoint,96
 site-layer and608 stored-weight rows. An independent audit verified every source
 and output SHA/byte size, per-site integer pooling,76 tensors per checkpoint and
 complete14,067,712-parameter coverage.
+
+
+## Final matched RTX5090 verification
+
+Pinned environment/input verification and precompilation passed. Four excluded
+smokes and twelve fresh full processes completed on one physical RTX5090 UUID
+417e8e35-7f5f-8af7-6e46-681f7a7cb871. Each of the three tested graph
+implementations passed60 full checkpoint/process checks,20280 blocks, with zero
+failed blocks. Candidate maximum absolute error0.25 and relative L2
+0.00012342575064394623 satisfy the unchanged bounds; qualification does not
+claim bitwise candidate equality. Native/no-skip graph errors are zero.
+
+The benchmark archive/all146 members and three additional closed control logs
+are locally SHA/byte verified. `21_report.py` audited frozen source/input/runtime
+identities, one GPU UUID, complete qualification, unique diagnostics and matched
+64-input/seven-pass timing coverage:1344 paired observations per comparison.
+`22_tables.py` emitted20 checkpoint,120 layer and1520 weight rows. Independent
+checks passed for all source/output identities, pooled integer exact-zero/MMA
+counts, positive timings and all60 full checks per implementation. Native
+application timings and strongest qualified Base modes remain explicit. Peak
+reserved process memory7.34765625GiB is across five checkpoints, not per-model.
+
+RTX5090 Pod deleted after verification; all three owned Pods absent on final
+read-back. Foreign stopped Pods/two network volumes unchanged; no new volume.
+Duration/rate estimate including storage allowanceUSD25.7765 is withinUSD30;
+posted billing remains incomplete. No kernel, tolerance, scientific input,
+manuscript narrative or promoted finding was changed.

@@ -24,17 +24,35 @@ unchanged. [Recovery helper](24_recover_training.py) records restoration and
 source identities. See the [approved recovery extension](prelaunch/RECOVERY-LAUNCH-002.md)
 and [lease003](prelaunch/lease-training-migration-003.json).
 
-RTX5090 Pod `tq17sqgmmc6vc1` was created at20:22:44.693 UTC in EUR-NO-1 at
-USD1.19/hour after fresh Secure stock and account reads. Its provider cutoff is
-23:22:44.693 UTC (at most3h). The pinned frozen-K050 environment passed setup and compilation. Lambda1
-completed all three full evidence processes with qualification passing;
-lambda1.5 is executing. Final cross-group timing and MMA tables await full retrieval. Same-lambda OL1 and Base are
-included in every benchmark group on that one physical GPU.
-See the [complete canonical training tables](results/TRAINING-COMPLETE.md),
-[cohort audit](artifacts/verification.json) and [training teardown](prelaunch/teardown-training-002.json).
+Frozen K050 benchmarking completed on RTX5090 Pod `tq17sqgmmc6vc1` in EUR-NO-1
+at USD1.19/hour. All twelve fresh full processes and all60 checkpoint/process
+checks per implementation passed unchanged qualification bounds on one physical
+GPU. The benchmark archive/all146 members and three additional control logs
+were copied and hash-verified locally; the full evidence/table audits passed.
+The RTX5090 Pod was then deleted and its absence confirmed. All three owned
+Pods are gone; pre-existing stopped Pods and network volumes remain unchanged.
+
+[Final matched report](results/REPORT.md), [checkpoint metrics](results/checkpoint-metrics.csv),
+[per-layer sparsity/MMA/SIMT](results/per-layer-metrics.csv) and
+[benchmark weight norms](results/weight-statistics.csv) include same-lambda
+OL1/Base references, canonical FP16 and benchmark BF16 quality, qualified
+native/K050 timings, paired comparisons and complete diagnostic provenance.
+[Canonical training tables](results/TRAINING-COMPLETE.md) separately retain FP16
+activation and stored FP32 weight statistics for all eight new checkpoints.
 All119 model snapshots and29 optimizer/scaler/RNG states remain local.
-The earlier [partial snapshot](results/TRAINING-SNAPSHOT-001.md) remains a closed historical record.
-Full matched RTX5090 evidence remains pending.
+The [earlier partial snapshot](results/TRAINING-SNAPSHOT-001.md) is historical.
+
+Ph lambda1.5 has the lowest observed new-model loss5.115077 and0.635748ms
+median full-model host latency versus0.714853ms for its fastest qualified
+same-session Base. Ph lambda1/1.5/2 improve quality and latency over Base in
+this one-seed B1/T2048 full-logit test. Lambda5 worsens quality; all P2 losses
+are above Base despite lower latency. See [benchmark observation](observations/02-matched-rtx5090.md)
+for precision, baseline and interpretation limits.
+
+[Duration/rate cost estimate](prelaunch/cost-closeout-001.json): USD25.78 including
+a conservative storage allowance, within the approved USD30 cap. Posted billing
+is incomplete and excludes the RTX5090 so far; the final posted total is unknown.
+[Final teardown](prelaunch/teardown-latency-001.json) records resource read-back.
 See [launch definition](LAUNCH.md), [approval](prelaunch/approval-001.json) and
 [verification](TESTS.md).
 The user requested longer monitoring sleeps after launch: normal status checks
@@ -162,7 +180,7 @@ benchmark BF16 validation remain explicitly identified.
 [21_report.py](inference/21_report.py) consolidates qualified paired comparisons;
 [22_tables.py](22_tables.py) exports loss, per-layer sparsity/MMA, qualification
 and provenance tables after verified retrieval. Complete canonical training tables are available from
-[28_training_tables.py](28_training_tables.py); final matched latency remains pending.
+[28_training_tables.py](28_training_tables.py); matched latency/MMA tables are complete.
 
 ## Files and execution
 

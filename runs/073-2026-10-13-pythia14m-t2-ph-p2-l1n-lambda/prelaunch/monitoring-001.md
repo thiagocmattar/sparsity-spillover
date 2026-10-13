@@ -176,3 +176,14 @@ qualified, and startedlambda1.5 first full process at20:45. Remaining benchmark
 ETC at that read was about30min plus verification. The lambda5 job/bundle is
 ready locally; upload waits until the benchmark queue requests that group,
 avoiding transfer during timing. Next scheduled read is20:55:09 UTC.
+
+
+Final queue completed all twelve processes with exit0. All60 checkpoint/process
+checks per implementation passed;146 archive members and three control files
+verified locally. Full source/input/GPU/qualification/timing and table audits
+passed, including20 checkpoint/120 layer/1520 weight rows. The final RTX5090
+Pod was deleted/read-back absent at about21:15 UTC and its local guard retired.
+Foreign stopped Pods/two volumes unchanged. GPU duration/rate estimate25.56687
+plus storage allowance.20961 totalsUSD25.77648; posted billing remains incomplete.
+Ph1.5 loss5.115077, .635748ms versus strongest qualified same-session Base
+.714853ms. All119 model/29 recovery checkpoints retained locally.

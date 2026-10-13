@@ -78,7 +78,18 @@ def main():
             summaries.append(common | dict(fp16_loss=job['canonical_fp16_losses'][key],
                 bf16_native_loss=losses[0], qualified_mode=mode,
                 host_ms=job['median_host_ms'][mode], cuda_ms=job['median_cuda_ms'][mode],
+                native_eager_host_ms=job['median_host_ms'][key+'_eager'],
+                native_graph_host_ms=job['median_host_ms'][key+'_native'],
+                k050_host_ms=job['median_host_ms'][key+'_candidate'],
+                base_native_eager_host_ms=job['median_host_ms']['base_eager'],
+                base_native_graph_host_ms=job['median_host_ms']['base_native'],
+                base_strongest_qualified_mode=job['best_qualified_modes']['base'],
+                base_strongest_qualified_host_ms=job['median_host_ms'][job['best_qualified_modes']['base']],
                 base_over_model_paired=job['qualified_paired_comparisons'][key]['base_best_over_checkpoint_best'],
+                base_ratio_process_min=job['qualified_paired_comparisons'][key]['process_range'][0],
+                base_ratio_process_max=job['qualified_paired_comparisons'][key]['process_range'][1],
+                same_lambda_ol1_over_model_paired=job['qualified_same_lambda_ol1_comparisons'][key+'_best']['reference_over_new']
+                    if key in ('ph','p2') else '',
                 k050_qualified=job['qualified_modes'][key+'_candidate'],
                 peak_reserved_gib=max(p['peak_reserved_bytes'] for p in job['processes']) / 1024**3,
                 h_exact_zero_fraction=pooled['h'], z_exact_zero_fraction=pooled['z'],
@@ -111,7 +122,8 @@ def main():
     text = text.replace('(../21_report.py)', '(../inference/21_report.py)')
     text += '\n## Diagnostics tables\n\n'
     text += ('[Checkpoint metrics](checkpoint-metrics.csv) include separate FP16/BF16 losses, '
-        'qualified host/CUDA latency, paired Base comparisons, peak process memory and pooled h/z sparsity/MMA bypass. '
+        'qualified host/CUDA latency, native eager/graph and K050 absolute timings, paired strongest-Base '
+        'and same-lambda OL1 comparisons, process ranges, peak process memory and pooled h/z sparsity/MMA bypass. '
         '[Per-layer metrics](per-layer-metrics.csv) retain all six layers, integer exact/near-zero counts, '
         'RMS/L2, issued/bypassed MMA atoms and SIMT products. '
         '[Weight statistics](weight-statistics.csv) retain every native parameter norm. '
@@ -121,6 +133,10 @@ def main():
         'Fractions pool integer counts before division. Near-zero counts include exact zeros. '
         'MMA bypass is bypassed/(issued+bypassed), including padding/SIMT substitution; it is arithmetic accounting. '
         'Peak reserved memory is the process peak across all five checkpoints, not a checkpoint-specific measurement.\n')
+    text += ('Native eager is the PyTorch application baseline. Native graph and frozen K050 are retained '
+             'qualified implementations; the primary Base comparator is the fastest qualified same-session mode. '
+             'Raw K050 latency is reported with its qualification flag and is eligible for mode selection only when qualified. '
+             'MMA/SIMT counters describe frozen K050; the selected latency mode may differ.\n')
     text += ('\n[Qualification summary](qualification-summary.json) pools the 60 checkpoint/process checks '
              'per implementation across all338 blocks each.\n')
     report.write_text(text, encoding='utf-8')

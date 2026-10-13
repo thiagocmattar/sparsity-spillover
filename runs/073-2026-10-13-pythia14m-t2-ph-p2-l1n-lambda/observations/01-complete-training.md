@@ -25,9 +25,10 @@ retained interrupted origins.
 
 Caveats: one seed, no uncertainty over retraining. Ph and P2 change pressure
 sites and normalization together; equal numerical lambda does not equate their
-effective regularization or equate L1N with OL1. Final matched BF16 RTX5090
-latency/quality and executed MMA/SIMT tables are pending; no speedup claim is
-supported by canonical activation zeros.
+effective regularization or equate L1N with OL1. Canonical activation zeros
+alone do not support a speedup claim. The matched BF16 RTX5090 latency/quality
+and executed MMA/SIMT measurements subsequently completed; see the separate
+[benchmark observation](02-matched-rtx5090.md) and [final tables](../results/REPORT.md).
 
 Infrastructure: original training stopped unexpectedly. Ph712 required final
 diagnostics;P2512 was restored with model/AdamW/scaler/RNG and replayed unchanged
