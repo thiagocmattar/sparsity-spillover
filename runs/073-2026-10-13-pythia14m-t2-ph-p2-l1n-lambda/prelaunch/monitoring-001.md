@@ -139,3 +139,25 @@ migration ran. A real14M CPU checkpoint restoration preserved parameters,
 AdamW moments and scaler exactly without an update. Recovery creates separate
 attempts and retains original interrupted attempts and discarded suffix traces.
 No CUDA recovery is launched yet; lambda5 saved state remains uninspected.
+
+
+## Approved migration recovery and RTX startup
+
+Migration completed. Inspection found complete Ph712 and P2512 states. The
+user explicitly approved the extension through21:11:48.050 UTC within USD30.
+Provider guard47400 was armed before retiring prior target guard56696. Ph
+completed in attempt104-20261013-201252-e2fe5ece, then archive/all120 members
+were locally verified; full FP16 validation loss5.211214034515019. P2 resumed
+in attempt108-20261013-202248-cc4611b3 on visible GPU1 from512. At20:23:53 UTC
+it reached516/712, task loss5.455364346504211 and357782 tokens/s, predicting
+about19min remaining training plus diagnostics/sealing/retrieval. Original
+suffixes and all checkpoint bytes remain retained.
+
+Fresh Secure stock allowed RTX5090 tq17sqgmmc6vc1 in EUR-NO-1 atUSD1.19/h.
+Created20:22:44.693 UTC, guard59988 armed through23:22:44.693 UTC. The543MB
+reference archive was uploaded/hash-verified; a default-SFTP transfer slowdown
+was resolved by using the existing training transport's larger window/socket
+buffer. The interrupted local upload was resumed by byte offset and final SHA
+verification; no remote benchmark process had started, and frozen source/input
+bytes were unchanged. Setup is detached; the next check uses a300sec startup
+completion window, then normal status checks use600sec.

@@ -42,7 +42,7 @@ def main():
     parser.add_argument('--file',type=Path);parser.add_argument('--worker');parser.add_argument('--tag',default='002')
     args=parser.parse_args()
     if args.action=='retrieve':
-        if args.worker not in ('t2-ph-kappa-0-lambda-5','t2-p2-kappa-0-lambda-5','control-training-migration'):
+        if args.worker not in ('t2-ph-kappa-0-lambda-5','t2-p2-kappa-0-lambda-5','control-training-migration','interrupted-training'):
             raise ValueError('Unexpected recovery artifact group')
         if not args.tag.isalnum():raise ValueError('Invalid immutable transfer tag')
         retrieve(args.worker,args.tag);return

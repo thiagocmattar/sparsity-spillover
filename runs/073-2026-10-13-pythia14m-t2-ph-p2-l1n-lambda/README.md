@@ -6,22 +6,30 @@ with two A100s at USD3.58/hour. All eight exact CUDA preflights passed.
 Lambda1/1.5/2 Ph/P2 completed; all 372 files from those six conditions were
 copied and hash-verified locally. At 19:06:07 UTC the training Pod stopped,
 interrupting the final lambda5 pair. Last observed progress was Ph708/P2691;
-its final saved state still requires inspection. The user restored funding at
-about 19:34 UTC. GPU/CPU recovery on the original host failed; the user then
-initiated automatic GPU migration. Replacement `pyf3hlqp2x59wa` has the same
-two A100s/rate and is transferring the persistent files. Its scoped guard is
-armed for the remaining aggregate 6.5-hour paid training allowance, ending
-at 20:27:53.163 UTC. The original stopped Pod and its 80GB
-persistent volume remain retained; **do not delete unverified evidence**.
-The [recovery record](prelaunch/recovery-001.json) and documented
-[CPU-recovery attempts](prelaunch/zero-gpu-rescue-002.json) preserve these failures.
-No RTX5090 Pod was created and no new latency or MMA/SIMT benchmark exists.
+post-migration inspection found the complete Ph step712 state and P2 step512
+state. The user explicitly approved a recovery extension within USD30 through
+21:11:48.050 UTC for replacement `pyf3hlqp2x59wa` (same two A100s at USD3.58/hour).
+Migration completed; the prior 20:27 guard was replaced only after the new
+provider guard was armed. The original stopped Pod and its persistent volume
+remain retained until all agreed evidence is copied and verified.
+
+Ph lambda5 completed its diagnostic-only continuation in separate attempt
+`104-20261013-201252-e2fe5ece`. Its archive and all120 members, including the
+original interrupted attempt and every checkpoint, are SHA/byte verified locally.
+P2 lambda5 is restoring the complete model/AdamW/scaler/RNG step512 state in a
+separate108 attempt and replaying updates513..712. Its original discarded suffix
+is retained as infrastructure evidence. The scientific trainer and inputs are
+unchanged. [Recovery helper](24_recover_training.py) records restoration and
+source identities. See the [approved recovery extension](prelaunch/RECOVERY-LAUNCH-002.md)
+and [lease003](prelaunch/lease-training-migration-003.json).
+
+RTX5090 Pod `tq17sqgmmc6vc1` was created at20:22:44.693 UTC in EUR-NO-1 at
+USD1.19/hour after fresh Secure stock and account reads. Its provider cutoff is
+23:22:44.693 UTC (at most3h). The pinned frozen-K050 environment is being prepared;
+no new latency or MMA/SIMT measurement exists yet. Same-lambda OL1 and Base are
+included in every benchmark group on that one physical GPU.
 See the [partial verified training tables](results/TRAINING-SNAPSHOT-001.md).
-Scientific training and RTX5090 benchmarking remain incomplete.
-The deployed scientific trainer is unchanged. [Recovery helper](24_recover_training.py)
-will create separate infrastructure attempts, restore saved AdamW/scaler/RNG
-state, and retain the original interrupted attempts. CUDA recovery waits for
-completed migration and inspection of the lambda5 files.
+Full eight-condition training and RTX5090 results remain pending.
 See [launch definition](LAUNCH.md), [approval](prelaunch/approval-001.json) and
 [verification](TESTS.md).
 The user requested longer monitoring sleeps after launch: normal status checks

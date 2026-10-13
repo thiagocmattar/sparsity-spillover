@@ -3,6 +3,8 @@ import argparse
 import importlib.util
 import json
 import shlex
+import socket
+import paramiko
 from run_config import RUN_DIR as RUN
 
 spec=importlib.util.spec_from_file_location('run073_remote',RUN/'10_remote.py')
@@ -13,7 +15,10 @@ def send(client,relative):
     local=RUN/'inference'/relative
     receipt=json.loads(local.with_suffix('.receipt.json').read_text())
     target='/workspace/'+local.name
-    with client.open_sftp() as sftp:remote.upload(sftp,local,target)
+    transport=client.get_transport()
+    transport.sock.setsockopt(socket.SOL_SOCKET,socket.SO_SNDBUF,8*1024**2)
+    with paramiko.SFTPClient.from_transport(transport,window_size=64*1024**2,max_packet_size=1024**2) as sftp:
+        remote.upload(sftp,local,target)
     if remote.execute(client,'sha256sum '+shlex.quote(target)).split()[0]!=receipt['sha256']:
         raise ValueError('Inference archive transfer differs')
     remote.execute(client,f'mkdir -p {TARGET} && tar -xf '+shlex.quote(target)+f' -C {TARGET}',timeout=120)
