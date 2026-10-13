@@ -1,0 +1,59 @@
+{
+  "run_id": "074-2026-10-13-pythia14m-t2-ph-p2-lambda10",
+  "budget_usd": 2,
+  "maximum_gpu_hours": 1.5,
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "runtime": {
+    "python": "3.12",
+    "torch": "2.11.0",
+    "transformers": "5.12.1",
+    "numpy": "2.5.0",
+    "cuda": "12.8"
+  },
+  "precision": "bfloat16",
+  "batch_size": 1,
+  "sequence_length": 2048,
+  "vocabulary": 50304,
+  "validation_blocks": 338,
+  "validation_documents": 500,
+  "excluded_tail_tokens": 1444,
+  "timing_inputs": 64,
+  "timing_passes": 7,
+  "timing_seed": 2504,
+  "runtime_seed": 2801,
+  "process_replicates": 3,
+  "final_candidates": [
+    "k050"
+  ],
+  "numerical_bounds": {
+    "logit_atol": 0.25,
+    "logit_rtol": 0.02,
+    "logit_relative_l2": 0.02,
+    "validation_loss_atol": 0.001
+  },
+  "near_zero_thresholds": [
+    0.0,
+    0.001,
+    0.01
+  ],
+  "leaf_timeout_seconds": 600,
+  "monitor_interval_seconds": 600,
+  "estimator": "Same-input/pass geometric mean of paired synchronized-host latency ratios; retain three process results, absolute medians, CUDA-event timings and full-logit throughput.",
+  "retrieval_reserve_seconds": 300,
+  "baseline_contract": "Retime four lambda10 OL1/L1N Ph/P2 checkpoints, four retained lambda5 counterparts and Base in two five-checkpoint groups on one physical RTX5090. Same-input paired method/Base comparisons within groups; cross-lambda latency remains a between-process-group comparison.",
+  "lambda_tokens": [
+    "5",
+    "10"
+  ],
+  "cloud_type": "COMMUNITY",
+  "hourly_gpu_rate_usd": 0.69,
+  "container_disk_gb": 50,
+  "pod_volume_gb": 40,
+  "image": "runpod/pytorch@sha256:0a360022e8de4375af99430f84e8b38951acc397252163a37ceac7204d01be35",
+  "min_cuda_version": "12.8",
+  "allowed_cloud_types": [
+    "COMMUNITY",
+    "SECURE"
+  ],
+  "maximum_hourly_gpu_rate_usd": 1.19
+}

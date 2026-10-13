@@ -1,0 +1,55 @@
+{
+  "status": "prepared_not_submitted",
+  "training": {
+    "name": "run074-training-a-001",
+    "cloud": "SECURE",
+    "gpu": {
+      "id": "NVIDIA A100-SXM4-80GB",
+      "count": 4,
+      "minCudaVersion": "12.8",
+      "minRamPerGpu": 32,
+      "minVcpuCountPerGpu": 4
+    },
+    "image": "runpod/pytorch@sha256:0a360022e8de4375af99430f84e8b38951acc397252163a37ceac7204d01be35",
+    "disk": 50,
+    "mounts": {
+      "persistent": {
+        "path": "/workspace",
+        "size": 80
+      }
+    },
+    "ports": [
+      "22/tcp"
+    ],
+    "startSsh": true,
+    "startJupyter": false
+  },
+  "latency": {
+    "name": "run074-latency-001",
+    "cloud": "COMMUNITY",
+    "gpu": {
+      "id": "NVIDIA GeForce RTX 5090",
+      "count": 1,
+      "minCudaVersion": "12.8"
+    },
+    "image": "runpod/pytorch@sha256:0a360022e8de4375af99430f84e8b38951acc397252163a37ceac7204d01be35",
+    "disk": 50,
+    "mounts": {
+      "persistent": {
+        "path": "/workspace",
+        "size": 40
+      }
+    },
+    "ports": [
+      "22/tcp"
+    ],
+    "startSsh": true,
+    "startJupyter": false
+  },
+  "fallbacks": {
+    "training_gpu_count": 2,
+    "training_maximum_hours": 5,
+    "latency_cloud": "SECURE",
+    "latency_maximum_hourly_usd": 1.19
+  }
+}
