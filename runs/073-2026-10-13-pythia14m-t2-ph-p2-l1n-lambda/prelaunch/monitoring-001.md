@@ -161,3 +161,18 @@ buffer. The interrupted local upload was resumed by byte offset and final SHA
 verification; no remote benchmark process had started, and frozen source/input
 bytes were unchanged. Setup is detached; the next check uses a300sec startup
 completion window, then normal status checks use600sec.
+
+
+At20:45:09 UTC both selected lambda5 attempts were complete. P2 final training
+loss5.390848696231842,358049 tokens/s; full FP16 validation loss5.333952680847348.
+Eight selected attempts/103 retained origin files passed the unchanged scientific
+verifier and prefix/inventory checks. Ph120+P2115+prior372+control45 archive
+members are locally verified;119 model and29 recovery states retained. Both
+training Pods were deleted/read-back absent at about20:48 UTC, then their local
+guard was retired. Control sealing002/003 failures are retained;004 succeeded.
+Complete FP16 activation/FP32 weight tables passed independent byte/SHA, pooling
+and tensor-coverage audits. RTX5090 completed three lambda1 processes, all
+qualified, and startedlambda1.5 first full process at20:45. Remaining benchmark
+ETC at that read was about30min plus verification. The lambda5 job/bundle is
+ready locally; upload waits until the benchmark queue requests that group,
+avoiding transfer during timing. Next scheduled read is20:55:09 UTC.

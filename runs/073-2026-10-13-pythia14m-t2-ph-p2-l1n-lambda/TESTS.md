@@ -1,8 +1,8 @@
 # Run073 prelaunch verification
 
 Completed locally on 2026-10-13. These checks establish implementation mechanics
-and retained input provenance; **CUDA fit, speed and qualification remain
-pending the approved cloud preflights/execution**.
+and retained input provenance. Later CUDA execution and recovery checks are
+recorded below; this opening table retains the original prelaunch scope.
 
 | Check | Result | Scope |
 |---|---:|---|
@@ -61,9 +61,9 @@ Bash syntax checks passed. Deployed scientific code/configuration is unchanged.
 The original lambda5 conditions were interrupted. Ph has since completed its
 step712 diagnostic-only recovery, passed the original per-attempt verifier and
 been retrieved: its archive and all120 members, including the interrupted
-origin, are SHA/byte verified. P2 step512 continuation is executing. RTX5090
-B1/T2048 smokes and full338-block qualification remain pending. No new latency
-or executed MMA/SIMT result is claimed.
+origin, are SHA/byte verified. P2 step512 continuation also completed and passed the complete cohort/origin audit. RTX5090
+lambda1 smoke and all three full338-block processes passed. Remaining groups
+and final local benchmark evidence verification are pending.
 
 ## Infrastructure recovery checks
 
@@ -81,8 +81,25 @@ preserved all 14,067,712 parameters, AdamW moments and scaler exactly. Parameter
 SHA-256 was `9713609a5e0ad4b967ffd82125bc48f9e0dc55d8e4d91a139991d2485f805ba5`.
 This did not assign A100 CUDA RNG state or execute cloud updates. Post-migration inspection found complete Ph712 and P2512 states. Both
 actual A100 state restorations succeeded, including CUDA RNG assignment; Ph
-completed and P2 emitted resumed updates. The P2 launcher and recovery control
+completed and P2 emitted all resumed updates. The P2 launcher and recovery control
 seal scripts passed Bash syntax checks. The scoped complete-cohort/origin
-verifier and transfer-only SFTP change compile; their end-to-end checks remain
-pending final retrieval. The frozen scientific/runtime source identities are
+verifier and transfer-only SFTP change compile; their end-to-end checks passed after final training retrieval. The frozen scientific/runtime source identities are
 unchanged.
+
+
+`26_verify_recovery.py` passed on all eight selected completed conditions, each
+with712 consecutive successful updates and complete338-block diagnostics. Both
+interrupted origin inventories and inherited prefixes match retained evidence.
+Training archives verify652 members including45 control files;119 model and29
+optimizer/scaler/RNG checkpoints are retained. Both training Pods were deleted
+and their absence verified. Control seal002 failed on an import path;003 failed
+on relative paths;004 passed with absolute paths and the run import path, and
+all failure logs remain in the verified control archive.
+
+The original frozen17 transport file was restored after the source-identity
+check flagged a transfer-only optimization. The larger-buffer retry is isolated
+in27; no frozen source or validation contract is relaxed. Complete source
+identity now passes unchanged. `28_training_tables.py` exported8 checkpoint,96
+site-layer and608 stored-weight rows. An independent audit verified every source
+and output SHA/byte size, per-site integer pooling,76 tensors per checkpoint and
+complete14,067,712-parameter coverage.

@@ -10,14 +10,15 @@ post-migration inspection found the complete Ph step712 state and P2 step512
 state. The user explicitly approved a recovery extension within USD30 through
 21:11:48.050 UTC for replacement `pyf3hlqp2x59wa` (same two A100s at USD3.58/hour).
 Migration completed; the prior 20:27 guard was replaced only after the new
-provider guard was armed. The original stopped Pod and its persistent volume
-remain retained until all agreed evidence is copied and verified.
+provider guard was armed. Both training Pods were deleted at about20:48 UTC, after all agreed evidence
+was copied/hash-verified and the complete selected cohort/origins passed verification.
 
 Ph lambda5 completed its diagnostic-only continuation in separate attempt
 `104-20261013-201252-e2fe5ece`. Its archive and all120 members, including the
 original interrupted attempt and every checkpoint, are SHA/byte verified locally.
-P2 lambda5 is restoring the complete model/AdamW/scaler/RNG step512 state in a
-separate108 attempt and replaying updates513..712. Its original discarded suffix
+P2 lambda5 restored the complete model/AdamW/scaler/RNG step512 state in
+separate attempt108-20261013-202248-cc4611b3 and completed updates513..712.
+Its archive and all115 members are locally SHA/byte verified. Its original discarded suffix
 is retained as infrastructure evidence. The scientific trainer and inputs are
 unchanged. [Recovery helper](24_recover_training.py) records restoration and
 source identities. See the [approved recovery extension](prelaunch/RECOVERY-LAUNCH-002.md)
@@ -25,11 +26,15 @@ and [lease003](prelaunch/lease-training-migration-003.json).
 
 RTX5090 Pod `tq17sqgmmc6vc1` was created at20:22:44.693 UTC in EUR-NO-1 at
 USD1.19/hour after fresh Secure stock and account reads. Its provider cutoff is
-23:22:44.693 UTC (at most3h). The pinned frozen-K050 environment is being prepared;
-no new latency or MMA/SIMT measurement exists yet. Same-lambda OL1 and Base are
+23:22:44.693 UTC (at most3h). The pinned frozen-K050 environment passed setup and compilation. Lambda1
+completed all three full evidence processes with qualification passing;
+lambda1.5 is executing. Final cross-group timing and MMA tables await full retrieval. Same-lambda OL1 and Base are
 included in every benchmark group on that one physical GPU.
-See the [partial verified training tables](results/TRAINING-SNAPSHOT-001.md).
-Full eight-condition training and RTX5090 results remain pending.
+See the [complete canonical training tables](results/TRAINING-COMPLETE.md),
+[cohort audit](artifacts/verification.json) and [training teardown](prelaunch/teardown-training-002.json).
+All119 model snapshots and29 optimizer/scaler/RNG states remain local.
+The earlier [partial snapshot](results/TRAINING-SNAPSHOT-001.md) remains a closed historical record.
+Full matched RTX5090 evidence remains pending.
 See [launch definition](LAUNCH.md), [approval](prelaunch/approval-001.json) and
 [verification](TESTS.md).
 The user requested longer monitoring sleeps after launch: normal status checks
@@ -156,8 +161,8 @@ benchmark BF16 validation remain explicitly identified.
 
 [21_report.py](inference/21_report.py) consolidates qualified paired comparisons;
 [22_tables.py](22_tables.py) exports loss, per-layer sparsity/MMA, qualification
-and provenance tables after verified retrieval. Final latency and the complete
-eight-condition results remain pending.
+and provenance tables after verified retrieval. Complete canonical training tables are available from
+[28_training_tables.py](28_training_tables.py); final matched latency remains pending.
 
 ## Files and execution
 

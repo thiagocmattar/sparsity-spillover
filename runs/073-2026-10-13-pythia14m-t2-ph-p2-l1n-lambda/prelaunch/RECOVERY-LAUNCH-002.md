@@ -75,3 +75,17 @@ RTX5090 tq17sqgmmc6vc1 was created after fresh Secure stock reads in EUR-NO-1
 atUSD1.19/hour. [Its lease](lease-latency-001.json) runs at most3h from
 20:22:44.693 UTC; provider guard59988 is armed. No GPU-class fallback or
 qualification/timing-contract revision was made.
+
+
+## Training closeout
+
+Both lambda5 conditions completed; cohort/origin/prefix verification passed.
+All652 archive members, including45 control files, are locally SHA/byte verified.
+Model119/recovery29 snapshots remain retained. Both training Pods were deleted
+and their absence confirmed at about20:48 UTC. The original17 transport bytes
+were restored to satisfy the unchanged frozen source verifier; the transfer-only
+optimization is isolated in27. Control sealing002/003 failed on import/relative
+paths;004 passed, retaining the earlier failure logs. See
+[training teardown](teardown-training-002.json) and
+[complete canonical tables](../results/TRAINING-COMPLETE.md). RTX5090 evidence
+continues under its original3h guard and the unchangedUSD30 cap.

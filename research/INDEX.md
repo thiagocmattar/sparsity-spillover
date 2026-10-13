@@ -5,13 +5,14 @@ Compact current state; full history belongs to numbered runs and analyses.
 
 ## Current status
 
-[Run073](../runs/073-2026-10-13-pythia14m-t2-ph-p2-l1n-lambda/README.md) has a
-confirmed eight-condition 14M L1N Ph/P2 lambda1/1.5/2/5 design and verified local
-implementation. All eight two-A100 preflights passed; six conditions are
-[locally verified](../runs/073-2026-10-13-pythia14m-t2-ph-p2-l1n-lambda/results/TRAINING-SNAPSHOT-001.md).
-The final lambda5 pair was interrupted by a Pod stop. Funding is restored;
-user-triggered same-A100 migration is transferring its retained volume.
-Training recovery and RTX5090 execution are pending.
+[Run073](../runs/073-2026-10-13-pythia14m-t2-ph-p2-l1n-lambda/README.md) completed
+all eight14M L1N Ph/P2 lambda1/1.5/2/5 training conditions. Complete712-update
+cohort and retained interrupted origins are verified locally;119 model and29
+optimizer/scaler/RNG states retained. Both training Pods deleted after retrieval.
+[Canonical tables](../runs/073-2026-10-13-pythia14m-t2-ph-p2-l1n-lambda/results/TRAINING-COMPLETE.md)
+include full-validation loss, activation and weight diagnostics. Frozen K050
+benchmarks with same-lambda OL1/Base are running on one RTX5090; lambda1 passed
+all three full processes. Final matched latency/MMA evidence is pending.
 
 [Run072](../runs/072-2026-10-12-pythia14m-lambda-rtx5090/results/REPORT.md) completed
 the retained-lambda RTX5090 diagnostic: all nine full processes qualify frozen

@@ -121,7 +121,7 @@ def main():
         'Fractions pool integer counts before division. Near-zero counts include exact zeros. '
         'MMA bypass is bypassed/(issued+bypassed), including padding/SIMT substitution; it is arithmetic accounting. '
         'Peak reserved memory is the process peak across all five checkpoints, not a checkpoint-specific measurement.\n')
-    text += ('\n[Qualification summary](qualification-summary.json) pools the 45 checkpoint/process checks '
+    text += ('\n[Qualification summary](qualification-summary.json) pools the 60 checkpoint/process checks '
              'per implementation across all338 blocks each.\n')
     report.write_text(text, encoding='utf-8')
     print(f'Exported {len(summaries)} checkpoint rows, {len(layers)} layer rows and {len(weights)} weight rows')
