@@ -9,8 +9,9 @@ Compact current state; full history belongs to numbered runs and analyses.
 confirmed eight-condition 14M L1N Ph/P2 lambda1/1.5/2/5 design and verified local
 implementation. All eight two-A100 preflights passed; six conditions are
 [locally verified](../runs/073-2026-10-13-pythia14m-t2-ph-p2-l1n-lambda/results/TRAINING-SNAPSHOT-001.md).
-The final lambda5 pair was interrupted by a Pod stop; restart is blocked by
-insufficient RunPod balance. Its volume is retained; RTX5090 execution is pending.
+The final lambda5 pair was interrupted by a Pod stop. Funding is restored;
+user-triggered same-A100 migration is transferring its retained volume.
+Training recovery and RTX5090 execution are pending.
 
 [Run072](../runs/072-2026-10-12-pythia14m-lambda-rtx5090/results/REPORT.md) completed
 the retained-lambda RTX5090 diagnostic: all nine full processes qualify frozen

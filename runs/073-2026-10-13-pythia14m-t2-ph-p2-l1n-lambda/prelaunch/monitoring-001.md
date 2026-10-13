@@ -94,3 +94,48 @@ the six locally verified conditions, full-validation loss and FP16 per-layer
 activation statistics; missing latency/MMA cells remain empty. The stopped
 training volume continues to incur storage billing until verified rescue and
 deletion. Foreign Pods/volumes remain untouched.
+
+The user reported funding complete at about 19:34 UTC; the scoped CLI account
+read confirmed a positive balance. MCP start returned HTTP400, and the scoped
+CLI start explained that the original host has insufficient free GPUs. No
+restart succeeded. The previous funding blocker has therefore been resolved;
+the current blocker is host resource availability.
+
+The published GraphQL `PodResumeInput` was used for the owned Pod's documented
+zero-GPU recovery path. At 19:38:57 UTC, `gpuCount=0, syncMachine=true` still
+returned the insufficient-GPU error. At 19:39:26 UTC, explicitly setting
+`computeType=CPU, gpuCount=0` returned `MACHINE_INSUFFICIENT_RESOURCES` with
+insufficient host memory. Both exact requests and sanitized responses are
+retained in `zero-gpu-rescue-001.json` and `zero-gpu-rescue-002.json`.
+No storage or scientific input was modified. The current REST-v2 action schema
+offers only start/stop/restart/terminate; it exposes no CPU-only recovery or
+migration parameters. GraphQL introspection is disabled by the provider.
+
+Browser inventory failed because the computer-use browser bridge could not
+start its app server (missing executable path). The user was asked to try
+"Start with CPUs only" for this exact retained Pod in the console. No browser
+action, new Pod, GPU-class fallback, recovery training, or deadline extension
+was performed. The original 19:52:12.113 UTC stop guard remains armed.
+The fresh SECURE RTX5090/CUDA>=12.8 catalog read reported NONE at USD1.19/hour;
+the benchmark stage remains pending without paid GPU idle time.
+
+At 19:41:48 UTC the user selected GPU migration in the console and confirmed
+automatic migration in chat. Migration `cmv737dau005m6kna8wdmk77i` maps source
+`u2rf7ly40mkbt5` to `pyf3hlqp2x59wa`, named `run073-training-a-001-migration`,
+with the same two A100-SXM4-80GB GPUs and USD3.58/hour. The source is locked
+during transfer. The displayed percentage/ETA changes across transferred files.
+
+The replacement guard is ARMED for 20:27:53.163 UTC. Remaining running allowance
+is 2,765.113 seconds: 6.5h minus the original creation-to-stop interval
+(13:22:12.113 to 19:06:07 UTC). Replacement migration time counts against it.
+Stopped time is excluded from GPU time; the original creation-based lease is
+retained as history. This follows the user's requested continuation at the same
+allocation/rate within the aggregate GPU-hour and USD30 ceilings. The old local
+guard was retired only after the replacement logged ARMED; neither Pod was
+mutated. The replacement lease is `lease-training-migration-002.json`.
+
+Four continuation fidelity/scope tests and 242 bootstrap tests passed while
+migration ran. A real14M CPU checkpoint restoration preserved parameters,
+AdamW moments and scaler exactly without an update. Recovery creates separate
+attempts and retains original interrupted attempts and discarded suffix traces.
+No CUDA recovery is launched yet; lambda5 saved state remains uninspected.

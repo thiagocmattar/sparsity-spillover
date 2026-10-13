@@ -6,12 +6,22 @@ with two A100s at USD3.58/hour. All eight exact CUDA preflights passed.
 Lambda1/1.5/2 Ph/P2 completed; all 372 files from those six conditions were
 copied and hash-verified locally. At 19:06:07 UTC the training Pod stopped,
 interrupting the final lambda5 pair. Last observed progress was Ph708/P2691;
-its final saved state still requires inspection. Restart is blocked by RunPod's
-explicit insufficient account balance error. The stopped Pod and its 80GB
+its final saved state still requires inspection. The user restored funding at
+about 19:34 UTC. GPU/CPU recovery on the original host failed; the user then
+initiated automatic GPU migration. Replacement `pyf3hlqp2x59wa` has the same
+two A100s/rate and is transferring the persistent files. Its scoped guard is
+armed for the remaining aggregate 6.5-hour paid training allowance, ending
+at 20:27:53.163 UTC. The original stopped Pod and its 80GB
 persistent volume remain retained; **do not delete unverified evidence**.
+The [recovery record](prelaunch/recovery-001.json) and documented
+[CPU-recovery attempts](prelaunch/zero-gpu-rescue-002.json) preserve these failures.
 No RTX5090 Pod was created and no new latency or MMA/SIMT benchmark exists.
 See the [partial verified training tables](results/TRAINING-SNAPSHOT-001.md).
 Scientific training and RTX5090 benchmarking remain incomplete.
+The deployed scientific trainer is unchanged. [Recovery helper](24_recover_training.py)
+will create separate infrastructure attempts, restore saved AdamW/scaler/RNG
+state, and retain the original interrupted attempts. CUDA recovery waits for
+completed migration and inspection of the lambda5 files.
 See [launch definition](LAUNCH.md), [approval](prelaunch/approval-001.json) and
 [verification](TESTS.md).
 The user requested longer monitoring sleeps after launch: normal status checks

@@ -61,3 +61,20 @@ Bash syntax checks passed. Deployed scientific code/configuration is unchanged.
 The two lambda5 conditions were interrupted and have not passed final artifact
 verification. RTX5090 B1/T2048 smokes and full338-block qualification remain
 unexecuted. No new latency or executed MMA/SIMT result is claimed.
+
+## Infrastructure recovery checks
+
+`24_recover_training.py` leaves the deployed trainer intact and adapts only its
+attempt lifecycle, restored state, inherited summaries and first loop index.
+Four tests passed: restored weights/AdamW moments/scaler/RNG produce identical
+subsequent randomized CPU updates; metadata drift is rejected; boundary, data,
+LR, validation/diagnostic calls and recurring checkpoints remain unchanged.
+All 242 bootstrap tests also passed again. Original interrupted attempts are
+retained beside separate infrastructure attempts; adapted function/source hashes
+and the eight narrow edits are retained in each new attempt.
+
+A zero-update CPU restoration of the retained real14M lambda2 step512 checkpoint
+preserved all 14,067,712 parameters, AdamW moments and scaler exactly. Parameter
+SHA-256 was `9713609a5e0ad4b967ffd82125bc48f9e0dc55d8e4d91a139991d2485f805ba5`.
+This did not assign A100 CUDA RNG state or execute cloud updates. Actual lambda5
+checkpoint completeness and CUDA recovery remain pending inspection.
