@@ -1,9 +1,12 @@
 # Run075: 14M T2/Ph and T2/P2 at lambda20 with OL1 and L1N
 
-Status: design and prior diagnostic inventory confirmed by the user. Implementation
-and local verification complete; **launch is not yet approved**. No Run075 Pod or
-scientific training attempt has been created. See [launch proposal](LAUNCH.md),
-[verification](TESTS.md) and [design confirmation](prelaunch/design-001.json).
+Status: design, diagnostic inventory and **USD22 launch explicitly approved**.
+Training Pod `niztzucl7pbavv` was created at2026-10-14 23:25:02.008 UTC in US-MD-1,
+with two A100s atUSD3.58/hour. Independent scheduled stop is armed through
+2026-10-15 04:25:02.008 UTC, preserving the80GB volume. Deployment is in progress;
+all four exactlambda20 CUDA preflights precede scientific training. See [launch definition](LAUNCH.md),
+[verification](TESTS.md), [design confirmation](prelaunch/design-001.json),
+[launch approval](prelaunch/approval-001.json) and [training lease](prelaunch/lease-training-a-001.json).
 
 Question: does raising lambda10 to20 provide a useful quality/latency trade-off,
 or further degrade quality, for each pressure method and recipe? This extends

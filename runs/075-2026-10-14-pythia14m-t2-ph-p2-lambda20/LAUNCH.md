@@ -1,8 +1,10 @@
-# Run075 launch proposal — not approved
+# Run075 approved launch definition
 
-The user confirmed the four-condition lambda20/kappa0 design and the prior
-diagnostics on14 October2026. Implementation/local checks are complete. Creating
-billable resources waits for a separate explicit approval of this proposal.
+The user confirmed the four-condition lambda20/kappa0 design and prior
+diagnostics, then explicitly approved theUSD22 launch. Training Pod
+`niztzucl7pbavv` is owned by this run; its five-hour scheduled stop is armed.
+The immutable source bundle deploys commit`d878e241`; subsequent records append
+approval/resource/measurement evidence without changing scientific inputs.
 
 ## Execution and current catalog
 

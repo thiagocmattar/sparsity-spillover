@@ -7,8 +7,9 @@ Compact current state; full history belongs to numbered runs and analyses.
 
 [Run075](../runs/075-2026-10-14-pythia14m-t2-ph-p2-lambda20/README.md) prepares
 four14M lambda20/kappa0 OL1/L1N Ph/P2 conditions and frozen RTX5090 benchmarks
-with retimed lambda10/Base. Design confirmed; local checks pass; no cloud launch
-yet. Proposed two-A100/RTX5090 envelope USD22, ETC3.5–4.5h excluding stock wait.
+with retimed lambda10/Base. Design/diagnostics/USD22 launch approved; local checks
+pass. Two-A100 Pod `niztzucl7pbavv` deploying with independent scheduled stop;
+ETC3.5–4.5h excluding stock wait. Fresh CUDA preflights precede training.
 
 [Run074](../runs/074-2026-10-13-pythia14m-t2-ph-p2-lambda10/results/REPORT.md)
 completed four14M lambda10/kappa0 OL1/L1N Ph/P2 conditions and six matched
