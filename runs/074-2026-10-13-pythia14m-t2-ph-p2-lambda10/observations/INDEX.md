@@ -1,5 +1,6 @@
 # Run074 observations
 
-Design/implementation verified; no scientific result exists before launch.
-Completed canonical training and matched RTX5090 observations will follow
-verified retrieval. See ../README.md, ../LAUNCH.md and ../TESTS.md.
+[001-lambda10-results.md](001-lambda10-results.md): four completed14M conditions,
+full training/RTX5090 audits, qualified lower latency with worse quality than
+Base, and the observed lambda5-to10 trade-off. Single seed/frozen workload;
+no manuscript edit or promoted finding. See ../results/REPORT.md.

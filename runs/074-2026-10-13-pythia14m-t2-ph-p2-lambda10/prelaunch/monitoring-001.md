@@ -44,3 +44,63 @@ Ph projected remaining67minutes, followed by the P2 wave (~70minutes),
 completion diagnostics/checkpoints, retrieval and RTX5090 benchmark.
 Refreshed full-task ETC2.75-3.25hours plus RTX5090 stock waiting.
 Normal600-second monitoring resumes.
+
+2026-10-14 00:52:44 UTC: Ph129/712 OL1 and128/712 L1N; task losses
+6.332336/6.597416, throughput364353/365910 inputtokens/s. No skipped updates;
+GPU utilization98-100%. Ph training remaining56minutes; full-task remaining
+2.5-3hours including P2 and benchmarks, plus any RTX5090 stock wait.
+
+2026-10-14 01:03:09 UTC: Ph237/712 OL1 and236/712 L1N; current task losses
+5.715374/5.959954, throughput365407/365705 inputtokens/s; no skipped updates.
+Ph remaining46minutes. Full-task remaining about2.5hours plus RTX5090 stock wait.
+
+2026-10-14 01:13:25 UTC: Ph344/712 OL1 and343/712 L1N; current task losses
+5.438834/5.692626, throughput363581/365580 inputtokens/s; no skipped updates.
+Ph remaining35minutes. Full-task remaining2.25-2.75hours plus stock wait.
+
+2026-10-14 01:23:37 UTC: both Ph runs450/712; current task losses
+5.338481 OL1/5.543056 L1N, throughput365017/365752 inputtokens/s, no skipped
+updates. Ph remaining25minutes; full-task remaining2-2.5hours plus stock wait.
+
+2026-10-14 01:33:50 UTC: both Ph runs556/712; current task losses
+5.290010 OL1/5.475389 L1N, throughput362984/365895 inputtokens/s; no skipped
+updates. Ph remaining15minutes; full-task remaining about2hours plus stock wait.
+
+2026-10-14 01:44:05 UTC: both Ph runs663/712; current task losses
+5.271901 OL1/5.459253 L1N, throughput365311/365612 inputtokens/s; no skipped
+updates. Ph projected final update in281seconds. Shortened360-second wait
+covers final validation/diagnostics/checkpoint publication. Full-task remaining
+1.75-2.25hours plus stock wait. Finished Ph artifacts will be sealed and
+retrieved while the unchanged P2 wave trains.
+
+2026-10-14 01:50:22 UTC: both Ph conditions completed712/712 without skips.
+Final training losses5.275977 OL1/5.462132 L1N, throughput365377/365934
+inputtokens/s. P2 startup follows the first wave. Sealing only the two closed
+Ph conditions permits retrieval during P2 training. Full-task remaining
+1.75-2.25hours plus RTX5090 stock wait.
+
+2026-10-14 01:54:21 UTC: both Ph seals exited0 (about940MB compressed each).
+P2 had no published update yet; a read-only startup check at01:54:52 showed
+both P2 processes alive with ~6.09GB read and FUSE request_wait_answer,
+consistent with cache verification. No restart/input change was made.
+Ph archives and62 files/condition then transferred and hash-verified locally;
+both local scientific verifiers passed. Complete338-block canonical FP16
+validation losses:5.222345250598072 OL1,5.392092577804475 L1N.
+
+2026-10-14 02:06:22 UTC: P2 running114/712 OL1 and115/712 L1N; current
+task losses6.432561/6.401838, throughput356018/357344 inputtokens/s; no skipped
+updates. Both GPUs99-100% utilization. Remaining P2 training59minutes;
+full-task remaining1.5-2hours plus RTX5090 stock wait. Ph artifacts remain
+locally verified. Lambda5 job transport bundle sealed and input identities verified.
+
+2026-10-14 02:16:45 UTC: both P2 runs220/712; current task losses
+5.889548 OL1/5.891912 L1N, throughput356366/357037 inputtokens/s; no skipped
+updates. P2 remaining48minutes; full-task remaining1.25-1.75hours plus stock wait.
+
+2026-10-14 02:27:00 UTC: both P2 runs324/712; current task losses
+5.724370 OL1/5.739858 L1N, throughput356291/356857 inputtokens/s; no skipped
+updates. P2 remaining38minutes; full-task remaining1-1.5hours plus stock wait.
+
+2026-10-14 02:37:20 UTC: both P2 runs429/712; current task losses
+5.588483 OL1/5.607010 L1N, throughput356537/357252 inputtokens/s; no skipped
+updates. P2 remaining28minutes; full-task remaining1-1.5hours plus stock wait.

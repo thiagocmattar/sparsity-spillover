@@ -1,15 +1,34 @@
 # Run074: 14M T2/Ph and T2/P2 at lambda10 with OL1 and L1N
 
-Status: scientific design, retention and USD25 launch explicitly approved by
-the user; implementation verified locally. Four-A100 stock became unavailable
-at launch, so the approved two-A100/five-hour fallback is selected. Scientific
-conditions are unchanged. Pod udehawq4vwhvla was created at2026-10-13 23:55:02.040 UTC
-in US-KS-2 with two A100s atUSD3.58/hour. Shape/image/storage were read-back verified;
-the provider stop guard is armed through2026-10-14 04:55:02.040 UTC, preserving
-the80GB /workspace volume. Deployment bundle002 and both canonical token caches
-are hash-verified. All four exact CUDA preflights passed; Ph scientific training
-started (updates15-16/712 at00:41:53 UTC), with P2 queued as the second wave.
-No benchmark Pod exists yet. See [monitoring record](prelaunch/monitoring-001.md).
+Status: complete. All four conditions completed712 updates without skips.
+The complete training cohort, all48 model snapshots/12 resume states, and
+agreed diagnostics are locally hash/scientific-verified. Both lambda timing
+groups completed three full processes plus an excluded smoke on one RTX5090;
+all30 checkpoint/process checks per implementation passed over338 blocks each.
+The78 benchmark files and closed control logs are copied and hash-verified.
+Both owned Pods were deleted/read-back absent; all stop tasks retired.
+
+At lambda10/kappa0, canonical FP16 losses are Ph5.222345 OL1/5.392093 L1N,
+P25.491660 OL1/5.493936 L1N. Qualified K050 full-model BF16 host latencies are
+Ph.559857/.553365ms and P2.548658/.554084ms respectively, versus strongest
+qualified same-session Base native graph.620029ms (Base FP16 loss5.208583).
+All lambda10 models trade worse quality for lower latency than Base.
+Retimed lambda5 references and per-layer/MMA/SIMT tables are in
+[results/REPORT.md](results/REPORT.md); the observation states comparison limits.
+
+Four-A100 stock vanished, so the approved two-A100 fallback was used atUSD3.58/hour.
+Its local provider stop guard disappeared; the originalUSD25 cap was exceeded.
+The owned training Pod was stopped at11:18:54 UTC, preserving its volume.
+The user approvedUSD4 additional; CPU-only recovery and an independent scheduled
+stop succeeded. Direct raw-stream retrieval avoided slow remote gzip writes.
+The recovered training Pod was deleted at13:27 UTC; theUSD.69/hour RTX5090 Pod
+was deleted at13:52:56 UTC. Posted training chargesUSD41.043182 remain incomplete;
+RTX charges have not posted. Provisional full cost ceiling estimate isUSD41.90;
+additional recovery/benchmark compute estimateUSD.8101 is withinUSD4.
+The original guard failure and exact teardown evidence remain preserved.
+See [complete results](results/REPORT.md), [measured status](results/STATUS.md) and
+[incident/recovery preparation](prelaunch/recovery-002/README.md).
+See [monitoring record](prelaunch/monitoring-001.md).
 
 Question: does increasing lambda from5 to10 expose a useful sparsity/quality/latency
 trade-off, and does OL1's relative budget limit its response? The comparison extends

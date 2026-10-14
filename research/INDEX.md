@@ -5,13 +5,15 @@ Compact current state; full history belongs to numbered runs and analyses.
 
 ## Current status
 
-[Run074](../runs/074-2026-10-13-pythia14m-t2-ph-p2-lambda10/README.md) has a
-confirmed four-condition14M lambda10/kappa0 OL1/L1N Ph/P2 design. Training and
-frozen RTX5090 K050 comparison with retimed lambda5/Base are locally verified.
-User approvedUSD25; four-A100 stock unavailable, so the approved two-A100
-fallback is running on Pod udehawq4vwhvla atUSD3.58/hour; all four CUDA
-preflights passed and Ph training started, with P2 queued as the second wave.
-Provider stop guard armed; no benchmark Pod created yet.
+[Run074](../runs/074-2026-10-13-pythia14m-t2-ph-p2-lambda10/results/REPORT.md)
+completed four14M lambda10/kappa0 OL1/L1N Ph/P2 conditions and six matched
+RTX5090 processes with retimed lambda5/Base. All K050 checks pass; all48 models/
+12 resume states and diagnostics locally verified; both owned Pods deleted.
+Lambda10 loss5.222345-5.493936, latency.548658-.559857ms versus qualified Base
+.620029ms/loss5.208583: lower latency with worse quality. OriginalUSD25 cap
+exceeded after local guard disappearance; user approvedUSD4 recovery, successful
+scheduled stops. ProvisionalUSD41.90 total; postedUSD41.043182 is incomplete.
+Single-seed/frozen workload; no manuscript edit or promoted finding.
 
 [Run073](../runs/073-2026-10-13-pythia14m-t2-ph-p2-l1n-lambda/results/REPORT.md)
 completed eight14M L1N Ph/P2 lambda1/1.5/2/5 conditions and twelve matched
