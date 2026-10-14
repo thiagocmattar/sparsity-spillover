@@ -6,8 +6,10 @@ at launch, so the approved two-A100/five-hour fallback is selected. Scientific
 conditions are unchanged. Pod udehawq4vwhvla was created at2026-10-13 23:55:02.040 UTC
 in US-KS-2 with two A100s atUSD3.58/hour. Shape/image/storage were read-back verified;
 the provider stop guard is armed through2026-10-14 04:55:02.040 UTC, preserving
-the80GB /workspace volume. Deployment bundle002 is being installed; exact CUDA
-preflights and scientific training remain pending setup. No benchmark Pod exists yet.
+the80GB /workspace volume. Deployment bundle002 and both canonical token caches
+are hash-verified. All four exact CUDA preflights passed; Ph scientific training
+started (updates15-16/712 at00:41:53 UTC), with P2 queued as the second wave.
+No benchmark Pod exists yet. See [monitoring record](prelaunch/monitoring-001.md).
 
 Question: does increasing lambda from5 to10 expose a useful sparsity/quality/latency
 trade-off, and does OL1's relative budget limit its response? The comparison extends

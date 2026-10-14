@@ -1,6 +1,7 @@
 # Run074 implementation verification
 
-Design confirmed; no cloud scientific execution or GPU qualification claimed.
+Design and launch confirmed. Local implementation checks are followed by the
+post-launch CUDA preflight evidence below; RTX5090 qualification is still pending.
 
 - Full bootstrap suite:242 passed.
 - Training suite:13 passed. Actual six-layer h/z ports equal downstream inputs,
@@ -29,6 +30,15 @@ Design confirmed; no cloud scientific execution or GPU qualification claimed.
 - Five frozen benchmark files are byte-identical to Run072. Both executed
   optimizer boundary sources remain unchanged and enter Run074 source identity.
 
-Exact lambda10 CUDA production preflights, complete training/validation,
-full RTX5090 numerical qualification/timing and final artifact audits remain
-pending launch approval. Report generation has no measured lambda10 results yet.
+Post-launch exact CUDA preflights: all four passed on the owned two-A100 Pod,
+with six complete FP16 optimizer boundaries each (first warmup excluded),
+full338-block validation, diagnostics and checkpoint round-trip. Ph median
+boundaries were5.742770s OL1/5.738275s L1N; P2 were5.884067s OL1/5.878235s L1N.
+Peak reservation61400416256/85093777408 bytes (72.2%) in each preflight.
+All boundaries were finite, with no overflow/skipped updates, and canonical
+cache, source, initialization and schedule identities matched. These preflight
+losses are non-evidence calibration, not the scientific training result.
+See the four closed prelaunch/remote-preflight-*.json captures.
+
+Scientific training is running. Complete training/validation, full RTX5090
+numerical qualification/timing and final artifact audits remain pending.

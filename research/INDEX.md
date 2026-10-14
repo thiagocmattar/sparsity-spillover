@@ -9,7 +9,8 @@ Compact current state; full history belongs to numbered runs and analyses.
 confirmed four-condition14M lambda10/kappa0 OL1/L1N Ph/P2 design. Training and
 frozen RTX5090 K050 comparison with retimed lambda5/Base are locally verified.
 User approvedUSD25; four-A100 stock unavailable, so the approved two-A100
-fallback is running on Pod udehawq4vwhvla atUSD3.58/hour; setup/preflight pending.
+fallback is running on Pod udehawq4vwhvla atUSD3.58/hour; all four CUDA
+preflights passed and Ph training started, with P2 queued as the second wave.
 Provider stop guard armed; no benchmark Pod created yet.
 
 [Run073](../runs/073-2026-10-13-pythia14m-t2-ph-p2-l1n-lambda/results/REPORT.md)
