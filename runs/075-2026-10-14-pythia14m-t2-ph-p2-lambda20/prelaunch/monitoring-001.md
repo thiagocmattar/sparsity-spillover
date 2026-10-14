@@ -20,3 +20,14 @@ Warning conditions: stale events/logs>=10minutes, nonfinite values, skipped
 updates, OOM, failed qualification/identity/transfer, projected deadline/cost
 violation. Completed conditions are retrieved/hash-verified independently; all
 agreed checkpoints/diagnostics/control logs must pass locally before Pod deletion.
+
+- 23:38:25UTC: environment ready; cache tokenization540160/1000000 documents.
+  No scientific updates yet. First raw status capture is Windows UTF16LE from
+  Tee-Object; preserve its bytes. Later captures use explicit UTF8 without BOM.
+- 23:49:27UTC: canonical cache rebuilt and all four production preflights passed.
+  Captures copied/hash-verified locally, including source/ETC check against the
+  original deadline. Both Ph methods atstep4/712, losses10.7232 OL1/10.8411 L1N,
+  throughput364587/365428 tokens/s, no skipped updates. Ph wave remaining68min;
+  P2 wave follows. Remaining complete ETC2.7–3.2h, excluding benchmark stock wait.
+  Read-only helper26_monitor_training.ps1 also checks the scheduled task at each
+  normal interval; no scientific runtime/code identity change.

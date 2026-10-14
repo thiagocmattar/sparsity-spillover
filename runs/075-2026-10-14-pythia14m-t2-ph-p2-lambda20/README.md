@@ -3,8 +3,10 @@
 Status: design, diagnostic inventory and **USD22 launch explicitly approved**.
 Training Pod `niztzucl7pbavv` was created at2026-10-14 23:25:02.008 UTC in US-MD-1,
 with two A100s atUSD3.58/hour. Independent scheduled stop is armed through
-2026-10-15 04:25:02.008 UTC, preserving the80GB volume. Deployment is in progress;
-all four exactlambda20 CUDA preflights precede scientific training. See [launch definition](LAUNCH.md),
+2026-10-15 04:25:02.008 UTC, preserving the80GB volume. All four exactlambda20 CUDA
+preflights passed; captures are locally hash-verified and the local source/ETC
+validator agrees. Ph OL1/L1N training started at23:48UTC, with P2 queued next.
+Final results/RTX5090 qualification remain pending. See [launch definition](LAUNCH.md),
 [verification](TESTS.md), [design confirmation](prelaunch/design-001.json),
 [launch approval](prelaunch/approval-001.json) and [training lease](prelaunch/lease-training-a-001.json).
 

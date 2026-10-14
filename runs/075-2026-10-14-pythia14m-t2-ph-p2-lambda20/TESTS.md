@@ -34,5 +34,12 @@
 Captures: [local smoke](prelaunch/local-smoke.json),
 [source/config audit](prelaunch/source-audit-001.json),
 [guard probe](prelaunch/guard-probe-001.json).
-No Run075 scientific results or fresh CUDA preflights exist yet. All four exact
-lambda20 CUDA preflights must pass before scientific updates are launched.
+All four exactlambda20 CUDA preflights passed on the owned two-A100 Pod before
+scientific training. Each ran six complete FP16 optimizer boundaries, first
+warmup excluded, full338-block validation, diagnostics and checkpoint round-trip.
+Medians:Ph5.7671s OL1/5.7500s L1N; P25.9075s OL1/5.8875s L1N. Peak reservation
+61,400,416,256/85,093,777,408bytes (72.2%). No overflow/skipped updates; source,
+initialization, schedule, runtime and canonical cache identities matched.
+Four captures copied/hash-verified; the local production-preflight validator
+also passed with the original lease deadline. Scientific training is active;
+final results and RTX5090 qualification are pending.
