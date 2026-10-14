@@ -27,6 +27,9 @@
   against a local mock CLI, exited0 and observed EXITED. Task retired. This
   demonstrates independence from Codex process lifetime, not a real cloud stop;
   exact real-Pod guard checks occur after separately approved launch.
+- Runpodctl read-only authentication passed; an exact stopped resource from the
+  MCP inventory is readable through the CLI used by the scheduled guard. No cloud
+  mutation. Canonical cache inventory and deployment bundle hashes verified.
 
 Captures: [local smoke](prelaunch/local-smoke.json),
 [source/config audit](prelaunch/source-audit-001.json),
