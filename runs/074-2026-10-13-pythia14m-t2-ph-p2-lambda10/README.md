@@ -3,7 +3,11 @@
 Status: scientific design, retention and USD25 launch explicitly approved by
 the user; implementation verified locally. Four-A100 stock became unavailable
 at launch, so the approved two-A100/five-hour fallback is selected. Scientific
-conditions are unchanged. No Run074 cloud resource exists yet.
+conditions are unchanged. Pod udehawq4vwhvla was created at2026-10-13 23:55:02.040 UTC
+in US-KS-2 with two A100s atUSD3.58/hour. Shape/image/storage were read-back verified;
+the provider stop guard is armed through2026-10-14 04:55:02.040 UTC, preserving
+the80GB /workspace volume. Deployment bundle002 is being installed; exact CUDA
+preflights and scientific training remain pending setup. No benchmark Pod exists yet.
 
 Question: does increasing lambda from5 to10 expose a useful sparsity/quality/latency
 trade-off, and does OL1's relative budget limit its response? The comparison extends
