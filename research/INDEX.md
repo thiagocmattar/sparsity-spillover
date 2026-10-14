@@ -5,6 +5,11 @@ Compact current state; full history belongs to numbered runs and analyses.
 
 ## Current status
 
+[Run075](../runs/075-2026-10-14-pythia14m-t2-ph-p2-lambda20/README.md) prepares
+four14M lambda20/kappa0 OL1/L1N Ph/P2 conditions and frozen RTX5090 benchmarks
+with retimed lambda10/Base. Design confirmed; local checks pass; no cloud launch
+yet. Proposed two-A100/RTX5090 envelope USD22, ETC3.5–4.5h excluding stock wait.
+
 [Run074](../runs/074-2026-10-13-pythia14m-t2-ph-p2-lambda10/results/REPORT.md)
 completed four14M lambda10/kappa0 OL1/L1N Ph/P2 conditions and six matched
 RTX5090 processes with retimed lambda5/Base. All K050 checks pass; all48 models/

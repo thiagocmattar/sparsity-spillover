@@ -1,0 +1,582 @@
+{
+  "rows": [
+    {
+      "checkpoint": "ph-l1n-lambda-10",
+      "installations": {
+        "k050": {
+          "attention": "k035 split KV plus coalesced64-token segmented exact-grid prefix",
+          "attention_counter_unit": "issued/skipped MMA atoms; each atom is 2048 FMA-equivalent terms including padding",
+          "attention_skip_granularity": "16x8x16 MMA atoms with a fully zero A or B operand fragment",
+          "attention_skipping_enabled": true,
+          "dense_operations": [
+            "lm_head"
+          ],
+          "input_projection_skip_granularity": "wholly zero 16x16 activation fragment; no weight-fragment test",
+          "input_projections": "k042 pinned CUTLASS32x64x64 BF16 MMA sparse atom pipeline",
+          "normalization": "k050 shared-input width128 Welford pair, distinct affine, existing a/m BF16 gates fused",
+          "normalization_attribution": "Identical fusion in all skip controls; compare unfused K049 separately",
+          "output_projection_counter_limits": "MMA bypass includes replacement by SIMT; report executed SIMT products separately",
+          "output_projection_skip_granularity": "wholly zero gated 16x16 activation fragment",
+          "output_projections": "k049 M8N128 padded-M16 fallback: <=2 rows use SIMT; complex-row K16 support masks jump over empty tiles",
+          "precision": "UNFUSE_FMA, no fast-math, native two-split softmax and recombination",
+          "prefix_enabled": false,
+          "prefix_safety": "all causal64-token segments through query tile end: K finite, V zero or0.5<=abs(V)<=64;64 queries zero",
+          "projection_skipping_enabled": true,
+          "sparse_operations": [
+            "qkv_projection",
+            "mlp_w1",
+            "mlp_w2",
+            "attention_output_projection",
+            "qk_scores",
+            "probability_value"
+          ]
+        },
+        "k050-no-skip": {
+          "attention": "k035 split KV plus coalesced64-token segmented exact-grid prefix",
+          "attention_counter_unit": "issued/skipped MMA atoms; each atom is 2048 FMA-equivalent terms including padding",
+          "attention_skip_granularity": "16x8x16 MMA atoms with a fully zero A or B operand fragment",
+          "attention_skipping_enabled": true,
+          "control": "Only h/z tile bypass and short-row substitution disabled; gates, attention and input projections unchanged",
+          "dense_operations": [
+            "lm_head"
+          ],
+          "hz_skip": false,
+          "input_projection_skip_granularity": "wholly zero 16x16 activation fragment; no weight-fragment test",
+          "input_projections": "k042 pinned CUTLASS32x64x64 BF16 MMA sparse atom pipeline",
+          "normalization": "k050 shared-input width128 Welford pair, distinct affine, existing a/m BF16 gates fused",
+          "normalization_attribution": "Identical fusion in all skip controls; compare unfused K049 separately",
+          "output_projection_counter_limits": "MMA bypass includes replacement by SIMT; report executed SIMT products separately",
+          "output_projection_skip_granularity": "wholly zero gated 16x16 activation fragment",
+          "output_projections": "k049 M8N128 padded-M16 fallback: <=2 rows use SIMT; complex-row K16 support masks jump over empty tiles",
+          "precision": "UNFUSE_FMA, no fast-math, native two-split softmax and recombination",
+          "prefix_enabled": false,
+          "prefix_safety": "all causal64-token segments through query tile end: K finite, V zero or0.5<=abs(V)<=64;64 queries zero",
+          "projection_skipping_enabled": true,
+          "sparse_operations": [
+            "qkv_projection",
+            "mlp_w1",
+            "mlp_w2",
+            "attention_output_projection",
+            "qk_scores",
+            "probability_value"
+          ]
+        }
+      },
+      "native_forward_finite": true
+    },
+    {
+      "checkpoint": "p2-l1n-lambda-10",
+      "installations": {
+        "k050": {
+          "attention": "k035 split KV plus coalesced64-token segmented exact-grid prefix",
+          "attention_counter_unit": "issued/skipped MMA atoms; each atom is 2048 FMA-equivalent terms including padding",
+          "attention_skip_granularity": "16x8x16 MMA atoms with a fully zero A or B operand fragment",
+          "attention_skipping_enabled": true,
+          "dense_operations": [
+            "lm_head"
+          ],
+          "input_projection_skip_granularity": "wholly zero 16x16 activation fragment; no weight-fragment test",
+          "input_projections": "k042 pinned CUTLASS32x64x64 BF16 MMA sparse atom pipeline",
+          "normalization": "k050 shared-input width128 Welford pair, distinct affine, existing a/m BF16 gates fused",
+          "normalization_attribution": "Identical fusion in all skip controls; compare unfused K049 separately",
+          "output_projection_counter_limits": "MMA bypass includes replacement by SIMT; report executed SIMT products separately",
+          "output_projection_skip_granularity": "wholly zero gated 16x16 activation fragment",
+          "output_projections": "k049 M8N128 padded-M16 fallback: <=2 rows use SIMT; complex-row K16 support masks jump over empty tiles",
+          "precision": "UNFUSE_FMA, no fast-math, native two-split softmax and recombination",
+          "prefix_enabled": false,
+          "prefix_safety": "all causal64-token segments through query tile end: K finite, V zero or0.5<=abs(V)<=64;64 queries zero",
+          "projection_skipping_enabled": true,
+          "sparse_operations": [
+            "qkv_projection",
+            "mlp_w1",
+            "mlp_w2",
+            "attention_output_projection",
+            "qk_scores",
+            "probability_value"
+          ]
+        },
+        "k050-no-skip": {
+          "attention": "k035 split KV plus coalesced64-token segmented exact-grid prefix",
+          "attention_counter_unit": "issued/skipped MMA atoms; each atom is 2048 FMA-equivalent terms including padding",
+          "attention_skip_granularity": "16x8x16 MMA atoms with a fully zero A or B operand fragment",
+          "attention_skipping_enabled": true,
+          "control": "Only h/z tile bypass and short-row substitution disabled; gates, attention and input projections unchanged",
+          "dense_operations": [
+            "lm_head"
+          ],
+          "hz_skip": false,
+          "input_projection_skip_granularity": "wholly zero 16x16 activation fragment; no weight-fragment test",
+          "input_projections": "k042 pinned CUTLASS32x64x64 BF16 MMA sparse atom pipeline",
+          "normalization": "k050 shared-input width128 Welford pair, distinct affine, existing a/m BF16 gates fused",
+          "normalization_attribution": "Identical fusion in all skip controls; compare unfused K049 separately",
+          "output_projection_counter_limits": "MMA bypass includes replacement by SIMT; report executed SIMT products separately",
+          "output_projection_skip_granularity": "wholly zero gated 16x16 activation fragment",
+          "output_projections": "k049 M8N128 padded-M16 fallback: <=2 rows use SIMT; complex-row K16 support masks jump over empty tiles",
+          "precision": "UNFUSE_FMA, no fast-math, native two-split softmax and recombination",
+          "prefix_enabled": false,
+          "prefix_safety": "all causal64-token segments through query tile end: K finite, V zero or0.5<=abs(V)<=64;64 queries zero",
+          "projection_skipping_enabled": true,
+          "sparse_operations": [
+            "qkv_projection",
+            "mlp_w1",
+            "mlp_w2",
+            "attention_output_projection",
+            "qk_scores",
+            "probability_value"
+          ]
+        }
+      },
+      "native_forward_finite": true
+    },
+    {
+      "checkpoint": "ph-ol1-lambda-10",
+      "installations": {
+        "k050": {
+          "attention": "k035 split KV plus coalesced64-token segmented exact-grid prefix",
+          "attention_counter_unit": "issued/skipped MMA atoms; each atom is 2048 FMA-equivalent terms including padding",
+          "attention_skip_granularity": "16x8x16 MMA atoms with a fully zero A or B operand fragment",
+          "attention_skipping_enabled": true,
+          "dense_operations": [
+            "lm_head"
+          ],
+          "input_projection_skip_granularity": "wholly zero 16x16 activation fragment; no weight-fragment test",
+          "input_projections": "k042 pinned CUTLASS32x64x64 BF16 MMA sparse atom pipeline",
+          "normalization": "k050 shared-input width128 Welford pair, distinct affine, existing a/m BF16 gates fused",
+          "normalization_attribution": "Identical fusion in all skip controls; compare unfused K049 separately",
+          "output_projection_counter_limits": "MMA bypass includes replacement by SIMT; report executed SIMT products separately",
+          "output_projection_skip_granularity": "wholly zero gated 16x16 activation fragment",
+          "output_projections": "k049 M8N128 padded-M16 fallback: <=2 rows use SIMT; complex-row K16 support masks jump over empty tiles",
+          "precision": "UNFUSE_FMA, no fast-math, native two-split softmax and recombination",
+          "prefix_enabled": false,
+          "prefix_safety": "all causal64-token segments through query tile end: K finite, V zero or0.5<=abs(V)<=64;64 queries zero",
+          "projection_skipping_enabled": true,
+          "sparse_operations": [
+            "qkv_projection",
+            "mlp_w1",
+            "mlp_w2",
+            "attention_output_projection",
+            "qk_scores",
+            "probability_value"
+          ]
+        },
+        "k050-no-skip": {
+          "attention": "k035 split KV plus coalesced64-token segmented exact-grid prefix",
+          "attention_counter_unit": "issued/skipped MMA atoms; each atom is 2048 FMA-equivalent terms including padding",
+          "attention_skip_granularity": "16x8x16 MMA atoms with a fully zero A or B operand fragment",
+          "attention_skipping_enabled": true,
+          "control": "Only h/z tile bypass and short-row substitution disabled; gates, attention and input projections unchanged",
+          "dense_operations": [
+            "lm_head"
+          ],
+          "hz_skip": false,
+          "input_projection_skip_granularity": "wholly zero 16x16 activation fragment; no weight-fragment test",
+          "input_projections": "k042 pinned CUTLASS32x64x64 BF16 MMA sparse atom pipeline",
+          "normalization": "k050 shared-input width128 Welford pair, distinct affine, existing a/m BF16 gates fused",
+          "normalization_attribution": "Identical fusion in all skip controls; compare unfused K049 separately",
+          "output_projection_counter_limits": "MMA bypass includes replacement by SIMT; report executed SIMT products separately",
+          "output_projection_skip_granularity": "wholly zero gated 16x16 activation fragment",
+          "output_projections": "k049 M8N128 padded-M16 fallback: <=2 rows use SIMT; complex-row K16 support masks jump over empty tiles",
+          "precision": "UNFUSE_FMA, no fast-math, native two-split softmax and recombination",
+          "prefix_enabled": false,
+          "prefix_safety": "all causal64-token segments through query tile end: K finite, V zero or0.5<=abs(V)<=64;64 queries zero",
+          "projection_skipping_enabled": true,
+          "sparse_operations": [
+            "qkv_projection",
+            "mlp_w1",
+            "mlp_w2",
+            "attention_output_projection",
+            "qk_scores",
+            "probability_value"
+          ]
+        }
+      },
+      "native_forward_finite": true
+    },
+    {
+      "checkpoint": "p2-ol1-lambda-10",
+      "installations": {
+        "k050": {
+          "attention": "k035 split KV plus coalesced64-token segmented exact-grid prefix",
+          "attention_counter_unit": "issued/skipped MMA atoms; each atom is 2048 FMA-equivalent terms including padding",
+          "attention_skip_granularity": "16x8x16 MMA atoms with a fully zero A or B operand fragment",
+          "attention_skipping_enabled": true,
+          "dense_operations": [
+            "lm_head"
+          ],
+          "input_projection_skip_granularity": "wholly zero 16x16 activation fragment; no weight-fragment test",
+          "input_projections": "k042 pinned CUTLASS32x64x64 BF16 MMA sparse atom pipeline",
+          "normalization": "k050 shared-input width128 Welford pair, distinct affine, existing a/m BF16 gates fused",
+          "normalization_attribution": "Identical fusion in all skip controls; compare unfused K049 separately",
+          "output_projection_counter_limits": "MMA bypass includes replacement by SIMT; report executed SIMT products separately",
+          "output_projection_skip_granularity": "wholly zero gated 16x16 activation fragment",
+          "output_projections": "k049 M8N128 padded-M16 fallback: <=2 rows use SIMT; complex-row K16 support masks jump over empty tiles",
+          "precision": "UNFUSE_FMA, no fast-math, native two-split softmax and recombination",
+          "prefix_enabled": false,
+          "prefix_safety": "all causal64-token segments through query tile end: K finite, V zero or0.5<=abs(V)<=64;64 queries zero",
+          "projection_skipping_enabled": true,
+          "sparse_operations": [
+            "qkv_projection",
+            "mlp_w1",
+            "mlp_w2",
+            "attention_output_projection",
+            "qk_scores",
+            "probability_value"
+          ]
+        },
+        "k050-no-skip": {
+          "attention": "k035 split KV plus coalesced64-token segmented exact-grid prefix",
+          "attention_counter_unit": "issued/skipped MMA atoms; each atom is 2048 FMA-equivalent terms including padding",
+          "attention_skip_granularity": "16x8x16 MMA atoms with a fully zero A or B operand fragment",
+          "attention_skipping_enabled": true,
+          "control": "Only h/z tile bypass and short-row substitution disabled; gates, attention and input projections unchanged",
+          "dense_operations": [
+            "lm_head"
+          ],
+          "hz_skip": false,
+          "input_projection_skip_granularity": "wholly zero 16x16 activation fragment; no weight-fragment test",
+          "input_projections": "k042 pinned CUTLASS32x64x64 BF16 MMA sparse atom pipeline",
+          "normalization": "k050 shared-input width128 Welford pair, distinct affine, existing a/m BF16 gates fused",
+          "normalization_attribution": "Identical fusion in all skip controls; compare unfused K049 separately",
+          "output_projection_counter_limits": "MMA bypass includes replacement by SIMT; report executed SIMT products separately",
+          "output_projection_skip_granularity": "wholly zero gated 16x16 activation fragment",
+          "output_projections": "k049 M8N128 padded-M16 fallback: <=2 rows use SIMT; complex-row K16 support masks jump over empty tiles",
+          "precision": "UNFUSE_FMA, no fast-math, native two-split softmax and recombination",
+          "prefix_enabled": false,
+          "prefix_safety": "all causal64-token segments through query tile end: K finite, V zero or0.5<=abs(V)<=64;64 queries zero",
+          "projection_skipping_enabled": true,
+          "sparse_operations": [
+            "qkv_projection",
+            "mlp_w1",
+            "mlp_w2",
+            "attention_output_projection",
+            "qk_scores",
+            "probability_value"
+          ]
+        }
+      },
+      "native_forward_finite": true
+    },
+    {
+      "checkpoint": "base",
+      "installations": {
+        "k050": {
+          "attention": "k035 split KV plus coalesced64-token segmented exact-grid prefix",
+          "attention_counter_unit": "issued/skipped MMA atoms; each atom is 2048 FMA-equivalent terms including padding",
+          "attention_skip_granularity": "16x8x16 MMA atoms with a fully zero A or B operand fragment",
+          "attention_skipping_enabled": true,
+          "dense_operations": [
+            "lm_head"
+          ],
+          "input_projection_skip_granularity": "wholly zero 16x16 activation fragment; no weight-fragment test",
+          "input_projections": "k042 pinned CUTLASS32x64x64 BF16 MMA sparse atom pipeline",
+          "normalization": "k050 shared-input width128 Welford pair, distinct affine, existing a/m BF16 gates fused",
+          "normalization_attribution": "Identical fusion in all skip controls; compare unfused K049 separately",
+          "output_projection_counter_limits": "MMA bypass includes replacement by SIMT; report executed SIMT products separately",
+          "output_projection_skip_granularity": "wholly zero gated 16x16 activation fragment",
+          "output_projections": "k049 M8N128 padded-M16 fallback: <=2 rows use SIMT; complex-row K16 support masks jump over empty tiles",
+          "precision": "UNFUSE_FMA, no fast-math, native two-split softmax and recombination",
+          "prefix_enabled": false,
+          "prefix_safety": "all causal64-token segments through query tile end: K finite, V zero or0.5<=abs(V)<=64;64 queries zero",
+          "projection_skipping_enabled": true,
+          "sparse_operations": [
+            "qkv_projection",
+            "mlp_w1",
+            "mlp_w2",
+            "attention_output_projection",
+            "qk_scores",
+            "probability_value"
+          ]
+        },
+        "k050-no-skip": {
+          "attention": "k035 split KV plus coalesced64-token segmented exact-grid prefix",
+          "attention_counter_unit": "issued/skipped MMA atoms; each atom is 2048 FMA-equivalent terms including padding",
+          "attention_skip_granularity": "16x8x16 MMA atoms with a fully zero A or B operand fragment",
+          "attention_skipping_enabled": true,
+          "control": "Only h/z tile bypass and short-row substitution disabled; gates, attention and input projections unchanged",
+          "dense_operations": [
+            "lm_head"
+          ],
+          "hz_skip": false,
+          "input_projection_skip_granularity": "wholly zero 16x16 activation fragment; no weight-fragment test",
+          "input_projections": "k042 pinned CUTLASS32x64x64 BF16 MMA sparse atom pipeline",
+          "normalization": "k050 shared-input width128 Welford pair, distinct affine, existing a/m BF16 gates fused",
+          "normalization_attribution": "Identical fusion in all skip controls; compare unfused K049 separately",
+          "output_projection_counter_limits": "MMA bypass includes replacement by SIMT; report executed SIMT products separately",
+          "output_projection_skip_granularity": "wholly zero gated 16x16 activation fragment",
+          "output_projections": "k049 M8N128 padded-M16 fallback: <=2 rows use SIMT; complex-row K16 support masks jump over empty tiles",
+          "precision": "UNFUSE_FMA, no fast-math, native two-split softmax and recombination",
+          "prefix_enabled": false,
+          "prefix_safety": "all causal64-token segments through query tile end: K finite, V zero or0.5<=abs(V)<=64;64 queries zero",
+          "projection_skipping_enabled": true,
+          "sparse_operations": [
+            "qkv_projection",
+            "mlp_w1",
+            "mlp_w2",
+            "attention_output_projection",
+            "qk_scores",
+            "probability_value"
+          ]
+        }
+      },
+      "native_forward_finite": true
+    },
+    {
+      "checkpoint": "untrained-development-t2-ph-ol1-kappa-0-lambda-20",
+      "installations": {
+        "k050": {
+          "attention": "k035 split KV plus coalesced64-token segmented exact-grid prefix",
+          "attention_counter_unit": "issued/skipped MMA atoms; each atom is 2048 FMA-equivalent terms including padding",
+          "attention_skip_granularity": "16x8x16 MMA atoms with a fully zero A or B operand fragment",
+          "attention_skipping_enabled": true,
+          "dense_operations": [
+            "lm_head"
+          ],
+          "input_projection_skip_granularity": "wholly zero 16x16 activation fragment; no weight-fragment test",
+          "input_projections": "k042 pinned CUTLASS32x64x64 BF16 MMA sparse atom pipeline",
+          "normalization": "k050 shared-input width128 Welford pair, distinct affine, existing a/m BF16 gates fused",
+          "normalization_attribution": "Identical fusion in all skip controls; compare unfused K049 separately",
+          "output_projection_counter_limits": "MMA bypass includes replacement by SIMT; report executed SIMT products separately",
+          "output_projection_skip_granularity": "wholly zero gated 16x16 activation fragment",
+          "output_projections": "k049 M8N128 padded-M16 fallback: <=2 rows use SIMT; complex-row K16 support masks jump over empty tiles",
+          "precision": "UNFUSE_FMA, no fast-math, native two-split softmax and recombination",
+          "prefix_enabled": false,
+          "prefix_safety": "all causal64-token segments through query tile end: K finite, V zero or0.5<=abs(V)<=64;64 queries zero",
+          "projection_skipping_enabled": true,
+          "sparse_operations": [
+            "qkv_projection",
+            "mlp_w1",
+            "mlp_w2",
+            "attention_output_projection",
+            "qk_scores",
+            "probability_value"
+          ]
+        },
+        "k050-no-skip": {
+          "attention": "k035 split KV plus coalesced64-token segmented exact-grid prefix",
+          "attention_counter_unit": "issued/skipped MMA atoms; each atom is 2048 FMA-equivalent terms including padding",
+          "attention_skip_granularity": "16x8x16 MMA atoms with a fully zero A or B operand fragment",
+          "attention_skipping_enabled": true,
+          "control": "Only h/z tile bypass and short-row substitution disabled; gates, attention and input projections unchanged",
+          "dense_operations": [
+            "lm_head"
+          ],
+          "hz_skip": false,
+          "input_projection_skip_granularity": "wholly zero 16x16 activation fragment; no weight-fragment test",
+          "input_projections": "k042 pinned CUTLASS32x64x64 BF16 MMA sparse atom pipeline",
+          "normalization": "k050 shared-input width128 Welford pair, distinct affine, existing a/m BF16 gates fused",
+          "normalization_attribution": "Identical fusion in all skip controls; compare unfused K049 separately",
+          "output_projection_counter_limits": "MMA bypass includes replacement by SIMT; report executed SIMT products separately",
+          "output_projection_skip_granularity": "wholly zero gated 16x16 activation fragment",
+          "output_projections": "k049 M8N128 padded-M16 fallback: <=2 rows use SIMT; complex-row K16 support masks jump over empty tiles",
+          "precision": "UNFUSE_FMA, no fast-math, native two-split softmax and recombination",
+          "prefix_enabled": false,
+          "prefix_safety": "all causal64-token segments through query tile end: K finite, V zero or0.5<=abs(V)<=64;64 queries zero",
+          "projection_skipping_enabled": true,
+          "sparse_operations": [
+            "qkv_projection",
+            "mlp_w1",
+            "mlp_w2",
+            "attention_output_projection",
+            "qk_scores",
+            "probability_value"
+          ]
+        }
+      },
+      "native_forward_finite": true
+    },
+    {
+      "checkpoint": "untrained-development-t2-ph-l1n-kappa-0-lambda-20",
+      "installations": {
+        "k050": {
+          "attention": "k035 split KV plus coalesced64-token segmented exact-grid prefix",
+          "attention_counter_unit": "issued/skipped MMA atoms; each atom is 2048 FMA-equivalent terms including padding",
+          "attention_skip_granularity": "16x8x16 MMA atoms with a fully zero A or B operand fragment",
+          "attention_skipping_enabled": true,
+          "dense_operations": [
+            "lm_head"
+          ],
+          "input_projection_skip_granularity": "wholly zero 16x16 activation fragment; no weight-fragment test",
+          "input_projections": "k042 pinned CUTLASS32x64x64 BF16 MMA sparse atom pipeline",
+          "normalization": "k050 shared-input width128 Welford pair, distinct affine, existing a/m BF16 gates fused",
+          "normalization_attribution": "Identical fusion in all skip controls; compare unfused K049 separately",
+          "output_projection_counter_limits": "MMA bypass includes replacement by SIMT; report executed SIMT products separately",
+          "output_projection_skip_granularity": "wholly zero gated 16x16 activation fragment",
+          "output_projections": "k049 M8N128 padded-M16 fallback: <=2 rows use SIMT; complex-row K16 support masks jump over empty tiles",
+          "precision": "UNFUSE_FMA, no fast-math, native two-split softmax and recombination",
+          "prefix_enabled": false,
+          "prefix_safety": "all causal64-token segments through query tile end: K finite, V zero or0.5<=abs(V)<=64;64 queries zero",
+          "projection_skipping_enabled": true,
+          "sparse_operations": [
+            "qkv_projection",
+            "mlp_w1",
+            "mlp_w2",
+            "attention_output_projection",
+            "qk_scores",
+            "probability_value"
+          ]
+        },
+        "k050-no-skip": {
+          "attention": "k035 split KV plus coalesced64-token segmented exact-grid prefix",
+          "attention_counter_unit": "issued/skipped MMA atoms; each atom is 2048 FMA-equivalent terms including padding",
+          "attention_skip_granularity": "16x8x16 MMA atoms with a fully zero A or B operand fragment",
+          "attention_skipping_enabled": true,
+          "control": "Only h/z tile bypass and short-row substitution disabled; gates, attention and input projections unchanged",
+          "dense_operations": [
+            "lm_head"
+          ],
+          "hz_skip": false,
+          "input_projection_skip_granularity": "wholly zero 16x16 activation fragment; no weight-fragment test",
+          "input_projections": "k042 pinned CUTLASS32x64x64 BF16 MMA sparse atom pipeline",
+          "normalization": "k050 shared-input width128 Welford pair, distinct affine, existing a/m BF16 gates fused",
+          "normalization_attribution": "Identical fusion in all skip controls; compare unfused K049 separately",
+          "output_projection_counter_limits": "MMA bypass includes replacement by SIMT; report executed SIMT products separately",
+          "output_projection_skip_granularity": "wholly zero gated 16x16 activation fragment",
+          "output_projections": "k049 M8N128 padded-M16 fallback: <=2 rows use SIMT; complex-row K16 support masks jump over empty tiles",
+          "precision": "UNFUSE_FMA, no fast-math, native two-split softmax and recombination",
+          "prefix_enabled": false,
+          "prefix_safety": "all causal64-token segments through query tile end: K finite, V zero or0.5<=abs(V)<=64;64 queries zero",
+          "projection_skipping_enabled": true,
+          "sparse_operations": [
+            "qkv_projection",
+            "mlp_w1",
+            "mlp_w2",
+            "attention_output_projection",
+            "qk_scores",
+            "probability_value"
+          ]
+        }
+      },
+      "native_forward_finite": true
+    },
+    {
+      "checkpoint": "untrained-development-t2-p2-ol1-kappa-0-lambda-20",
+      "installations": {
+        "k050": {
+          "attention": "k035 split KV plus coalesced64-token segmented exact-grid prefix",
+          "attention_counter_unit": "issued/skipped MMA atoms; each atom is 2048 FMA-equivalent terms including padding",
+          "attention_skip_granularity": "16x8x16 MMA atoms with a fully zero A or B operand fragment",
+          "attention_skipping_enabled": true,
+          "dense_operations": [
+            "lm_head"
+          ],
+          "input_projection_skip_granularity": "wholly zero 16x16 activation fragment; no weight-fragment test",
+          "input_projections": "k042 pinned CUTLASS32x64x64 BF16 MMA sparse atom pipeline",
+          "normalization": "k050 shared-input width128 Welford pair, distinct affine, existing a/m BF16 gates fused",
+          "normalization_attribution": "Identical fusion in all skip controls; compare unfused K049 separately",
+          "output_projection_counter_limits": "MMA bypass includes replacement by SIMT; report executed SIMT products separately",
+          "output_projection_skip_granularity": "wholly zero gated 16x16 activation fragment",
+          "output_projections": "k049 M8N128 padded-M16 fallback: <=2 rows use SIMT; complex-row K16 support masks jump over empty tiles",
+          "precision": "UNFUSE_FMA, no fast-math, native two-split softmax and recombination",
+          "prefix_enabled": false,
+          "prefix_safety": "all causal64-token segments through query tile end: K finite, V zero or0.5<=abs(V)<=64;64 queries zero",
+          "projection_skipping_enabled": true,
+          "sparse_operations": [
+            "qkv_projection",
+            "mlp_w1",
+            "mlp_w2",
+            "attention_output_projection",
+            "qk_scores",
+            "probability_value"
+          ]
+        },
+        "k050-no-skip": {
+          "attention": "k035 split KV plus coalesced64-token segmented exact-grid prefix",
+          "attention_counter_unit": "issued/skipped MMA atoms; each atom is 2048 FMA-equivalent terms including padding",
+          "attention_skip_granularity": "16x8x16 MMA atoms with a fully zero A or B operand fragment",
+          "attention_skipping_enabled": true,
+          "control": "Only h/z tile bypass and short-row substitution disabled; gates, attention and input projections unchanged",
+          "dense_operations": [
+            "lm_head"
+          ],
+          "hz_skip": false,
+          "input_projection_skip_granularity": "wholly zero 16x16 activation fragment; no weight-fragment test",
+          "input_projections": "k042 pinned CUTLASS32x64x64 BF16 MMA sparse atom pipeline",
+          "normalization": "k050 shared-input width128 Welford pair, distinct affine, existing a/m BF16 gates fused",
+          "normalization_attribution": "Identical fusion in all skip controls; compare unfused K049 separately",
+          "output_projection_counter_limits": "MMA bypass includes replacement by SIMT; report executed SIMT products separately",
+          "output_projection_skip_granularity": "wholly zero gated 16x16 activation fragment",
+          "output_projections": "k049 M8N128 padded-M16 fallback: <=2 rows use SIMT; complex-row K16 support masks jump over empty tiles",
+          "precision": "UNFUSE_FMA, no fast-math, native two-split softmax and recombination",
+          "prefix_enabled": false,
+          "prefix_safety": "all causal64-token segments through query tile end: K finite, V zero or0.5<=abs(V)<=64;64 queries zero",
+          "projection_skipping_enabled": true,
+          "sparse_operations": [
+            "qkv_projection",
+            "mlp_w1",
+            "mlp_w2",
+            "attention_output_projection",
+            "qk_scores",
+            "probability_value"
+          ]
+        }
+      },
+      "native_forward_finite": true
+    },
+    {
+      "checkpoint": "untrained-development-t2-p2-l1n-kappa-0-lambda-20",
+      "installations": {
+        "k050": {
+          "attention": "k035 split KV plus coalesced64-token segmented exact-grid prefix",
+          "attention_counter_unit": "issued/skipped MMA atoms; each atom is 2048 FMA-equivalent terms including padding",
+          "attention_skip_granularity": "16x8x16 MMA atoms with a fully zero A or B operand fragment",
+          "attention_skipping_enabled": true,
+          "dense_operations": [
+            "lm_head"
+          ],
+          "input_projection_skip_granularity": "wholly zero 16x16 activation fragment; no weight-fragment test",
+          "input_projections": "k042 pinned CUTLASS32x64x64 BF16 MMA sparse atom pipeline",
+          "normalization": "k050 shared-input width128 Welford pair, distinct affine, existing a/m BF16 gates fused",
+          "normalization_attribution": "Identical fusion in all skip controls; compare unfused K049 separately",
+          "output_projection_counter_limits": "MMA bypass includes replacement by SIMT; report executed SIMT products separately",
+          "output_projection_skip_granularity": "wholly zero gated 16x16 activation fragment",
+          "output_projections": "k049 M8N128 padded-M16 fallback: <=2 rows use SIMT; complex-row K16 support masks jump over empty tiles",
+          "precision": "UNFUSE_FMA, no fast-math, native two-split softmax and recombination",
+          "prefix_enabled": false,
+          "prefix_safety": "all causal64-token segments through query tile end: K finite, V zero or0.5<=abs(V)<=64;64 queries zero",
+          "projection_skipping_enabled": true,
+          "sparse_operations": [
+            "qkv_projection",
+            "mlp_w1",
+            "mlp_w2",
+            "attention_output_projection",
+            "qk_scores",
+            "probability_value"
+          ]
+        },
+        "k050-no-skip": {
+          "attention": "k035 split KV plus coalesced64-token segmented exact-grid prefix",
+          "attention_counter_unit": "issued/skipped MMA atoms; each atom is 2048 FMA-equivalent terms including padding",
+          "attention_skip_granularity": "16x8x16 MMA atoms with a fully zero A or B operand fragment",
+          "attention_skipping_enabled": true,
+          "control": "Only h/z tile bypass and short-row substitution disabled; gates, attention and input projections unchanged",
+          "dense_operations": [
+            "lm_head"
+          ],
+          "hz_skip": false,
+          "input_projection_skip_granularity": "wholly zero 16x16 activation fragment; no weight-fragment test",
+          "input_projections": "k042 pinned CUTLASS32x64x64 BF16 MMA sparse atom pipeline",
+          "normalization": "k050 shared-input width128 Welford pair, distinct affine, existing a/m BF16 gates fused",
+          "normalization_attribution": "Identical fusion in all skip controls; compare unfused K049 separately",
+          "output_projection_counter_limits": "MMA bypass includes replacement by SIMT; report executed SIMT products separately",
+          "output_projection_skip_granularity": "wholly zero gated 16x16 activation fragment",
+          "output_projections": "k049 M8N128 padded-M16 fallback: <=2 rows use SIMT; complex-row K16 support masks jump over empty tiles",
+          "precision": "UNFUSE_FMA, no fast-math, native two-split softmax and recombination",
+          "prefix_enabled": false,
+          "prefix_safety": "all causal64-token segments through query tile end: K finite, V zero or0.5<=abs(V)<=64;64 queries zero",
+          "projection_skipping_enabled": true,
+          "sparse_operations": [
+            "qkv_projection",
+            "mlp_w1",
+            "mlp_w2",
+            "attention_output_projection",
+            "qk_scores",
+            "probability_value"
+          ]
+        }
+      },
+      "native_forward_finite": true
+    }
+  ],
+  "scope": "Five trained retained lambda10 OL1/L1N/Base references and four untrained development models; native CPU FP32 B1/T16 full logits and BF16 K050/no-skip installation. No custom CUDA execution, GPU memory, full validation or latency qualification.",
+  "status": "passed"
+}
