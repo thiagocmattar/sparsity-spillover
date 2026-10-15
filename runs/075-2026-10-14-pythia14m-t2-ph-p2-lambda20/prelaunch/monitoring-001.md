@@ -39,3 +39,18 @@ agreed checkpoints/diagnostics/control logs must pass locally before Pod deletio
   passed locally. Canonical full-validation losses5.235405 OL1/5.639795 L1N;
   both exceed theirlambda10 losses. Keep the result descriptive; latency pending.
   Remaining complete ETC1.4–1.8h, excluding benchmark stock wait.
+- 01:10–02:05UTC: P2 progressed112/113 to669/672 updates, about356k tokens/s,
+  no skipped updates and all scheduled guard reads Ready. Interval shortened
+  to330seconds at the completion window.
+- 02:11:29UTC: all four conditions complete, terminal pipeline exit0. P2 final
+  task losses5.654845/5.749528; final full-validation losses5.569263/5.670575.
+  Two P2 raw streams/all124 files and terminal control archive/all18 files copied
+  and hash-verified. Full scientific verifier and48-model/12-resume inventory
+  passed locally; canonical tables exported. Pod deleted/read-back absent at
+  02:14:41UTC, training task retired. No idle A100 retained for benchmark stock.
+- 02:15:48.029UTC: Secure RTX5090 `eofv3lbqxvbiqj`, EUR-NO-1, USD1.19/hour,
+  created after the A100 deletion. Scheduled stop armed until03:45:48.029UTC.
+  UUID `GPU-c7da1ffd-ea91-bdf5-5a95-3d8dd8523449`. Reference transfer initially slow,
+  then recovered; cancelled duplicate raw retry is recorded intransport-002.
+  Original pinned setup installed and verified1415 identities; K050 compiling.
+  Lambda10/20 job bundles copied/hash-verified and readiness markers published.

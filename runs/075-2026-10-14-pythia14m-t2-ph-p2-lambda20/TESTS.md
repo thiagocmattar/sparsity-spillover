@@ -42,7 +42,12 @@ Medians:Ph5.7671s OL1/5.7500s L1N; P25.9075s OL1/5.8875s L1N. Peak reservation
 initialization, schedule, runtime and canonical cache identities matched.
 Four captures copied/hash-verified; the local production-preflight validator
 also passed with the original lease deadline. Scientific training is active;
-final results and RTX5090 qualification are pending.
+All four scientific conditions subsequently completed712 updates without skips;
+the full local cohort/source/coverage/gradient/retention/hash verifier passed.
+All48 models/12 resume states and248 condition files plus18 terminal control files
+are retained locally. Training export has4 checkpoint/48 site-layer/304 weight
+rows. Training Pod deleted/read-back absent; its scheduled task retired.
+RTX5090 qualification remains pending.
 
 The final transport review caught a historical5/10 token restriction in the
 original17 CLI. New27 entry point reuses its functions with approved10/20 tokens;
