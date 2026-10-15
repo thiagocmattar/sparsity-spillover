@@ -94,7 +94,7 @@ Keep failed qualification evidence and exclude failed modes from practical gains
 
 ## Execution and provenance
 
-[Launch proposal](LAUNCH.md), [tests](TESTS.md), [catalog](prelaunch/catalog-001.json),
+[Launch proposal](LAUNCH.md), [tests](TESTS.md), [latest catalog](prelaunch/catalog-002.json),
 [historical calibration](prelaunch/calibration-history-001.json).
 Training entrypoints00-15 reuse full-pass primitives;08 runs four fresh CUDA
 preflights before two training waves.24 streams closed artifacts with hashes;
@@ -102,6 +102,12 @@ preflights before two training waves.24 streams closed artifacts with hashes;
 The historical27 wrapper and unused28 transport are not needed here.26/29 use
 600-second read-only monitoring intervals.13/14 provide an independent scheduled
 provider stop, tested locally by25.22/23 and inference21 export result tables.
+
+Deployment uses source tag002 and benchmark reference tag`references-002`.
+Earlier001 bundles are retained preparation records, superseded when the final
+catalog changed the benchmark preference to available Community stock. Scientific
+training inputs and frozen benchmark code are unchanged; both cloud tiers are
+allowed at the declared rate ceiling. The lambda20 job bundle remains001.
 
 Source, config and artifacts become append-only after execution. Infrastructure
 retries require recorded attempts and must stay inside the approved billable

@@ -5,17 +5,19 @@ This file proposes the separate cloud launch; no Run076 resource is created.
 
 ## Resources and live catalog
 
-The [RunPod MCP get_gpu_type reads](prelaunch/catalog-001.json), with POD
-availability and CUDA floor12.8, report Secure two-A100 stock LOW in US-MD-1,
+The [latest RunPod MCP get_gpu_type reads](prelaunch/catalog-002.json), with POD
+availability and CUDA floor12.8, report Secure two-A100 stock LOW in US-KS-2/US-MD-1,
 USD1.79 per GPU/hour. Use one `run076-training-a-001` Pod with two
 A100-SXM4-80GB GPUs atUSD3.58/hour. One independent condition per GPU: Ph OL1/L1N
 together, then P2 OL1/L1N. No distributed gradient aggregation or second Pod.
 
-Secure RTX5090 stock is LOW in EU-RO-1 atUSD1.19/hour, available host CUDA13.1/
-13.2. Use `run076-latency-001`, one RTX5090. Community stock is also LOW atUSD.69/
-hour in the read, without a data-center expansion, but this proposal uses the
-confirmed Secure placement. Re-read current stock/rate immediately before each
-creation; no GPU substitution. Stock wait does not retain an owned running Pod.
+Community RTX5090 stock is LOW atUSD.69/hour, available host CUDA13.0, without a
+data-center expansion. Secure stock is NONE atUSD1.19/hour, superseding the
+earlier LOW result. Use `run076-latency-001`, one RTX5090: prefer available
+Community stock; Secure is allowed at<=USD1.19/hour if availability changes.
+Re-read current stock/rate immediately before creation; provider selects an
+available Community location, or use a freshly confirmed Secure data center.
+No GPU substitution. Stock wait does not retain an owned running Pod.
 
 Both use pinned image
 `runpod/pytorch@sha256:0a360022e8de4375af99430f84e8b38951acc397252163a37ceac7204d01be35`,
@@ -38,7 +40,7 @@ Expected full ETC **3.5–4.5hours**, excluding stock wait. Proposed maximum:
 | Stage | Rate | Maximum from provider creation | Compute ceiling |
 | --- | ---: | ---: | ---: |
 | Two A100s | USD3.58/hour | 5hours | USD17.90 |
-| One RTX5090 | USD1.19/hour | 1.5hours | USD1.785 |
+| One RTX5090 | <=USD1.19/hour | 1.5hours | USD1.785 |
 | Storage allowance | | | USD.50 |
 | Planned envelope | | | USD20.185 |
 
@@ -63,6 +65,9 @@ public pinned wheel inventory and cache contracts. Rebuild pinned MiniPile on
 the Pod, require canonical token hashes, then use fast local storage. Training
 source bundle is approximately240MB and step-zero model56MB; exact receipts
 are generated before launch. No dataset/weights/credentials enter Git.
+Use deployment source tag002 and benchmark reference bundle`references-002`;
+the lambda20 job uses`lambda-20-001`. These supersede the initial preparation
+bundles after the catalog refresh; no scientific input changed.
 
 Retain and retrieve48 models,12 complete resume states, all four configs,
 manifests/events/metrics, validation and agreed diagnostics, checkpoint metadata,

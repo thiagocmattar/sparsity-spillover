@@ -30,6 +30,10 @@
 - Runpodctl2.15.0 read-only authentication passed:the exact unrelated Pod ID/name
   from the MCP inventory is readable through the CLI used by the stop guard.
   No cloud mutations performed.
+- Canonical training/validation caches freshly hash-verified. Deployment Git
+  bundle and benchmark reference/job archives have verified outer SHA256/bytes
+  and archive-member hashes. Final tags002/references-002 supersede001 after the
+  stock refresh; source files and scientific inputs remain unchanged.
 
 CPU checks do not establish production CUDA FP16 fit, throughput or custom-kernel
 qualification. The four exact CUDA preflights and full RTX5090 checks occur only
