@@ -1,7 +1,9 @@
-# Run076 launch proposal — approval pending
+# Run076 approved launch definition
 
-The user confirmed the lambda50 scientific design and previous diagnostics.
-This file proposes the separate cloud launch; no Run076 resource is created.
+The user confirmed the lambda50 design/diagnostics and explicitly approved the
+USD22 launch. See prelaunch/approval-001.json. Fresh catalog-003 supersedes002:
+two-A100 stock remains LOW at the approved rate; Community RTX5090 is now NONE.
+Recheck both RTX5090 tiers when training artifacts are verified locally.
 
 ## Resources and live catalog
 

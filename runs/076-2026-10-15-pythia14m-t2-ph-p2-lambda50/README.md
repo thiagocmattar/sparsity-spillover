@@ -1,8 +1,8 @@
 # Run076: 14M T2/Ph and T2/P2, OL1 and L1N, lambda50
 
-Status: design confirmed by the user on 15 October 2026; implementation and
-local verification complete; **launch approval pending**. No Run076 Pod exists
-and no scientific training or GPU benchmark has executed.
+Status: design and USD22 launch confirmed by the user on 15 October 2026;
+implementation/local verification complete; provisioning the approved training
+Pod. Scientific training waits for all four production CUDA preflights.
 
 ## Question and comparison
 
