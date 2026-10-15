@@ -7,10 +7,12 @@ all four production CUDA preflights passed and were copied/hash-verified locally
 Ph OL1/L1N finished712 updates without skips; both62-file inventories copied and
 hash-verified locally, including all checkpoints/resume states. Individual
 scientific/source/coverage/retention verifiers passed. Full FP16 validation losses:
-PhOL1 5.2411453371, PhL1N 5.8629284808. P2 OL1/L1N training is active;
-see results/STATUS.md and closed monitoring captures for current progress.
-Independent provider-stop task is Ready,
-deadline2026-10-15T14:42:05.329Z, five hours from provider creation.
+PhOL1 5.2411453371, PhL1N 5.8629284808. P2 completed712 updates without skips:
+OL1 loss5.6386935640, L1N loss5.8958858992. All248 condition files,48 models/
+12 resume states and18 terminal controls locally SHA-verified; full scientific
+cohort verifier passed. Training Pod deleted/read-back absent12:50:52UTC; guard
+retired. RTX5090 stock is NONE in both tiers in catalog-004; waiting without
+owned compute. See results/STATUS.md and native FP16 training tables.
 
 Fresh lambda50 preflights: medians PhOL1 5.7491s, PhL1N 5.7365s,
 P2OL1 5.9063s, P2L1N 5.8806s. Six complete FP16 boundaries per condition,

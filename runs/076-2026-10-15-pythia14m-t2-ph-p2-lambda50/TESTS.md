@@ -46,3 +46,10 @@ source identities, no overflow or skipped update. Median5.7365–5.9063s. Captur
 copied and checked against remote SHA256; the local production-preflight validator
 passed with the original provider-createdAt deadline. Scientific training started.
 RTX5090 qualification is still pending.
+
+All four scientific conditions completed712 updates without skips. Complete local
+cohort/source/config/coverage/gradient/retention/hash verification passed. All248
+condition files and18 closed control files are locally verified, including48
+models and12 full resume states. Native training exports have4 checkpoint,
+48 site-layer and304 parameter rows. Training Pod deleted and read-back absent;
+its independent scheduled task retired. RTX5090 qualification remains pending.

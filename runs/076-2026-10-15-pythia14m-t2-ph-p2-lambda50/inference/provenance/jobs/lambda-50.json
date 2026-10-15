@@ -1,0 +1,806 @@
+{
+  "checkpoints": [
+    {
+      "benchmark_key": "ph",
+      "canonical_logical_products": {
+        "architecture_maximum": {
+          "R_model_max_fraction": 0.053471467958893806,
+          "R_model_max_percent": 5.347146795889381,
+          "active_sites": [
+            "h",
+            "z"
+          ],
+          "block_product_count": 5638717440,
+          "ffn_size": 512,
+          "hidden_size": 128,
+          "layers": 6,
+          "lm_head_product_count": 13186891776,
+          "model_product_count": 18825609216,
+          "per_block_operation_products": {
+            "attention_output_projection": 33554432,
+            "mlp_w1": 134217728,
+            "mlp_w2": 134217728,
+            "probability_value": 268566528,
+            "qk_scores": 268566528,
+            "qkv_projection": 100663296
+          },
+          "reachable_operations": [
+            "attention_output_projection",
+            "mlp_w2"
+          ],
+          "reachable_product_count": 1006632960,
+          "sequence_length": 2048,
+          "topology_id": "HZ",
+          "unit": "logical scalar multiplication products per one complete uncached sequence across all layers and LM head",
+          "valid_causal_pairs_per_sequence": 2098176,
+          "vocabulary_size": 50304
+        },
+        "coverage": {
+          "batches": 338,
+          "complete_block_coverage": true,
+          "excluded_tail_tokens": 1444,
+          "input_tokens": 692224,
+          "loss": 5.862933002985441,
+          "sequences": 338,
+          "source_tokens": 693668
+        },
+        "interpretation": "logical zero-product opportunities; not removed FLOPs or measured speedup",
+        "measured": {
+          "R_block": 0.1619873992340538,
+          "R_model": 0.04851907646871776,
+          "block_product_count": 1905886494720,
+          "block_zero_product_count": 308729596515,
+          "lm_head_product_count": 4457169420288,
+          "model_product_count": 6363055915008,
+          "per_operation": {
+            "attention_output_projection": {
+              "product_count": 68048388096,
+              "zero_product_count": 36646796416,
+              "zero_product_fraction": 0.5385402570344522
+            },
+            "mlp_w1": {
+              "product_count": 272193552384,
+              "zero_product_count": 0,
+              "zero_product_fraction": 0.0
+            },
+            "mlp_w2": {
+              "product_count": 272193552384,
+              "zero_product_count": 272082774016,
+              "zero_product_fraction": 0.9995930161936983
+            },
+            "probability_value": {
+              "product_count": 544652918784,
+              "zero_product_count": 16293,
+              "zero_product_fraction": 2.9914463758637315e-08
+            },
+            "qk_scores": {
+              "product_count": 544652918784,
+              "zero_product_count": 9790,
+              "zero_product_fraction": 1.7974749904686632e-08
+            },
+            "qkv_projection": {
+              "product_count": 204145164288,
+              "zero_product_count": 0,
+              "zero_product_fraction": 0.0
+            }
+          }
+        }
+      },
+      "canonical_validation_loss": 5.862928480791623,
+      "checkpoint": "inputs/checkpoints/t2-ph-l1n-kappa-0-lambda-50",
+      "dose": 0.0,
+      "family": "T2/Ph",
+      "files": [
+        {
+          "bytes": 1904,
+          "path": "inputs/checkpoints/t2-ph-l1n-kappa-0-lambda-50/config.json",
+          "sha256": "b5824c6b5b702493241018e66bcbb3abbdd3313c701cd1dfab74577f105a5b2d"
+        },
+        {
+          "bytes": 56279344,
+          "path": "inputs/checkpoints/t2-ph-l1n-kappa-0-lambda-50/model.safetensors",
+          "sha256": "90ebc2b07bd94cbaf3b2251db677df5d69f2c5ee6da8876a60fd5f7dfab61130"
+        },
+        {
+          "bytes": 308,
+          "path": "inputs/checkpoints/t2-ph-l1n-kappa-0-lambda-50/checkpoint_metadata.json",
+          "sha256": "1f15393c77d2a3c28e6ca0012f077f306ffdc77454632282b306e42baadefec9"
+        },
+        {
+          "bytes": 195,
+          "path": "inputs/checkpoints/t2-ph-l1n-kappa-0-lambda-50/generation_config.json",
+          "sha256": "ba94d7eb4a38969fc8c3813fefe9b32eb5c1980e7db6f1eaa5da7c04de6c144e"
+        }
+      ],
+      "final_checkpoint_content_sha256": "f0551454ccf07ad1704bc72d1955162d3b705181511e9892edd9294fac46c538",
+      "id": "t2-ph-l1n-kappa-0-lambda-50",
+      "pressure_weight": 50.0,
+      "provenance": [
+        {
+          "bytes": 15341,
+          "path": "provenance/originals/t2-ph-l1n-kappa-0-lambda-50/manifest.json",
+          "sha256": "5bdeefd94cde91cb9631cdb2ddb12091cdc7b1ef3c9ae618b94b35739594fafb"
+        },
+        {
+          "bytes": 5537,
+          "path": "provenance/originals/t2-ph-l1n-kappa-0-lambda-50/config.yaml",
+          "sha256": "e1d0c5b6e53bb8e0a8e31d8c3b6081c1b95b48d3b6c2b915593ad98caa3e1b63"
+        },
+        {
+          "bytes": 30269,
+          "path": "provenance/originals/t2-ph-l1n-kappa-0-lambda-50/metrics.json",
+          "sha256": "1aa6a6a7c9769768309170afca2fb125ae1b61d85355b8655ea6af6be2666f23"
+        },
+        {
+          "bytes": 2561,
+          "path": "provenance/originals/t2-ph-l1n-kappa-0-lambda-50/diagnostics/logical_products.json",
+          "sha256": "0b196d6944e6d02940d2354a08d741fb5cf159f44ed046ab2f214b5ecd2039d3"
+        }
+      ],
+      "source": "runs/076-2026-10-15-pythia14m-t2-ph-p2-lambda50/artifacts/attempts/002-20261015-102023-32c625f5",
+      "source_condition": {
+        "active_sites": [
+          "h",
+          "z"
+        ],
+        "gate_operator": "one_sided_threshold",
+        "gate_threshold": 0.0,
+        "id": "t2-ph-l1n-kappa-0-lambda-50",
+        "is_control": false,
+        "order": 2,
+        "pressure_method": "l1_naive",
+        "pressure_recipe": "ph",
+        "pressure_sites": [
+          "h"
+        ],
+        "pressure_weight": 50.0,
+        "step_budget": null,
+        "topology_id": "HZ"
+      }
+    },
+    {
+      "benchmark_key": "p2",
+      "canonical_logical_products": {
+        "architecture_maximum": {
+          "R_model_max_fraction": 0.053471467958893806,
+          "R_model_max_percent": 5.347146795889381,
+          "active_sites": [
+            "h",
+            "z"
+          ],
+          "block_product_count": 5638717440,
+          "ffn_size": 512,
+          "hidden_size": 128,
+          "layers": 6,
+          "lm_head_product_count": 13186891776,
+          "model_product_count": 18825609216,
+          "per_block_operation_products": {
+            "attention_output_projection": 33554432,
+            "mlp_w1": 134217728,
+            "mlp_w2": 134217728,
+            "probability_value": 268566528,
+            "qk_scores": 268566528,
+            "qkv_projection": 100663296
+          },
+          "reachable_operations": [
+            "attention_output_projection",
+            "mlp_w2"
+          ],
+          "reachable_product_count": 1006632960,
+          "sequence_length": 2048,
+          "topology_id": "HZ",
+          "unit": "logical scalar multiplication products per one complete uncached sequence across all layers and LM head",
+          "valid_causal_pairs_per_sequence": 2098176,
+          "vocabulary_size": 50304
+        },
+        "coverage": {
+          "batches": 338,
+          "complete_block_coverage": true,
+          "excluded_tail_tokens": 1444,
+          "input_tokens": 692224,
+          "loss": 5.895971861816722,
+          "sequences": 338,
+          "source_tokens": 693668
+        },
+        "interpretation": "logical zero-product opportunities; not removed FLOPs or measured speedup",
+        "measured": {
+          "R_block": 0.1777669508885285,
+          "R_model": 0.05324542726504927,
+          "block_product_count": 1905886494720,
+          "block_zero_product_count": 338803630906,
+          "lm_head_product_count": 4457169420288,
+          "model_product_count": 6363055915008,
+          "per_operation": {
+            "attention_output_projection": {
+              "product_count": 68048388096,
+              "zero_product_count": 67884646656,
+              "zero_product_fraction": 0.9975937499097113
+            },
+            "mlp_w1": {
+              "product_count": 272193552384,
+              "zero_product_count": 0,
+              "zero_product_fraction": 0.0
+            },
+            "mlp_w2": {
+              "product_count": 272193552384,
+              "zero_product_count": 270912586240,
+              "zero_product_fraction": 0.9952939144488152
+            },
+            "probability_value": {
+              "product_count": 544652918784,
+              "zero_product_count": 6393856,
+              "zero_product_fraction": 1.1739322014972427e-05
+            },
+            "qk_scores": {
+              "product_count": 544652918784,
+              "zero_product_count": 4154,
+              "zero_product_fraction": 7.626875495819027e-09
+            },
+            "qkv_projection": {
+              "product_count": 204145164288,
+              "zero_product_count": 0,
+              "zero_product_fraction": 0.0
+            }
+          }
+        }
+      },
+      "canonical_validation_loss": 5.895885899222109,
+      "checkpoint": "inputs/checkpoints/t2-p2-l1n-kappa-0-lambda-50",
+      "dose": 0.0,
+      "family": "T2/P2",
+      "files": [
+        {
+          "bytes": 1904,
+          "path": "inputs/checkpoints/t2-p2-l1n-kappa-0-lambda-50/config.json",
+          "sha256": "b5824c6b5b702493241018e66bcbb3abbdd3313c701cd1dfab74577f105a5b2d"
+        },
+        {
+          "bytes": 56279344,
+          "path": "inputs/checkpoints/t2-p2-l1n-kappa-0-lambda-50/model.safetensors",
+          "sha256": "d83f2be45cb66ba04c3697fec32cb922d25a26740430496e6f372c09c29dd193"
+        },
+        {
+          "bytes": 308,
+          "path": "inputs/checkpoints/t2-p2-l1n-kappa-0-lambda-50/checkpoint_metadata.json",
+          "sha256": "1f15393c77d2a3c28e6ca0012f077f306ffdc77454632282b306e42baadefec9"
+        },
+        {
+          "bytes": 195,
+          "path": "inputs/checkpoints/t2-p2-l1n-kappa-0-lambda-50/generation_config.json",
+          "sha256": "ba94d7eb4a38969fc8c3813fefe9b32eb5c1980e7db6f1eaa5da7c04de6c144e"
+        }
+      ],
+      "final_checkpoint_content_sha256": "5bc734a31ff1fac06007f257f757a8f5d6f6f97690e3e57eececf5a9039dd112",
+      "id": "t2-p2-l1n-kappa-0-lambda-50",
+      "pressure_weight": 50.0,
+      "provenance": [
+        {
+          "bytes": 15363,
+          "path": "provenance/originals/t2-p2-l1n-kappa-0-lambda-50/manifest.json",
+          "sha256": "981573e31424521a3290bdbb6c54767f860df99fb17720fbd57aacff7cae7a16"
+        },
+        {
+          "bytes": 5549,
+          "path": "provenance/originals/t2-p2-l1n-kappa-0-lambda-50/config.yaml",
+          "sha256": "f94baa04e309b926720eba35d954228d4c7a65861a8d0b3e48196432af2d7ddc"
+        },
+        {
+          "bytes": 30426,
+          "path": "provenance/originals/t2-p2-l1n-kappa-0-lambda-50/metrics.json",
+          "sha256": "65ac165ce5973d20a32b7f477c81182ebcd33d6681a2a5c2f100b9b173f02f27"
+        },
+        {
+          "bytes": 2562,
+          "path": "provenance/originals/t2-p2-l1n-kappa-0-lambda-50/diagnostics/logical_products.json",
+          "sha256": "e1141bac4bd28d4b363eed3becf2a82244e8a1ca52a1628d9661c5ee9d890d74"
+        }
+      ],
+      "source": "runs/076-2026-10-15-pythia14m-t2-ph-p2-lambda50/artifacts/attempts/004-20261015-113416-82f6831f",
+      "source_condition": {
+        "active_sites": [
+          "h",
+          "z"
+        ],
+        "gate_operator": "one_sided_threshold",
+        "gate_threshold": 0.0,
+        "id": "t2-p2-l1n-kappa-0-lambda-50",
+        "is_control": false,
+        "order": 4,
+        "pressure_method": "l1_naive",
+        "pressure_recipe": "p2",
+        "pressure_sites": [
+          "h",
+          "z"
+        ],
+        "pressure_weight": 50.0,
+        "step_budget": null,
+        "topology_id": "HZ"
+      }
+    },
+    {
+      "benchmark_key": "ph_ol1",
+      "canonical_logical_products": {
+        "architecture_maximum": {
+          "R_model_max_fraction": 0.053471467958893806,
+          "R_model_max_percent": 5.347146795889381,
+          "active_sites": [
+            "h",
+            "z"
+          ],
+          "block_product_count": 5638717440,
+          "ffn_size": 512,
+          "hidden_size": 128,
+          "layers": 6,
+          "lm_head_product_count": 13186891776,
+          "model_product_count": 18825609216,
+          "per_block_operation_products": {
+            "attention_output_projection": 33554432,
+            "mlp_w1": 134217728,
+            "mlp_w2": 134217728,
+            "probability_value": 268566528,
+            "qk_scores": 268566528,
+            "qkv_projection": 100663296
+          },
+          "reachable_operations": [
+            "attention_output_projection",
+            "mlp_w2"
+          ],
+          "reachable_product_count": 1006632960,
+          "sequence_length": 2048,
+          "topology_id": "HZ",
+          "unit": "logical scalar multiplication products per one complete uncached sequence across all layers and LM head",
+          "valid_causal_pairs_per_sequence": 2098176,
+          "vocabulary_size": 50304
+        },
+        "coverage": {
+          "batches": 338,
+          "complete_block_coverage": true,
+          "excluded_tail_tokens": 1444,
+          "input_tokens": 692224,
+          "loss": 5.241952287374869,
+          "sequences": 338,
+          "source_tokens": 693668
+        },
+        "interpretation": "logical zero-product opportunities; not removed FLOPs or measured speedup",
+        "measured": {
+          "R_block": 0.16656474170548027,
+          "R_model": 0.04989009934114352,
+          "block_product_count": 1905886494720,
+          "block_zero_product_count": 317453491713,
+          "lm_head_product_count": 4457169420288,
+          "model_product_count": 6363055915008,
+          "per_operation": {
+            "attention_output_projection": {
+              "product_count": 68048388096,
+              "zero_product_count": 46367817472,
+              "zero_product_fraction": 0.6813947952240411
+            },
+            "mlp_w1": {
+              "product_count": 272193552384,
+              "zero_product_count": 0,
+              "zero_product_fraction": 0.0
+            },
+            "mlp_w2": {
+              "product_count": 272193552384,
+              "zero_product_count": 271085642368,
+              "zero_product_fraction": 0.995929697796673
+            },
+            "probability_value": {
+              "product_count": 544652918784,
+              "zero_product_count": 15743,
+              "zero_product_fraction": 2.890464634826166e-08
+            },
+            "qk_scores": {
+              "product_count": 544652918784,
+              "zero_product_count": 16130,
+              "zero_product_fraction": 2.9615190598835074e-08
+            },
+            "qkv_projection": {
+              "product_count": 204145164288,
+              "zero_product_count": 0,
+              "zero_product_fraction": 0.0
+            }
+          }
+        }
+      },
+      "canonical_validation_loss": 5.2411453371217265,
+      "checkpoint": "inputs/checkpoints/t2-ph-ol1-kappa-0-lambda-50",
+      "dose": 0.0,
+      "family": "T2/Ph",
+      "files": [
+        {
+          "bytes": 1904,
+          "path": "inputs/checkpoints/t2-ph-ol1-kappa-0-lambda-50/config.json",
+          "sha256": "b5824c6b5b702493241018e66bcbb3abbdd3313c701cd1dfab74577f105a5b2d"
+        },
+        {
+          "bytes": 56279344,
+          "path": "inputs/checkpoints/t2-ph-ol1-kappa-0-lambda-50/model.safetensors",
+          "sha256": "ad0dad36fca248f244295554227797bcc6657c3e0657fe1c9a710c43c12fc30e"
+        },
+        {
+          "bytes": 308,
+          "path": "inputs/checkpoints/t2-ph-ol1-kappa-0-lambda-50/checkpoint_metadata.json",
+          "sha256": "1f15393c77d2a3c28e6ca0012f077f306ffdc77454632282b306e42baadefec9"
+        },
+        {
+          "bytes": 195,
+          "path": "inputs/checkpoints/t2-ph-ol1-kappa-0-lambda-50/generation_config.json",
+          "sha256": "ba94d7eb4a38969fc8c3813fefe9b32eb5c1980e7db6f1eaa5da7c04de6c144e"
+        }
+      ],
+      "final_checkpoint_content_sha256": "be327fe677485541aa0bf4aca988eaa17cae04ec0e776e0c44f1d0564d00eb65",
+      "id": "t2-ph-ol1-kappa-0-lambda-50",
+      "pressure_weight": 50.0,
+      "provenance": [
+        {
+          "bytes": 15350,
+          "path": "provenance/originals/t2-ph-ol1-kappa-0-lambda-50/manifest.json",
+          "sha256": "8208d43b7ccfbebb91273e62de43f9ab440efeddde9238e59744992d1d6ae616"
+        },
+        {
+          "bytes": 5545,
+          "path": "provenance/originals/t2-ph-ol1-kappa-0-lambda-50/config.yaml",
+          "sha256": "ff27c33b86d8bd6af98fe179a5a3fdc2d337e447d530daccddf0d1d9a3de564d"
+        },
+        {
+          "bytes": 30970,
+          "path": "provenance/originals/t2-ph-ol1-kappa-0-lambda-50/metrics.json",
+          "sha256": "d4343d2983f963a4a64fad20add712490fa80a5c49afeffceed6d5e85bc8a60c"
+        },
+        {
+          "bytes": 2561,
+          "path": "provenance/originals/t2-ph-ol1-kappa-0-lambda-50/diagnostics/logical_products.json",
+          "sha256": "159085e975e27c529984471a47c2c71725eb5443314c4bad42a3b918ee2d1f51"
+        }
+      ],
+      "source": "runs/076-2026-10-15-pythia14m-t2-ph-p2-lambda50/artifacts/attempts/001-20261015-102023-0a148842",
+      "source_condition": {
+        "active_sites": [
+          "h",
+          "z"
+        ],
+        "gate_operator": "one_sided_threshold",
+        "gate_threshold": 0.0,
+        "id": "t2-ph-ol1-kappa-0-lambda-50",
+        "is_control": false,
+        "order": 1,
+        "pressure_method": "orthogonal_l1",
+        "pressure_recipe": "ph",
+        "pressure_sites": [
+          "h"
+        ],
+        "pressure_weight": 50.0,
+        "step_budget": 1.0,
+        "topology_id": "HZ"
+      }
+    },
+    {
+      "benchmark_key": "p2_ol1",
+      "canonical_logical_products": {
+        "architecture_maximum": {
+          "R_model_max_fraction": 0.053471467958893806,
+          "R_model_max_percent": 5.347146795889381,
+          "active_sites": [
+            "h",
+            "z"
+          ],
+          "block_product_count": 5638717440,
+          "ffn_size": 512,
+          "hidden_size": 128,
+          "layers": 6,
+          "lm_head_product_count": 13186891776,
+          "model_product_count": 18825609216,
+          "per_block_operation_products": {
+            "attention_output_projection": 33554432,
+            "mlp_w1": 134217728,
+            "mlp_w2": 134217728,
+            "probability_value": 268566528,
+            "qk_scores": 268566528,
+            "qkv_projection": 100663296
+          },
+          "reachable_operations": [
+            "attention_output_projection",
+            "mlp_w2"
+          ],
+          "reachable_product_count": 1006632960,
+          "sequence_length": 2048,
+          "topology_id": "HZ",
+          "unit": "logical scalar multiplication products per one complete uncached sequence across all layers and LM head",
+          "valid_causal_pairs_per_sequence": 2098176,
+          "vocabulary_size": 50304
+        },
+        "coverage": {
+          "batches": 338,
+          "complete_block_coverage": true,
+          "excluded_tail_tokens": 1444,
+          "input_tokens": 692224,
+          "loss": 5.641199249487657,
+          "sequences": 338,
+          "source_tokens": 693668
+        },
+        "interpretation": "logical zero-product opportunities; not removed FLOPs or measured speedup",
+        "measured": {
+          "R_block": 0.19595607888646469,
+          "R_model": 0.05869350345124705,
+          "block_product_count": 1905886494720,
+          "block_zero_product_count": 373470044308,
+          "lm_head_product_count": 4457169420288,
+          "model_product_count": 6363055915008,
+          "per_operation": {
+            "attention_output_projection": {
+              "product_count": 68048388096,
+              "zero_product_count": 67623582848,
+              "zero_product_fraction": 0.993757306236252
+            },
+            "mlp_w1": {
+              "product_count": 272193552384,
+              "zero_product_count": 0,
+              "zero_product_fraction": 0.0
+            },
+            "mlp_w2": {
+              "product_count": 272193552384,
+              "zero_product_count": 268497408256,
+              "zero_product_fraction": 0.9864208975722334
+            },
+            "probability_value": {
+              "product_count": 544652918784,
+              "zero_product_count": 37349046432,
+              "zero_product_fraction": 0.0685740315417496
+            },
+            "qk_scores": {
+              "product_count": 544652918784,
+              "zero_product_count": 6772,
+              "zero_product_fraction": 1.2433606369207137e-08
+            },
+            "qkv_projection": {
+              "product_count": 204145164288,
+              "zero_product_count": 0,
+              "zero_product_fraction": 0.0
+            }
+          }
+        }
+      },
+      "canonical_validation_loss": 5.6386935640368945,
+      "checkpoint": "inputs/checkpoints/t2-p2-ol1-kappa-0-lambda-50",
+      "dose": 0.0,
+      "family": "T2/P2",
+      "files": [
+        {
+          "bytes": 1904,
+          "path": "inputs/checkpoints/t2-p2-ol1-kappa-0-lambda-50/config.json",
+          "sha256": "b5824c6b5b702493241018e66bcbb3abbdd3313c701cd1dfab74577f105a5b2d"
+        },
+        {
+          "bytes": 56279344,
+          "path": "inputs/checkpoints/t2-p2-ol1-kappa-0-lambda-50/model.safetensors",
+          "sha256": "5a2086c348de2f9b98685142ad6f9d897b1c670d414df13b90c35d4492e309af"
+        },
+        {
+          "bytes": 308,
+          "path": "inputs/checkpoints/t2-p2-ol1-kappa-0-lambda-50/checkpoint_metadata.json",
+          "sha256": "1f15393c77d2a3c28e6ca0012f077f306ffdc77454632282b306e42baadefec9"
+        },
+        {
+          "bytes": 195,
+          "path": "inputs/checkpoints/t2-p2-ol1-kappa-0-lambda-50/generation_config.json",
+          "sha256": "ba94d7eb4a38969fc8c3813fefe9b32eb5c1980e7db6f1eaa5da7c04de6c144e"
+        }
+      ],
+      "final_checkpoint_content_sha256": "04574031f83506b0847196ccd16ba6d2cffff90775425831f3c6702aad26adf8",
+      "id": "t2-p2-ol1-kappa-0-lambda-50",
+      "pressure_weight": 50.0,
+      "provenance": [
+        {
+          "bytes": 15372,
+          "path": "provenance/originals/t2-p2-ol1-kappa-0-lambda-50/manifest.json",
+          "sha256": "6afad5a8698f51282e849c402105cf16069b079872a06ea067e0c26061465bba"
+        },
+        {
+          "bytes": 5557,
+          "path": "provenance/originals/t2-p2-ol1-kappa-0-lambda-50/config.yaml",
+          "sha256": "a33d7f4069479ee1eba16deaa207e833099e825509febc3c6dd69fde3cfe6160"
+        },
+        {
+          "bytes": 31093,
+          "path": "provenance/originals/t2-p2-ol1-kappa-0-lambda-50/metrics.json",
+          "sha256": "950332add00c23547577c69371725d76bcd722a80d2c093a536ade0d92e89ae8"
+        },
+        {
+          "bytes": 2563,
+          "path": "provenance/originals/t2-p2-ol1-kappa-0-lambda-50/diagnostics/logical_products.json",
+          "sha256": "2e551d13df96f2538816ab17be5fab4ab75430556bb9ca59a0eef6209718f191"
+        }
+      ],
+      "source": "runs/076-2026-10-15-pythia14m-t2-ph-p2-lambda50/artifacts/attempts/003-20261015-113417-85ed8ecb",
+      "source_condition": {
+        "active_sites": [
+          "h",
+          "z"
+        ],
+        "gate_operator": "one_sided_threshold",
+        "gate_threshold": 0.0,
+        "id": "t2-p2-ol1-kappa-0-lambda-50",
+        "is_control": false,
+        "order": 3,
+        "pressure_method": "orthogonal_l1",
+        "pressure_recipe": "p2",
+        "pressure_sites": [
+          "h",
+          "z"
+        ],
+        "pressure_weight": 50.0,
+        "step_budget": 1.0,
+        "topology_id": "HZ"
+      }
+    },
+    {
+      "benchmark_key": "base",
+      "canonical_logical_products": {
+        "architecture_maximum": {
+          "R_model_max_fraction": 0.0,
+          "R_model_max_percent": 0.0,
+          "active_sites": [],
+          "block_product_count": 5638717440,
+          "ffn_size": 512,
+          "hidden_size": 128,
+          "layers": 6,
+          "lm_head_product_count": 13186891776,
+          "model_product_count": 18825609216,
+          "per_block_operation_products": {
+            "attention_output_projection": 33554432,
+            "mlp_w1": 134217728,
+            "mlp_w2": 134217728,
+            "probability_value": 268566528,
+            "qk_scores": 268566528,
+            "qkv_projection": 100663296
+          },
+          "reachable_operations": [],
+          "reachable_product_count": 0,
+          "sequence_length": 2048,
+          "topology_id": "A0",
+          "valid_causal_pairs_per_sequence": 2098176,
+          "vocabulary_size": 50304
+        },
+        "coverage": {
+          "batches": 338,
+          "complete_block_coverage": true,
+          "excluded_tail_tokens": 1444,
+          "input_tokens": 692224,
+          "loss": 5.2085730123096665,
+          "sequences": 338,
+          "source_tokens": 693668
+        },
+        "interpretation": "logical zero-product opportunities; not removed FLOPs or measured speedup",
+        "measured": {
+          "R_block": 3.811087396926596e-08,
+          "R_model": 1.1415112639303073e-08,
+          "block_product_count": 1905886494720,
+          "block_zero_product_count": 72635,
+          "lm_head_product_count": 4457169420288,
+          "model_product_count": 6363055915008,
+          "per_operation": {
+            "attention_output_projection": {
+              "product_count": 68048388096,
+              "zero_product_count": 7296,
+              "zero_product_fraction": 1.0721782255454882e-07
+            },
+            "mlp_w1": {
+              "product_count": 272193552384,
+              "zero_product_count": 0,
+              "zero_product_fraction": 0.0
+            },
+            "mlp_w2": {
+              "product_count": 272193552384,
+              "zero_product_count": 26112,
+              "zero_product_fraction": 9.593173596985947e-08
+            },
+            "probability_value": {
+              "product_count": 544652918784,
+              "zero_product_count": 20042,
+              "zero_product_fraction": 3.6797746434088816e-08
+            },
+            "qk_scores": {
+              "product_count": 544652918784,
+              "zero_product_count": 19185,
+              "zero_product_fraction": 3.5224267305558024e-08
+            },
+            "qkv_projection": {
+              "product_count": 204145164288,
+              "zero_product_count": 0,
+              "zero_product_fraction": 0.0
+            }
+          }
+        }
+      },
+      "canonical_validation_loss": 5.208582500028893,
+      "checkpoint": "inputs/checkpoints/base",
+      "dose": 0.0,
+      "family": "Base",
+      "files": [
+        {
+          "bytes": 1099,
+          "path": "inputs/checkpoints/base/config.json",
+          "sha256": "aefeff9ed485879d43a2ba399b1c3373c1134e0a661d90ae7faab498175c54dc"
+        },
+        {
+          "bytes": 56279344,
+          "path": "inputs/checkpoints/base/model.safetensors",
+          "sha256": "f30df61a307b9f0b7d47bd98cbee7fcc5b078a9e15ce48570420b83982016469"
+        },
+        {
+          "bytes": 308,
+          "path": "inputs/checkpoints/base/checkpoint_metadata.json",
+          "sha256": "1f15393c77d2a3c28e6ca0012f077f306ffdc77454632282b306e42baadefec9"
+        },
+        {
+          "bytes": 195,
+          "path": "inputs/checkpoints/base/generation_config.json",
+          "sha256": "ba94d7eb4a38969fc8c3813fefe9b32eb5c1980e7db6f1eaa5da7c04de6c144e"
+        }
+      ],
+      "final_checkpoint_content_sha256": "44d7e4b11c28101aceff70ff4844c97aca74f15ea970d74f2de0029dd027da8e",
+      "id": "base",
+      "pressure_weight": 0.0,
+      "provenance": [
+        {
+          "bytes": 8829,
+          "path": "provenance/originals/base/manifest.json",
+          "sha256": "2637bf988456e746ff66affb35a35fb6eec460ef2d4c5bec0a03b15f69104d4e"
+        },
+        {
+          "bytes": 3806,
+          "path": "provenance/originals/base/config.yaml",
+          "sha256": "f97924ee2841cf8d1f80326f43068d3dcebd673a052b433cedfca66213c0d13f"
+        },
+        {
+          "bytes": 27697,
+          "path": "provenance/originals/base/metrics.json",
+          "sha256": "eb4742be19f589be2abdb40571a5eb9af740c00b923b3128d2a96add766db800"
+        },
+        {
+          "bytes": 2313,
+          "path": "provenance/originals/base/diagnostics/logical_products.json",
+          "sha256": "26f8a4f1cccf63138b453c8fdc566462237a764e7bc2a4a0f0e816aa8cedef8e"
+        }
+      ],
+      "source": "runs/004-2026-08-29-pythia14m-full-pass-l1n/artifacts/attempts/001-20260829-221007-bb5288c8",
+      "source_condition": {
+        "activation": "gelu",
+        "id": "gelu-control",
+        "is_control": true,
+        "label": "control",
+        "order": 1,
+        "pressure_method": "none",
+        "pressure_sites": [],
+        "pressure_weight": 0.0
+      }
+    }
+  ],
+  "kappa": 0.0,
+  "pressure_weight": 50.0,
+  "validation": {
+    "bytes": 2774672,
+    "path": "inputs/validation.int32.bin",
+    "sha256": "51cd758fda72f14383da30c358a895d0223c0d1d80b31455d2d842c3656d0451"
+  },
+  "validation_metadata": {
+    "append_eos": true,
+    "block_size": 2048,
+    "complete_blocks": 338,
+    "dataset_name": "JeanKaddour/minipile",
+    "dataset_revision": "18ad1b0c701eaa0de03d3cecfdd769cbc70ffbd0",
+    "documents": 500,
+    "dtype": "int32",
+    "evaluated_complete_block_tokens": 692224,
+    "excluded_tail_tokens": 1444,
+    "split": "validation",
+    "text_column": "text",
+    "tokenizer_name": "EleutherAI/pythia-14m-deduped",
+    "tokenizer_revision": "7386d9a4ae45aef494a6e704910394def3037fc5",
+    "tokens": 693668,
+    "tokens_bytes": 2774672,
+    "tokens_path": "tokens.int32.bin",
+    "tokens_sha256": "51cd758fda72f14383da30c358a895d0223c0d1d80b31455d2d842c3656d0451"
+  }
+}
