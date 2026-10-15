@@ -1,8 +1,11 @@
 # Run076: 14M T2/Ph and T2/P2, OL1 and L1N, lambda50
 
 Status: design and USD22 launch confirmed by the user on 15 October 2026;
-implementation/local verification complete; provisioning the approved training
-Pod. Scientific training waits for all four production CUDA preflights.
+implementation/local verification complete. Owned Pod`mv7uiiz7hm3g7v` runs two
+approved A100s in US-KS-2 atUSD3.58/hour; source and random replay verified,
+detached setup/cache/preflight pipeline started. Scientific training waits for
+all four production CUDA preflights. Independent provider-stop task is Ready,
+deadline2026-10-15T14:42:05.329Z, five hours from provider creation.
 
 ## Question and comparison
 
