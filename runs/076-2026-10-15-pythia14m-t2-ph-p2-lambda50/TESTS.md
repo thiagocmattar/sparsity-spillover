@@ -45,11 +45,21 @@ diagnostics/checkpoint round-trip, matching runtime/cache/initialization/order/
 source identities, no overflow or skipped update. Median5.7365–5.9063s. Captures
 copied and checked against remote SHA256; the local production-preflight validator
 passed with the original provider-createdAt deadline. Scientific training started.
-RTX5090 qualification is still pending.
+RTX5090 qualification was pending at that stage.
 
 All four scientific conditions completed712 updates without skips. Complete local
 cohort/source/config/coverage/gradient/retention/hash verification passed. All248
 condition files and18 closed control files are locally verified, including48
 models and12 full resume states. Native training exports have4 checkpoint,
 48 site-layer and304 parameter rows. Training Pod deleted and read-back absent;
-its independent scheduled task retired. RTX5090 qualification remains pending.
+its independent scheduled task retired. RTX5090 qualification was pending here.
+
+Final RTX5090 verification passed for complete source/input/runtime/GPU identity,
+six full processes/two excluded smokes, all338-block numerical captures and1344
+paired timings per checkpoint/Base comparison. All81 benchmark files and3 closed
+controls copied/hash-verified. Exports:10 checkpoint,60 layer,760 parameter rows.
+Frozen K050 passes all lambda20 references and3 new lambda50 checkpoints. P2 L1N
+lambda50 fails input324 in every replicate; elementwise bound fails, maxabs.75,
+relativeL2 .00085601455, loss difference about9.365e-7. Native graph/no-skip match
+own native eager exactly. Negative evidence retained; failed candidate excluded
+from practical selection. Both Pods deleted/read-back absent, all guards retired.

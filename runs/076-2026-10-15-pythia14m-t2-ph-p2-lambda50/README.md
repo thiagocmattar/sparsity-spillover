@@ -1,7 +1,7 @@
 # Run076: 14M T2/Ph and T2/P2, OL1 and L1N, lambda50
 
 Status: design and USD22 launch confirmed by the user on 15 October 2026;
-implementation/local verification complete. Owned Pod`mv7uiiz7hm3g7v` runs two
+implementation/local verification complete. Owned Pod`mv7uiiz7hm3g7v` used two
 approved A100s in US-KS-2 atUSD3.58/hour; source and random replay verified,
 all four production CUDA preflights passed and were copied/hash-verified locally.
 Ph OL1/L1N finished712 updates without skips; both62-file inventories copied and
@@ -11,12 +11,16 @@ PhOL1 5.2411453371, PhL1N 5.8629284808. P2 completed712 updates without skips:
 OL1 loss5.6386935640, L1N loss5.8958858992. All248 condition files,48 models/
 12 resume states and18 terminal controls locally SHA-verified; full scientific
 cohort verifier passed. Training Pod deleted/read-back absent12:50:52UTC; guard
-retired. Secure RTX5090 stock returned in catalog-005. Owned benchmark
-Pod`js9xcqovb4gwwe` started13:04:15.074UTC atUSD1.19/hour in EUR-NO-1;
-independent stop Ready at14:34:15.074UTC. Reference bundle verified, environment
-setup active, both lambda jobs staging. Read-only status labels corrected to20/50
-before first RTX status use; no training/benchmark input or frozen code changed.
-See results/STATUS.md and native FP16 training tables.
+retired. RTX5090 Pod`js9xcqovb4gwwe` completed six full processes/two excluded
+smokes, then was deleted/read-back absent13:32:51UTC; its task is retired. All81
+benchmark files and3 terminal controls locally verified. Three lambda50 models
+qualify K050; P2 L1N fails input324 in every replicate (maxabs.75). Its qualified
+native-graph latency is reported. All lambda20 references qualify. No owned
+billable resources remain. Provisional compute+storage allowanceUSD12.33 within
+USD22; posted billing incomplete. [Report](results/REPORT.md),
+[observation](observations/001-lambda50-results.md), [status](results/STATUS.md).
+Read-only status labels were corrected to20/50 before first use; no scientific
+training/benchmark input or frozen implementation changed.
 
 Fresh lambda50 preflights: medians PhOL1 5.7491s, PhL1N 5.7365s,
 P2OL1 5.9063s, P2L1N 5.8806s. Six complete FP16 boundaries per condition,

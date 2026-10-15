@@ -5,6 +5,14 @@ Compact current state; full history belongs to numbered runs and analyses.
 
 ## Current status
 
+[Run076](../runs/076-2026-10-15-pythia14m-t2-ph-p2-lambda50/results/REPORT.md)
+completed four 14M lambda50/kappa0 conditions and six matched RTX5090 processes
+with retimed lambda20/Base. K050 qualifies three new checkpoints; P2 L1N fails
+input324 in each replicate and uses qualified native graph. FP16 loss5.241145–
+5.895886, qualified latency.541990–.722486ms; Ph OL1 loss ordering depends on
+FP16/BF16. All48 models/12 resume states verified; both Pods deleted. Estimated
+USD12.33 withinUSD22, posted billing incomplete. Single seed; no manuscript edit.
+
 [Run075](../runs/075-2026-10-14-pythia14m-t2-ph-p2-lambda20/results/REPORT.md)
 completed four 14M lambda=20/kappa=0 OL1/L1N Ph/P2 conditions and six matched
 RTX5090 processes with retimed lambda=10/Base. All K050 checks pass; all 48 models/

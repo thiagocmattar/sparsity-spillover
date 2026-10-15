@@ -46,7 +46,7 @@ Expected full ETC **3.5–4.5hours**, excluding stock wait. Proposed maximum:
 | Storage allowance | | | USD.50 |
 | Planned envelope | | | USD20.185 |
 
-Requested total cap **USD22**; reserveUSD1.815 does not authorize additional
+Approved total cap **USD22**; reserveUSD1.815 does not authorize additional
 resources, scientific changes or time beyond these stage deadlines. Includes
 setup and transfer, not just training. No paid retry beyond the approved shape/
 stage envelope without explicit approval. At a deadline, stop compute while
