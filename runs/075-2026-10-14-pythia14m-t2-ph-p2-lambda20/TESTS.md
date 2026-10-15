@@ -43,3 +43,8 @@ initialization, schedule, runtime and canonical cache identities matched.
 Four captures copied/hash-verified; the local production-preflight validator
 also passed with the original lease deadline. Scientific training is active;
 final results and RTX5090 qualification are pending.
+
+The final transport review caught a historical5/10 token restriction in the
+original17 CLI. New27 entry point reuses its functions with approved10/20 tokens;
+local mocked lambda20 push verifies bundle/job/readiness/connection closure,
+and CLI help/AST pass. No cloud mutation or scientific source change.

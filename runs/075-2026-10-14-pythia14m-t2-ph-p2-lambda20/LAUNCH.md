@@ -91,6 +91,11 @@ captures, paired timings, h/z per-layer exact/near-zero/RMS/L2/MMA/SIMT, weight
 norms, process memory, source/checkpoint/cache/runtime/GPU identities and closed
 control logs. Verify archive/member hashes and full evidence before Pod deletion.
 
+Transport entry point: use `27_latency_transport.py` for `prepare` and `push-job`
+with tokens10/20. It reuses the unchanged17 transport functions and corrects a
+legacy CLI restriction; [infrastructure note](prelaunch/INFRASTRUCTURE-NOTE-001.md).
+The training source identity and frozen benchmark implementation remain intact.
+
 ## Monitoring, deadline and teardown
 
 Normal read-only status checks use600-second PowerShell sleeps, shortened only
