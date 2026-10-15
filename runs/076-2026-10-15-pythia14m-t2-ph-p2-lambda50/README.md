@@ -7,7 +7,8 @@ all four production CUDA preflights passed and were copied/hash-verified locally
 Ph OL1/L1N finished712 updates without skips; both62-file inventories copied and
 hash-verified locally, including all checkpoints/resume states. Individual
 scientific/source/coverage/retention verifiers passed. Full FP16 validation losses:
-PhOL1 5.2411453371, PhL1N 5.8629284808. The pipeline moves to P2 next.
+PhOL1 5.2411453371, PhL1N 5.8629284808. P2 OL1/L1N training is active;
+see results/STATUS.md and closed monitoring captures for current progress.
 Independent provider-stop task is Ready,
 deadline2026-10-15T14:42:05.329Z, five hours from provider creation.
 
