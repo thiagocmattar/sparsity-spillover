@@ -3,9 +3,15 @@
 Status: design and USD22 launch confirmed by the user on 15 October 2026;
 implementation/local verification complete. Owned Pod`mv7uiiz7hm3g7v` runs two
 approved A100s in US-KS-2 atUSD3.58/hour; source and random replay verified,
-detached setup/cache/preflight pipeline started. Scientific training waits for
-all four production CUDA preflights. Independent provider-stop task is Ready,
+all four production CUDA preflights passed and were copied/hash-verified locally.
+Ph OL1/L1N training is active, followed by the P2 wave. Independent provider-stop task is Ready,
 deadline2026-10-15T14:42:05.329Z, five hours from provider creation.
+
+Fresh lambda50 preflights: medians PhOL1 5.7491s, PhL1N 5.7365s,
+P2OL1 5.9063s, P2L1N 5.8806s. Six complete FP16 boundaries per condition,
+first excluded, full validation/diagnostics/checkpoint round-trip, no skips;
+the local production-preflight validator passed against the unchanged deadline.
+Captures and remote SHA256 receipt are under prelaunch/; no input changed.
 
 ## Question and comparison
 

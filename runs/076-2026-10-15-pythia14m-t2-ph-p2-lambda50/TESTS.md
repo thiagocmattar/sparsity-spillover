@@ -38,3 +38,11 @@
 CPU checks do not establish production CUDA FP16 fit, throughput or custom-kernel
 qualification. The four exact CUDA preflights and full RTX5090 checks occur only
 after launch approval, using unchanged scientific inputs and tolerances.
+
+Post-launch: all four exact lambda50 CUDA preflights passed on the owned two-A100
+Pod. Six complete boundaries each, first warmup excluded; full338-block validation,
+diagnostics/checkpoint round-trip, matching runtime/cache/initialization/order/
+source identities, no overflow or skipped update. Median5.7365–5.9063s. Captures
+copied and checked against remote SHA256; the local production-preflight validator
+passed with the original provider-createdAt deadline. Scientific training started.
+RTX5090 qualification is still pending.
