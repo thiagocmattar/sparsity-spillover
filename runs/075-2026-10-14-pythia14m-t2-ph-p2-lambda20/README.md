@@ -1,24 +1,38 @@
-# Run075: 14M T2/Ph and T2/P2 at lambda20 with OL1 and L1N
+# Run075: 14M T2/Ph and T2/P2 at lambda=20 with OL1 and L1N
 
-Status: design, diagnostic inventory and **USD22 launch explicitly approved**.
-Training Pod `niztzucl7pbavv` was created at2026-10-14 23:25:02.008 UTC in US-MD-1,
-with two A100s atUSD3.58/hour. Independent scheduled stop is armed through
-2026-10-15 04:25:02.008 UTC, preserving the80GB volume. All four exactlambda20 CUDA
-preflights passed; captures are locally hash-verified and the local source/ETC
-validator agrees. All four methods/recipes completed712 updates without skips;
-all248 condition files and18 terminal control files, including48 models/12 resume
-states, are locally hash/scientific-verified. Training Pod was deleted/read-back
-absent at02:14:41UTC and its scheduled task retired.
-Canonical FP16 losses:Ph5.235405 OL1/5.639795 L1N, P25.569263 OL1/5.670575 L1N.
-[Training tables](results/training-checkpoints-complete.csv) retain diagnostics.
-RTX5090 Pod `eofv3lbqxvbiqj` in EUR-NO-1 atUSD1.19/hour is setting up frozen
-benchmarking; its90-minute scheduled stop is armed until03:45:48.029UTC.
-The [partial Ph snapshot](results/training-ph-snapshot-001.json) is historical;
-BF16 latency/MMA results remain pending. See [launch definition](LAUNCH.md),
-[verification](TESTS.md), [design confirmation](prelaunch/design-001.json),
-[launch approval](prelaunch/approval-001.json) and [training lease](prelaunch/lease-training-a-001.json).
+Status: **complete**. All four 14M lambda=20/kappa0 conditions completed 712 updates
+without skips. All 48 model snapshots/12 complete resume states and agreed
+diagnostics are locally hash/scientific-verified. Six fresh full RTX5090 processes
+plus two excluded smokes completed; all 30 checkpoint/process checks per
+implementation passed over 338 blocks each. Both owned Pods are deleted/read-back
+absent and all scheduled guards retired; foreign resources unchanged.
 
-Question: does raising lambda10 to20 provide a useful quality/latency trade-off,
+Canonical FP16 losses are 5.235405/5.639795 for Ph OL1/L1N and
+5.569263/5.670575 for P2 OL1/L1N. Qualified K050 BF16 full-model host latencies
+are Ph 0.577506/0.564896ms and P2 0.562917/0.556136ms respectively, versus the
+strongest qualified same-session Base native graph at 0.683408ms/loss 5.208583.
+Every lambda=20 condition has higher loss and
+lower observed latency than its retimed lambda=10 match: a trade-off, not a combined
+quality/latency improvement. [Observation](observations/001-lambda20-results.md)
+states method, coverage and comparison limits.
+
+[Complete report](results/REPORT.md), [checkpoint metrics](results/checkpoint-metrics.csv),
+[per-layer sparsity/MMA/SIMT](results/per-layer-metrics.csv),
+[benchmark weights](results/weight-statistics.csv) and
+[canonical training tables](results/training-checkpoints-complete.csv) retain
+separate FP16 quality/diagnostics and BF16 inference/qualification. The earlier
+[partial Ph snapshot](results/training-ph-snapshot-001.json) remains historical.
+
+[Duration/rate cost closeout](prelaunch/cost-closeout-001.json): provisional
+compute USD 10.7793, or USD 11.2793 including the approved conservative storage
+allowance, within the USD22 cap. Latest posted USD 8.456191 excludes the RTX5090 and
+remains incomplete. Training Pod `niztzucl7pbavv` was deleted at 02:14:41UTC;
+RTX5090 `eofv3lbqxvbiqj` at 02:48:55UTC on 15 October. See
+[launch definition](LAUNCH.md), [verification](TESTS.md),
+[approval](prelaunch/approval-001.json), [monitoring](prelaunch/monitoring-001.md)
+and [final teardown](prelaunch/teardown-latency-001.json).
+
+Question: does raising lambda=10 to 20 provide a useful quality/latency trade-off,
 or further degrade quality, for each pressure method and recipe? This extends
 the activation-pressure/OL1 comparison in
 `manuscript/draft/08-appendix-interventions.tex` using the same operational
@@ -30,9 +44,9 @@ a practical gain. One seed and a fixed horizon limit generalization.
 ## Confirmed scientific design
 
 Four fresh conditions: T2/Ph OL1, T2/Ph L1N, T2/P2 OL1 and T2/P2 L1N, all
-lambda20 and kappa0. The only scientific config change from
+lambda=20 and kappa0. The only scientific config change from
 [Run074](../074-2026-10-13-pythia14m-t2-ph-p2-lambda10/README.md) is the pressure
-weight10 to20; [source audit](prelaunch/source-audit-001.json) checks the matched
+weight 10 to 20; [source audit](prelaunch/source-audit-001.json) checks the matched
 inputs. These are fresh random-pretraining runs from identical retained
 step-zero parameters, with initialization/data-order seeds1234.
 
@@ -62,7 +76,7 @@ Equal lambda does not equate effective pressure across OL1/L1N. This compares
 whole training methods and does not isolate projection alone. Both executed
 optimizer boundary implementations are reused unchanged from Runs071/073.
 
-Validation at updates1/712 and final diagnostics use all500 documents/338 complete
+Validation at updates1/712 and final diagnostics use all 500 documents/338 complete
 blocks:692224 input tokens/691886 predictions;1444 tail tokens excluded. Integer
 counts are pooled before division. A skipped update invalidates the match.
 
@@ -81,19 +95,19 @@ available for subsequent approved diagnostics.
 
 ## Frozen K050 RTX5090 benchmark
 
-One physical RTX5090 retimes two groups: the four retained lambda10 OL1/L1N
-Ph/P2 checkpoints plus Base, then the four fresh lambda20 counterparts plus
+One physical RTX5090 retimes two groups: the four retained lambda=10 OL1/L1N
+Ph/P2 checkpoints plus Base, then the four fresh lambda=20 counterparts plus
 Base. Three fresh full processes/group and one excluded smoke/group: six full
 processes. Five benchmark implementation files remain byte-identical to Run072.
 
-BF16 B1/T2048 uncached causal forward, all50304 logits, resident inputs. Primary
+BF16 B1/T2048 uncached causal forward, all 50304 logits, resident inputs. Primary
 synchronized-host latency includes gates/detection/packing and logits; one-time
-setup/staging/capture is excluded. Same64 inputs/seven passes/three processes
-give1344 paired observations per method/Base comparison within a group.
+setup/staging/capture is excluded. Same 64 inputs/seven passes/three processes
+give 1344 paired observations per method/Base comparison within a group.
 Cross-lambda timing compares separate process groups on the same GPU; it is
 not a within-process paired lambda effect.
 
-Every checkpoint qualifies over all338 blocks against its own native eager:
+Every checkpoint qualifies over all 338 blocks against its own native eager:
 atol.25,rtol.02,relativeL2<=.02,lossdifference<=.001. TF32 and reduced-BF16
 reductions stay disabled. Base's fastest qualified same-session mode is the
 practical comparator; native eager is the application baseline. No-skip is a
@@ -108,8 +122,8 @@ complete qualification captures. MMA bypass is arithmetic accounting.
 
 The proposal uses two Secure A100-SXM4-80GB GPUs in two independent waves, then
 one available Secure/Community RTX5090 within the quoted envelope. Processes
-detach and persist under /workspace. Exact lambda20 CUDA preflights must pass
-before scientific updates. Normal monitoring uses600-second PowerShell sleeps,
+detach and persist under /workspace. Exact lambda=20 CUDA preflights must pass
+before scientific updates. Normal monitoring uses 600-second PowerShell sleeps,
 shortened at completion or a declared warning.
 
 The provider deadline uses independent Windows Task Scheduler, with exact owned
