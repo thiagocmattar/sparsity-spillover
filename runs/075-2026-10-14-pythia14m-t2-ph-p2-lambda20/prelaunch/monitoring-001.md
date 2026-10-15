@@ -54,3 +54,14 @@ agreed checkpoints/diagnostics/control logs must pass locally before Pod deletio
   then recovered; cancelled duplicate raw retry is recorded intransport-002.
   Original pinned setup installed and verified1415 identities; K050 compiling.
   Lambda10/20 job bundles copied/hash-verified and readiness markers published.
+- 02:26:31UTC: setup/precompile complete, both job markers ready; lambda10 smoke
+  running on the same UUID. 02:37:30UTC: three lambda10 full processes complete,
+  lambda20 smoke qualified and first full process running. Normal interval600s
+  shortened to450s for the projected complete-queue window.
+- 02:46:07UTC: all six full processes complete, terminal exit0;78 benchmark files
+  and three closed control files subsequently copied/hash-verified. Complete
+  evidence audit passed; all graph modes have30 checkpoint/process checks each
+  over338 blocks with zero failures. Tables exported10/60/760 rows. RTX Pod
+  deleted/read-back absent at02:48:55UTC and guard retired. All owned compute gone.
+  Final duration/rate plus storage-allowance projectionUSD11.2793 withinUSD22;
+  latest postedUSD8.456191 is incomplete (RTX not posted). See cost-closeout-001.
