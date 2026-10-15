@@ -1,0 +1,36 @@
+# Run076 local verification
+
+- Full bootstrap suite:242 passed (`python -m pytest tests -q`, CPU).
+- Run076 training suite:13 passed. All four exact six-layer h/z gate ports,
+  post-gate pressure capture/normalization atlambda50, topology checkpoint
+  round-trip, complete validation/data-order invariants and atomic overflow.
+  Independent accumulated L1N scalar-objective oracle checks parameters and both
+  Adam moments for three updates. Independent OL1 oracle checks task-only moments,
+  conflict projection and budgeted correction atlambda50.
+- Benchmark suite:12 passed. Qualification/coverage/native-anchor checks, complete
+  retained negative evidence, unique finite timing pairing, method/sites/lambda/
+  budget consistency and process completeness. Historical fixtures are unchanged.
+- Real14M CPU FP32 smoke:four conditions passed atB1/T16/GAS1 using identical
+  random parameters and method-specific gradient/correction behavior. Capture:
+  [local-smoke.json](prelaunch/local-smoke.json).
+- Nine native CPU full-logit forwards and BF16 K050/no-skip installations passed:
+  five trained lambda20/Base references and four untrained development models,
+  B1/T16. Capture:[cpu-install.json](inference/prelaunch/cpu-install.json).
+- Lambda20 quartet/Base reference job sealed;1415 source/checkpoint/cache
+  identities verified, including1374 frozen archive source files. Benchmark CLI
+  accepts tokens20/50 directly; no legacy wrapper needed.
+- Scientific config comparison:only pressure weight20 to50 differs from Run075;
+  random step-zero bytes identical.41 own Python sources parse; five Bash and
+  five PowerShell scripts parse. All five frozen benchmark files are byte-identical
+  to Run072. Capture:[source audit](prelaunch/source-audit-001.json).
+- Production scheduled provider-stop/read-back scripts passed a local mock-CLI
+  Task Scheduler probe, exit0/stopped status; task retired. This verifies
+  independence from Codex, not a real provider stop. Capture:
+  [guard probe](prelaunch/guard-probe-001.json).
+- Runpodctl2.15.0 read-only authentication passed:the exact unrelated Pod ID/name
+  from the MCP inventory is readable through the CLI used by the stop guard.
+  No cloud mutations performed.
+
+CPU checks do not establish production CUDA FP16 fit, throughput or custom-kernel
+qualification. The four exact CUDA preflights and full RTX5090 checks occur only
+after launch approval, using unchanged scientific inputs and tolerances.
