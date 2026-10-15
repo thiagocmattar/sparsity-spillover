@@ -11,8 +11,12 @@ PhOL1 5.2411453371, PhL1N 5.8629284808. P2 completed712 updates without skips:
 OL1 loss5.6386935640, L1N loss5.8958858992. All248 condition files,48 models/
 12 resume states and18 terminal controls locally SHA-verified; full scientific
 cohort verifier passed. Training Pod deleted/read-back absent12:50:52UTC; guard
-retired. RTX5090 stock is NONE in both tiers in catalog-004; waiting without
-owned compute. See results/STATUS.md and native FP16 training tables.
+retired. Secure RTX5090 stock returned in catalog-005. Owned benchmark
+Pod`js9xcqovb4gwwe` started13:04:15.074UTC atUSD1.19/hour in EUR-NO-1;
+independent stop Ready at14:34:15.074UTC. Reference bundle verified, environment
+setup active, both lambda jobs staging. Read-only status labels corrected to20/50
+before first RTX status use; no training/benchmark input or frozen code changed.
+See results/STATUS.md and native FP16 training tables.
 
 Fresh lambda50 preflights: medians PhOL1 5.7491s, PhL1N 5.7365s,
 P2OL1 5.9063s, P2L1N 5.8806s. Six complete FP16 boundaries per condition,

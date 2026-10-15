@@ -3,7 +3,7 @@ from pathlib import Path
 import json,datetime,subprocess
 run=Path('/workspace/sparsity-spillover/runs/076-2026-10-15-pythia14m-t2-ph-p2-lambda50/inference')
 control=Path('/workspace/run076-control')
-out={'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'venv_python':Path('/tmp/run076-latency-venv/bin/python').exists(),'flags':{p:(run/'runtime'/p).exists() for p in ('setup-complete','precompile-ready','job-ready-10','job-ready-20')}}
+out={'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'venv_python':Path('/tmp/run076-latency-venv/bin/python').exists(),'flags':{p:(run/'runtime'/p).exists() for p in ('setup-complete','precompile-ready','job-ready-20','job-ready-50')}}
 q=run/'runtime/queue-status.json'
 out['queue']=json.loads(q.read_text()) if q.exists() else None
 out['pipeline_exit']=(control/'pipeline.exit').read_text().strip() if (control/'pipeline.exit').exists() else None
