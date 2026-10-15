@@ -31,3 +31,11 @@ agreed checkpoints/diagnostics/control logs must pass locally before Pod deletio
   P2 wave follows. Remaining complete ETC2.7–3.2h, excluding benchmark stock wait.
   Read-only helper26_monitor_training.ps1 also checks the scheduled task at each
   normal interval; no scientific runtime/code identity change.
+- 00:01–00:46UTC: Ph progressed130 to594/596 updates, throughput about365k
+  tokens/s; finite/no skipped updates. Every scheduled guard read-back Ready.
+- 00:59:41UTC: both Ph conditions completed712 updates. P2 OL1/L1N atstep6,
+  losses10.4946/10.6843 and355763/357007 tokens/s. All Ph artifacts streamed
+  directly and every124 member hashes verified; per-attempt scientific checks
+  passed locally. Canonical full-validation losses5.235405 OL1/5.639795 L1N;
+  both exceed theirlambda10 losses. Keep the result descriptive; latency pending.
+  Remaining complete ETC1.4–1.8h, excluding benchmark stock wait.

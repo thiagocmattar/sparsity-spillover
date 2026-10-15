@@ -5,8 +5,11 @@ Training Pod `niztzucl7pbavv` was created at2026-10-14 23:25:02.008 UTC in US-MD
 with two A100s atUSD3.58/hour. Independent scheduled stop is armed through
 2026-10-15 04:25:02.008 UTC, preserving the80GB volume. All four exactlambda20 CUDA
 preflights passed; captures are locally hash-verified and the local source/ETC
-validator agrees. Ph OL1/L1N training started at23:48UTC, with P2 queued next.
-Final results/RTX5090 qualification remain pending. See [launch definition](LAUNCH.md),
+validator agrees. Both Ph methods completed712 updates; all124 transferred files
+including24 models/six resume states are locally hash/scientific-verified.
+Ph FP16 validation loss5.235405 OL1/5.639795 L1N; P2 training started00:58UTC.
+The [partial Ph snapshot](results/training-ph-snapshot-001.json) separates these
+canonical FP16 results from pending BF16 latency/MMA evidence. See [launch definition](LAUNCH.md),
 [verification](TESTS.md), [design confirmation](prelaunch/design-001.json),
 [launch approval](prelaunch/approval-001.json) and [training lease](prelaunch/lease-training-a-001.json).
 
