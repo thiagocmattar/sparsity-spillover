@@ -5,6 +5,11 @@ Compact current state; full history belongs to numbered runs and analyses.
 
 ## Current status
 
+[Analysis046](../analyses/046-2026-10-18-t2-ph-p2-lambda-closeout/README.md)
+closes the measured14M Ph/P2 OL1/L1N lambda1/1.5/2/5/10/20/50 step:28 points
+plus Base, the requested loss/sparsity/MMA table and one five-panel PDF. Uses
+FP16 loss/BF16 counters and marks lambda50 P2 L1N's unqualified K050 diagnostic.
+
 [Run076](../runs/076-2026-10-15-pythia14m-t2-ph-p2-lambda50/results/REPORT.md)
 completed four 14M lambda50/kappa0 conditions and six matched RTX5090 processes
 with retimed lambda20/Base. K050 qualifies three new checkpoints; P2 L1N fails
