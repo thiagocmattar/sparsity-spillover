@@ -1,0 +1,130 @@
+"""Apply the user-approved, exact-byte frozen checkpoint deduplication plan."""
+from datetime import datetime, timezone
+import hashlib
+import json
+import os
+from pathlib import Path
+import stat
+import time
+import uuid
+
+work = Path(__file__).resolve().parent
+root = work.parents[1]
+proposal = json.loads((work / "proposed-frozen-checkpoint-dedup.json").read_text())
+inventory = json.loads((work / "large-files-with-identities.json").read_text())
+aliases = {}
+for item in inventory:
+    aliases.setdefault(item["identity"], []).append(item["path"])
+groups = sorted(proposal["plan"], key=lambda group: (len(group["replacement_paths"]), group["bytes"]))
+assert proposal["status"] == "proposal_only_no_deduplication_performed"
+
+
+def resolve(relative):
+    path = Path(relative)
+    assert not path.is_absolute() and ".." not in path.parts and path.parts[0] == "runs"
+    return Path("\\\\?\\" + str(root / path))
+
+
+def digest(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def identity(path):
+    value = path.stat()
+    return f"{value.st_dev}:{value.st_ino}"
+
+
+started = time.monotonic()
+state = {"status": "running", "started_utc": datetime.now(timezone.utc).isoformat(), "pid": os.getpid(),
+         "groups_total": len(groups), "groups_done": 0, "files_total": proposal["replacement_file_count"],
+         "files_done": 0, "bytes_verified": 0, "allocated_bytes_recovered": 0}
+
+
+def save():
+    state["elapsed_seconds"] = time.monotonic()-started
+    temporary = work / "dedup-progress.tmp"
+    temporary.write_text(json.dumps(state, indent=2))
+    temporary.replace(work / "dedup-progress.json")
+
+
+save()
+with (work / "dedup-receipts.jsonl").open("x", encoding="utf-8", buffering=1) as receipts:
+    for group in groups:
+        primary = resolve(group["retained_primary"])
+        state["current_group"] = group["retained_primary"]
+        save()
+        backups = []
+        active_stage = None
+        primary_original = primary.stat()
+        primary_identity = identity(primary)
+        canonical_record = {"kind": "group_start", "primary": group["retained_primary"], "sha256": group["sha256"],
+                            "primary_original_identity": primary_identity, "primary_original_mtime_ns": primary_original.st_mtime_ns,
+                            "primary_original_attributes": primary_original.st_file_attributes,
+                            "primary_original_aliases": aliases[primary_identity]}
+        receipts.write(json.dumps(canonical_record)+"\n")
+        try:
+            assert primary_original.st_size == group["bytes"] and digest(primary) == group["sha256"]
+            state["bytes_verified"] += group["bytes"]
+            os.chmod(primary, stat.S_IREAD | stat.S_IWRITE)
+            for target in group["replacement_paths"]:
+                path = resolve(target["path"])
+                before = path.stat()
+                assert identity(path) == target["identity"] and before.st_size == group["bytes"]
+                assert before.st_mtime_ns == target["mtime_ns"]
+                assert digest(path) == group["sha256"], target["path"]
+                state["bytes_verified"] += group["bytes"]
+                token = uuid.uuid4().hex
+                backup = path.with_name(".dedup-backup-"+token)
+                stage = path.with_name(".dedup-link-"+token)
+                assert not backup.exists() and not stage.exists()
+                # The original bytes remain allocated until the whole group has passed.
+                os.link(path, backup)
+                backups.append((path, backup, target))
+                receipts.write(json.dumps({"kind": "backup_created", "path": target["path"], "backup": str(backup),
+                                           "original_mtime_ns": before.st_mtime_ns, "original_attributes": before.st_file_attributes,
+                                           "sha256": group["sha256"]})+"\n")
+                os.chmod(path, stat.S_IREAD | stat.S_IWRITE)
+                os.link(primary, stage)
+                active_stage = stage
+                assert identity(stage) == primary_identity
+                os.replace(stage, path)
+                active_stage = None
+                assert identity(path) == primary_identity and digest(path) == group["sha256"]
+                state["bytes_verified"] += group["bytes"]
+                state["files_done"] += 1
+                receipts.write(json.dumps({"kind": "path_verified", "path": target["path"], "primary": group["retained_primary"],
+                                           "sha256_before": group["sha256"], "sha256_after": group["sha256"],
+                                           "original_mtime_ns": before.st_mtime_ns, "original_attributes": before.st_file_attributes,
+                                           "backup": str(backup)})+"\n")
+                save()
+            assert digest(primary) == group["sha256"]
+            state["bytes_verified"] += group["bytes"]
+            os.chmod(primary, stat.S_IREAD)
+            assert all(resolve(item["path"]).stat().st_file_attributes & 1 for item in group["replacement_paths"])
+            for path, backup, target in backups:
+                backup.unlink()
+                state["allocated_bytes_recovered"] += target["allocated_bytes"]
+            receipts.write(json.dumps({"kind": "group_complete", "primary": group["retained_primary"], "sha256": group["sha256"],
+                                       "replacement_paths": len(backups), "read_only": True})+"\n")
+            state["groups_done"] += 1
+            save()
+        except Exception as exc:
+            # Recover each original directory entry from its retained original bytes.
+            if active_stage is not None and active_stage.exists():
+                os.chmod(active_stage, stat.S_IREAD | stat.S_IWRITE)
+                active_stage.unlink()
+            for path, backup, target in reversed(backups):
+                if backup.exists():
+                    os.chmod(path, stat.S_IREAD | stat.S_IWRITE)
+                    os.replace(backup, path)
+                    if target["file_attributes"] & 1:
+                        os.chmod(path, stat.S_IREAD)
+            os.chmod(primary, stat.S_IREAD if primary_original.st_file_attributes & 1 else stat.S_IREAD | stat.S_IWRITE)
+            state["status"] = "failed_current_group_rolled_back"
+            state["error"] = str(exc)
+            save()
+            raise
+state["status"] = "complete"
+save()
+print(json.dumps(state), flush=True)
