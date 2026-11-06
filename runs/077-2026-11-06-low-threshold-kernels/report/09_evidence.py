@@ -89,7 +89,14 @@ def main():
             'diagnostic_source':record(diagnostic_folder/'diagnostics.json', args.artifacts)}
     if len(source_identities) != 1:
         raise ValueError('Scientific source identity changed within final cohort')
+    base_references = {}
+    for size in ('31m', '70m'):
+        base = [r for r in table['rows'] if r['size']==size and r['kappa'] is None]
+        base_references[size] = {'native':next(r for r in base if r['mode']=='native'),
+                                 'efficient_dense':next(r for r in base if r['mode']=='dense'),
+                                 'strongest_qualified':min((r for r in base if r['qualified']), key=lambda r:r['latency_ms'])}
     write(args.output/'evidence.json', {'conditions':evidence, 'sources':sources,
+          'base_references':base_references,
           'gpu_uuid':table['gpu_uuid'], 'policy_sha256_by_size':policy_by_size,
           'method':'Seven paired log-ratios averaged per input; jointly resample 64 shared input identities and three processes, 4000 draws, seed2514. This is conditional on the measured checkpoints, inputs and physical GPU, not training-seed or hardware-population uncertainty.',
           'work_scope':'Padded tensor-core work of selected sparse projections only. Vendor/dense instruction counts are unmeasured. Work bypass is neither a model-wide speedup nor a directly sampled hardware instruction count.',

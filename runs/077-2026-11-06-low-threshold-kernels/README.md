@@ -140,3 +140,25 @@ module resolution only. Projection kernels, thresholds and arithmetic are
 unchanged. The earlier 31M smoke predates this import repair. The original
 unused bundle is retained locally as `input-001-pre-import-fix.tar`; the
 current bundle receipt identifies the rebuilt launch package.
+
+## Post-hoc explanation of rejected candidates
+
+After the 31M screen selected dense at all twelve sites, an additional diagnostic
+was prepared in `report/12_candidate_diagnostics.py`. It examines each site's
+already frozen development winner, its conversion-preserving no-skip control,
+and its already fixed dense comparator. The identical rule applies to 70M.
+It reuses all original 32 training blocks at each of kappa0/.01/.05; it does not
+select a replacement, change thresholds, or use validation for tuning.
+Actual conversion buffers are checked against the independent support oracle,
+with paired component timing and separate CUPTI conversion/consumer traces.
+This is a post-hoc explanation within the approved work/bypass diagnostics,
+not part of the original selection evidence. It runs sequentially only after
+the complete main cohort, on the same GPU and within the existing deadline
+and cost cap. No-skip consumes original gated X at full K while retaining
+conversion, so its contrast is not an isolated change in MMA instructions.
+
+`report/11_structure.py` separately derives counterfactual packed work from
+the retained complete support histograms, including rejected candidates.
+These estimates are labeled as such and are distinct from checked runtime
+buffers or hardware counters. Its work arithmetic passed45 synthetic checks
+against the independent operand oracle, including dense and all-zero inputs.
