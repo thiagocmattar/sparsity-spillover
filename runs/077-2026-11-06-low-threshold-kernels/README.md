@@ -1,0 +1,140 @@
+# Run077: lower-threshold T2/Ph execution at 31M and 70M
+
+Status: implementation and prelaunch verification. Design approved 6 November
+2026. The user clarified that comparable loss means preserving the existing
+lower-threshold checkpoint loss, not repairing the training penalty versus Base.
+RunPod use is authorized in principle; the concrete launch envelope is presented
+after implementation/tests, under the repository's separate launch confirmation.
+
+## Question and retained inputs
+
+Can a loss-preserving sparse projection implementation improve complete-forward
+latency over native PyTorch and the strongest retained implementation at low
+thresholds? Prioritize kappa0/.01/.05. Evaluate all five existing thresholds
+0/.01/.05/.1/.5 plus Base at both sizes; retain negative and unqualified results.
+
+31M comes from Run054 (D256,FFN1024,L6,H8,head32). 70M comes from Run043/046
+(D512,FFN2048,L6,H8,head64), with verified Run045/047 benchmark copies and Run018
+Base. Pinned architecture revisions, random initialization/seed1234, training
+order/seed1234 and checkpoint metadata are retained. These are random-pretrained
+step712 models, not released pretrained weights. The original budget was
+1,493,172,224 input tokens, 1024 sequences/update, T2048. Fused task-only AdamW,
+betas(.9,.95),epsilon1e-8,decay.1 excluding bias/LN,gradient clipping1,
+peak/minimum LR .001/.0001 and 1% warmup/cosine are unchanged historical inputs.
+Dynamic FP16 training used FP32 parameters/moments. No new optimizer updates.
+
+T2 is HZ, not historical A2. One-sided h/z gates keep equality; h replaces GELU;
+post-gate h-only OL1 has lambda1/trust budget1. Base retains GELU and no gates or
+pressure. No extra clipping, new thresholds, retraining, or approximate pruning.
+
+`01_prepare.py` checks all12 model-file hashes against retained timing manifests,
+retains checkpoint metadata, verifies the full MiniPile train/validation cache
+hashes and saves training blocks0:128 for kernel development. Validation retains
+all500 documents:338 complete blocks,692224 input tokens,691886 predictions,
+1444 excluded tail tokens. Data/tokenizer revisions remain those in research/DATA.
+
+## Why this run is needed
+
+The final paper's scale frontier uses opt073 at70M, not the later qualified
+Run051 sparse_c. Run051 already beats native Base at low thresholds; most of
+its gain comes from dense optimization. This run must beat that stronger result,
+not present it as new. At31M, Run065 shows the joint output stage is slower than
+native and its kappa0 short-row prepass completes no rows. These motivate
+independent h/z policies and efficient dense fallbacks, not a promised speedup.
+
+The affected paper claim is size-dependent kernel efficiency in the cross-scale
+quality/latency figure and kernel appendix. Operational comparisons keep the
+trained scalar gates; this is not the later14M corner-tile intervention. No
+manuscript edits or finding promotion are authorized automatically.
+
+## Implemented search and measurements
+
+`kernels.py` implements two exact sparse representations. Packed union stores
+active feature indices and gated row values together; its consumer avoids
+re-reading and re-gating the original activation. Block lists retain contiguous
+16-feature chunks and skip wholly empty chunks. Both rebuild conversion buffers
+on every forward. Neither truncates a support list. Row groups4/8/16 and output
+tiles64/128 yield12 new candidates, alongside3 dense and3 historical union
+controls. The 18-candidate list is fixed; further scientific search changes
+after execution need a new numbered run.
+
+`03_screen.py` observes actual joint inputs on training blocks0:16 (development)
+and64:80 (confirmation), across kappa0/.01/.05. Per size/site/layer, minimax
+development performance proposes one sparse choice. It must be at least5%
+faster than the fixed efficient dense choice at every threshold/split, with
+component qualification. Confirmation can veto, not select a new sparse winner.
+One policy is frozen across the complete threshold cohort. A dense fallback is
+an acceptable negative sparse result. No validation-based tuning.
+
+`04_benchmark.py` retains native eager as the numerical anchor and seven paired
+graph modes: native, previous, efficient dense, new, conversion-preserving
+no-skip, h-dense, z-dense. Base receives the same efficient dense policies with
+gates disabled.31M keeps Run054's other components;70M keeps Run051's scaffold.
+Dense optimization, sparse benefit and implementation-transfer benefit are
+separately attributable. Whole-forward host timing is primary; CUPTI traces are
+separate diagnostics and never rescaled into host totals.
+
+BF16,FP32 accumulation,TF32/reduced BF16 reductions disabled,B1/T2048,uncached
+full50304-vocabulary logits. Timing includes gates, scans, packing, indices,
+projections and output writes; compilation/static weight layout preparation,
+capture and equal input staging are excluded. Three fresh processes,64 fixed
+inputs,7 paired passes give1344 samples/mode/checkpoint. Replicate order reverses
+between rounds. One physical RTX5090 for the full final cohort.
+
+Every mode is checked on all338 blocks against its own native eager checkpoint:
+per-logit .25+.02*abs(reference),relativeL2<=.02,absolute pooled loss delta<=.001,
+finite outputs. Canonical FP16 loss stays distinct from BF16 inference loss.
+Failure remains recorded and cannot produce a usable speedup claim.
+
+`diagnostics.py` collects complete-validation h/z exact/near-zero counts at
+.001/.01,RMS/L2,row/union/tile occupancy, per-parameter weight norms, logical
+h/z products and padded tensor-core positions. Actual metadata lists are checked
+against independent support masks. Counters are pooled before division. PTX,
+LLVM and register/compiler metadata are retained. Work bypass is not a direct
+hardware instruction sample or memory-traffic measurement; mapping it to MMA
+instructions requires inspection of the retained compiled path. Canonical
+model-wide R_model and training gradient/OL1 histories remain in source runs;
+they are not inferred anew from checkpoint inference.
+
+Success target: >=5% full-forward improvement over the strongest prior qualified
+implementation, also faster than native Base, at a low threshold and unchanged
+checkpoint loss. All raw deltas and process variation will be reported even
+below the target. A sparse-execution claim additionally requires improvement
+over the efficient matched dense control. Stop after the bounded search or
+the cost/time cutoff if gains fail qualification or disappear end-to-end.
+An unsuccessful search does not prove all possible kernels uncompetitive.
+
+## Execution and retention
+
+`05_execute.py` runs one detached sequential pipeline with an exclusive GPU
+lock and a20-minute retrieval reserve. `06_setup.sh` pins the retained runtime
+under /workspace. `07_cloud.py` scopes upload/status/retrieval to one owned Pod,
+verifies the archive and every member, and never creates or deletes resources.
+`08_reduce.py` requires the complete12x3 final cohort, oneGPU UUID, stable
+selection identities and full quality coverage. It preserves all thresholds,
+qualification failures and strong Base references.
+
+Retain checkpoints locally unchanged; transfer12 final models/configs (about
+2.42GB) plus validation/training sample and frozen sources (about2.49GB total).
+Return logs, raw timing pairs, selections, failures, full-validation numerical
+checks/counters, profiles, compiler artifacts, source/runtime identities and
+hash inventory. No training cache, optimizer states or new checkpoints are
+needed remotely. Hash-verify all agreed artifacts before Pod deletion. Existing
+Pods and network volumes are unrelated and untouched.
+
+Run-local PDF figures/observations and rebuttal interpretation follow verified
+execution. Plot quality on X, latency on Y, one panel with all requested
+thresholds and references. No result or improvement is claimed by preparation.
+
+See `prelaunch/launch-proposal.md` and `prelaunch/verification.json` for actual
+test results, representative fit, ETC and proposed spend before launch.
+
+Prelaunch integration repair: `local-benchmark70-001` passed its numerical
+checks but failed when Python resolved `diagnostics` to Run049's historical
+module. The benchmark now loads the run-local diagnostic module by explicit
+path and unique name. A fresh training-only selection and smoke verify the
+repair; the original failed attempt remains retained. This changes diagnostic
+module resolution only. Projection kernels, thresholds and arithmetic are
+unchanged. The earlier 31M smoke predates this import repair. The original
+unused bundle is retained locally as `input-001-pre-import-fix.tar`; the
+current bundle receipt identifies the rebuilt launch package.
