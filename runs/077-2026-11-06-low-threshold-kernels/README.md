@@ -1,10 +1,12 @@
 # Run077: lower-threshold T2/Ph execution at 31M and 70M
 
-Status: implementation and prelaunch verification. Design approved 6 November
+Status: launch approved; cloud transfer and execution in progress. Design approved 6 November
 2026. The user clarified that comparable loss means preserving the existing
 lower-threshold checkpoint loss, not repairing the training penalty versus Base.
-RunPod use is authorized in principle; the concrete launch envelope is presented
-after implementation/tests, under the repository's separate launch confirmation.
+The user approved the concrete eight GPU-hour / USD12 launch envelope and
+subsequently reaffirmed the RTX5090 requirement. The absolute backstop remains
+7 November 2026 at01:52UTC (6 November22:52Sao Paulo), including infrastructure
+retries. See `prelaunch/infrastructure-notes.md` for the actual launch history.
 
 ## Question and retained inputs
 
