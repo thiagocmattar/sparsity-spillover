@@ -6,6 +6,9 @@ import shlex
 import subprocess
 import tarfile
 import time
+import os
+import tomllib
+import urllib.request
 import paramiko
 from runio import ROOT, read, write, sha, verify
 
@@ -26,7 +29,22 @@ def connect():
     pod = json.loads(subprocess.check_output(["runpodctl", "pod", "get", lease["id"]], text=True))
     if pod["id"] != lease["id"] or pod["name"] != "run077-low-threshold-001":
         raise ValueError("Pod ownership mismatch")
-    info = json.loads(subprocess.check_output(["runpodctl", "ssh", "info", lease["id"]], text=True))
+    discovered = subprocess.run(["runpodctl", "ssh", "info", lease["id"]], capture_output=True, text=True)
+    info = json.loads(discovered.stdout or "{}")
+    if not info.get("ip") or not info.get("port"):
+        # CLI 3.1.0 may report no container while REST v2 exposes a running SSH port.
+        config = tomllib.loads((Path.home()/".runpod/config.toml").read_text())
+        key = os.environ.get("RUNPOD_API_KEY") or config["apikey"]
+        request = urllib.request.Request("https://api.runpod.io/v2/pods/"+lease["id"],
+                                         headers={"Authorization": "Bearer "+key})
+        with urllib.request.urlopen(request, timeout=30) as response:
+            live = json.load(response)
+        if live["id"] != lease["id"] or live["name"] != pod["name"]:
+            raise ValueError("REST SSH discovery ownership mismatch")
+        port = next(p for p in live["runtime"]["ports"] if p["private"] == 22 and p["type"] == "tcp")
+        info = {"ip": port["ip"], "port": port["public"]}
+        write(ROOT / "prelaunch/ssh-discovery.json", {**info, "pod_id": live["id"],
+              "source": "REST v2 fallback; CLI ssh info reported no ready container"})
     client = paramiko.SSHClient()
     known = ROOT / "prelaunch/known_hosts"
     known.touch(exist_ok=True)
