@@ -71,7 +71,7 @@ def main():
             output.setdefault(cid,{})['validation'] = summarize(read(path)['activations'],size)
             sources.append(record(path,args.artifacts))
     write(args.output,{'conditions':output,'sources':sources,'script':record(Path(__file__)),
-          'scope':'Actual observed support; counterfactual packed-union work for GM4/8/16, BK32, padded M16. N is divisible by both tested output tiles. Counts pooled before ratios. These are not runtime buffer checks for rejected candidates, not hardware MMA counters and not model-wide work. Nonempty 16-feature chunk fraction excludes the additional BK32 rounding of block-list consumers. No timing or policy selected from validation.'})
+          'scope':'Actual observed support: training operands come from the previous implementation used during selection; validation operands come from the new frozen policy. Counterfactual packed-union work for GM4/8/16, BK32, padded M16. N is divisible by both tested output tiles. Counts pooled before ratios. These are not runtime buffer checks for rejected candidates, not hardware MMA counters and not model-wide work. Nonempty 16-feature chunk fraction excludes the additional BK32 rounding of block-list consumers. No timing or policy selected from validation.'})
     print(args.output)
 
 

@@ -1,0 +1,92 @@
+# Lower-threshold kernel comparison
+
+BF16, B1/T2048, full50304 logits, RTX5090; three fresh processes, 1344 paired samples per mode/checkpoint. Full338-block numerical qualification. Loss is BF16 and differs from canonical FP16 paper loss.
+
+| Size | kappa | Mode | Loss | ms | x native Base | Qualified |
+|---|---:|---|---:|---:|---:|:---:|
+| 31m | None | native | 4.567768 | 0.911776 | 1.000 | True |
+| 31m | None | previous | 4.567768 | 1.049060 | 0.869 | True |
+| 31m | None | dense | 4.567768 | 0.655680 | 1.391 | True |
+| 31m | None | new | 4.567768 | 0.655777 | 1.390 | True |
+| 31m | None | no_skip | 4.567768 | 0.655969 | 1.390 | True |
+| 31m | None | h_dense | 4.567768 | 0.656233 | 1.389 | True |
+| 31m | None | z_dense | 4.567768 | 0.655877 | 1.390 | True |
+| 31m | 0.0 | native | 4.691256 | 0.950997 | 0.959 | True |
+| 31m | 0.0 | previous | 4.691256 | 0.963710 | 0.946 | True |
+| 31m | 0.0 | dense | 4.691256 | 0.639641 | 1.425 | True |
+| 31m | 0.0 | new | 4.691256 | 0.639938 | 1.425 | True |
+| 31m | 0.0 | no_skip | 4.691256 | 0.640311 | 1.424 | True |
+| 31m | 0.0 | h_dense | 4.691256 | 0.640100 | 1.424 | True |
+| 31m | 0.0 | z_dense | 4.691256 | 0.639689 | 1.425 | True |
+| 31m | 0.01 | native | 4.703772 | 0.950303 | 0.959 | True |
+| 31m | 0.01 | previous | 4.703772 | 0.957733 | 0.952 | True |
+| 31m | 0.01 | dense | 4.703772 | 0.639063 | 1.427 | True |
+| 31m | 0.01 | new | 4.703772 | 0.639465 | 1.426 | True |
+| 31m | 0.01 | no_skip | 4.703772 | 0.639841 | 1.425 | True |
+| 31m | 0.01 | h_dense | 4.703772 | 0.639534 | 1.426 | True |
+| 31m | 0.01 | z_dense | 4.703772 | 0.639184 | 1.426 | True |
+| 31m | 0.05 | native | 4.705319 | 0.950413 | 0.959 | True |
+| 31m | 0.05 | previous | 4.705316 | 0.910354 | 1.002 | True |
+| 31m | 0.05 | dense | 4.705319 | 0.639025 | 1.427 | True |
+| 31m | 0.05 | new | 4.705319 | 0.639413 | 1.426 | True |
+| 31m | 0.05 | no_skip | 4.705319 | 0.639810 | 1.425 | True |
+| 31m | 0.05 | h_dense | 4.705319 | 0.639633 | 1.425 | True |
+| 31m | 0.05 | z_dense | 4.705319 | 0.639139 | 1.427 | True |
+| 31m | 0.1 | native | 4.759870 | 0.950658 | 0.959 | True |
+| 31m | 0.1 | previous | 4.759871 | 0.851505 | 1.071 | True |
+| 31m | 0.1 | dense | 4.759870 | 0.639201 | 1.426 | True |
+| 31m | 0.1 | new | 4.759870 | 0.639547 | 1.426 | True |
+| 31m | 0.1 | no_skip | 4.759870 | 0.639998 | 1.425 | True |
+| 31m | 0.1 | h_dense | 4.759870 | 0.639681 | 1.425 | True |
+| 31m | 0.1 | z_dense | 4.759870 | 0.639441 | 1.426 | True |
+| 31m | 0.5 | native | 5.222517 | 0.950865 | 0.959 | True |
+| 31m | 0.5 | previous | 5.222517 | 0.636580 | 1.432 | True |
+| 31m | 0.5 | dense | 5.222517 | 0.639384 | 1.426 | True |
+| 31m | 0.5 | new | 5.222517 | 0.641187 | 1.422 | True |
+| 31m | 0.5 | no_skip | 5.222517 | 0.640367 | 1.424 | True |
+| 31m | 0.5 | h_dense | 5.222517 | 0.639847 | 1.425 | True |
+| 31m | 0.5 | z_dense | 5.222517 | 0.639539 | 1.426 | True |
+| 70m | None | native | 4.107690 | 1.607152 | 1.000 | True |
+| 70m | None | previous | 4.107690 | 1.241784 | 1.294 | True |
+| 70m | None | dense | 4.107690 | 1.270017 | 1.265 | True |
+| 70m | None | new | 4.107690 | 1.270828 | 1.265 | True |
+| 70m | None | no_skip | 4.107690 | 1.270459 | 1.265 | True |
+| 70m | None | h_dense | 4.107690 | 1.272201 | 1.263 | True |
+| 70m | None | z_dense | 4.107690 | 1.270527 | 1.265 | True |
+| 70m | 0.0 | native | 4.136368 | 1.653125 | 0.972 | True |
+| 70m | 0.0 | previous | 4.136335 | 1.198821 | 1.341 | True |
+| 70m | 0.0 | dense | 4.136368 | 1.237748 | 1.298 | True |
+| 70m | 0.0 | new | 4.136329 | 1.193360 | 1.347 | True |
+| 70m | 0.0 | no_skip | 4.136368 | 1.498321 | 1.073 | True |
+| 70m | 0.0 | h_dense | 4.136368 | 1.238989 | 1.297 | True |
+| 70m | 0.0 | z_dense | 4.136329 | 1.194245 | 1.346 | True |
+| 70m | 0.01 | native | 4.157417 | 1.652954 | 0.972 | True |
+| 70m | 0.01 | previous | 4.157407 | 1.191844 | 1.348 | True |
+| 70m | 0.01 | dense | 4.157417 | 1.237853 | 1.298 | True |
+| 70m | 0.01 | new | 4.157411 | 1.188913 | 1.352 | True |
+| 70m | 0.01 | no_skip | 4.157417 | 1.498206 | 1.073 | True |
+| 70m | 0.01 | h_dense | 4.157417 | 1.239163 | 1.297 | True |
+| 70m | 0.01 | z_dense | 4.157411 | 1.189832 | 1.351 | True |
+| 70m | 0.05 | native | 4.200080 | 1.652748 | 0.972 | True |
+| 70m | 0.05 | previous | 4.200074 | 1.166394 | 1.378 | True |
+| 70m | 0.05 | dense | 4.200080 | 1.237425 | 1.299 | True |
+| 70m | 0.05 | new | 4.200074 | 1.172369 | 1.371 | True |
+| 70m | 0.05 | no_skip | 4.200080 | 1.498010 | 1.073 | True |
+| 70m | 0.05 | h_dense | 4.200080 | 1.238810 | 1.297 | True |
+| 70m | 0.05 | z_dense | 4.200074 | 1.172795 | 1.370 | True |
+| 70m | 0.1 | native | 4.190061 | 1.652101 | 0.973 | True |
+| 70m | 0.1 | previous | 4.190054 | 1.153889 | 1.393 | True |
+| 70m | 0.1 | dense | 4.190061 | 1.236898 | 1.299 | True |
+| 70m | 0.1 | new | 4.190055 | 1.165522 | 1.379 | True |
+| 70m | 0.1 | no_skip | 4.190061 | 1.497497 | 1.073 | True |
+| 70m | 0.1 | h_dense | 4.190061 | 1.238365 | 1.298 | True |
+| 70m | 0.1 | z_dense | 4.190055 | 1.166122 | 1.378 | True |
+| 70m | 0.5 | native | 4.846478 | 1.650146 | 0.974 | True |
+| 70m | 0.5 | previous | 4.846478 | 1.129015 | 1.423 | True |
+| 70m | 0.5 | dense | 4.846478 | 1.235841 | 1.300 | True |
+| 70m | 0.5 | new | 4.846478 | 1.146272 | 1.402 | True |
+| 70m | 0.5 | no_skip | 4.846478 | 1.495824 | 1.074 | True |
+| 70m | 0.5 | h_dense | 4.846478 | 1.237102 | 1.299 | True |
+| 70m | 0.5 | z_dense | 4.846478 | 1.147055 | 1.401 | True |
+
+No-skip retains conversion overhead and is diagnostic. Native Base, strongest qualified Base, same-checkpoint native, efficient dense and previous implementations remain distinct comparisons. A positive sparse-versus-dense effect is required for a sparse-execution claim. Historical and new sessions are not pooled.

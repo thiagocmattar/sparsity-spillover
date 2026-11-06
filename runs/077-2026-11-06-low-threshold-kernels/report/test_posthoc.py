@@ -1,5 +1,6 @@
 """Independent checks of derived work and paired uncertainty."""
 from pathlib import Path
+import json
 import sys
 import numpy as np
 import pytest
@@ -10,6 +11,7 @@ from runio import module
 from work import oracle
 structure=module('run077_test_structure_report',ROOT/'report/11_structure.py')
 evidence=module('run077_test_evidence_report',ROOT/'report/09_evidence.py')
+mechanism=module('run077_test_mechanism_report',ROOT/'report/14_mechanism.py')
 
 
 @pytest.mark.parametrize('gm',[4,8,16])
@@ -46,3 +48,18 @@ def test_constant_paired_ratio_and_duplicates():
     assert result['crossed_process_input_95']==pytest.approx([2,2])
     with pytest.raises(ValueError,match='Duplicate'):
         evidence.paired_interval([data[0]+[data[0][0]],*data[1:]],'reference','candidate')
+
+
+def test_missing_profiler_launch_cannot_be_normalized_as_complete(tmp_path):
+    profiles={'sparse':{'replays':4,'kernels':{
+        'convert':{'count':4,'total_us':8.},'consume':{'count':4,'total_us':12.}}}}
+    (tmp_path/'compiler.json').write_text(json.dumps({'sparse':[{'name':'convert'},{'name':'consume'}]}))
+    (tmp_path/'profiles.json').write_text(json.dumps(profiles))
+    complete=mechanism.profile_parts(tmp_path)['sparse']
+    assert complete['complete'] and complete['instrumented_total_us']==5.
+    profiles['sparse']['kernels']['convert']={'count':3,'total_us':6.}
+    (tmp_path/'profiles.json').write_text(json.dumps(profiles))
+    missing=mechanism.profile_parts(tmp_path)['sparse']
+    assert not missing['complete']
+    assert missing['instrumented_total_us'] is None
+    assert missing['conversion_us'] is None and missing['consumer_us'] is None

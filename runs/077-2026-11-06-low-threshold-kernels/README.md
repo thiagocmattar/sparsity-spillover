@@ -1,7 +1,9 @@
 # Run077: lower-threshold T2/Ph execution at 31M and 70M
 
-Status: launch approved; cloud transfer and execution in progress. Design approved 6 November
-2026. The user clarified that comparable loss means preserving the existing
+Status: complete; all artifacts verified locally and the owned Pod deleted on
+6 November 2026. See [the observation](observations/001-low-threshold-execution.md)
+and [complete figure](figures/01-complete-quality-latency.pdf).
+Design approved 6 November 2026. The user clarified that comparable loss means preserving the existing
 lower-threshold checkpoint loss, not repairing the training penalty versus Base.
 The user approved the concrete eight GPU-hour / USD12 launch envelope and
 subsequently reaffirmed the RTX5090 requirement. The absolute backstop remains
@@ -162,3 +164,50 @@ the retained complete support histograms, including rejected candidates.
 These estimates are labeled as such and are distinct from checked runtime
 buffers or hardware counters. Its work arithmetic passed45 synthetic checks
 against the independent operand oracle, including dense and all-zero inputs.
+
+## Verified result and closeout
+
+The fixed search selected dense at all31M sites and existing union kernels at
+four70M h sites. Neither new packed/block family was selected. At31M kappa0,
+complete-forward latency is0.639938ms versus0.950997ms native PyTorch, with
+exact numerical output/loss equality; this is efficient dense fallback, not a
+sparse-execution gain. At70M kappa0 the revised policy is1.193360ms versus
+1.198821ms previous and1.653125ms native. Its0.456% gain versus previous falls
+below the5% target; kappa.01 gains0.246%, while.05/.1/.5 regress. Strong Base
+comparisons and every measured threshold remain in the observation.
+
+All792 cloud operator checks,2592 screen candidate cells,84 final cells across
+36 processes, and144 post-hoc component comparisons qualified. The full cohort
+contains112896 host timing observations and complete338-block qualification
+per mode/process.47 post-hoc analysis tests pass, including rejection of
+incomplete profiler launch counts. The prelaunch257-test bootstrap result
+remains in the verification records.
+
+All1915 returned files and the20,724,429-byte archive passed SHA256 verification.
+The main pipeline and both96-block post-hoc runs exited0. Post-hoc CUPTI traces
+at kappa.05 omit events (24/72 site sets); their time breakdowns are unavailable,
+not normalized from incomplete totals. The kappa0/.01 traces, primary host
+timing, numerical checks and work counters remain available. Hardware MMA
+counters were inaccessible; padded-work evidence is explicitly derived.
+
+Pod`h4rfgwde1n8767` was deleted and absence verified at21:16:43UTC. Its stop task
+was removed. The failed first Pod is also absent. No task-owned compute or
+independent network volume remains; unrelated stopped Pods/shared volumes were
+untouched. Provisional new-resource cost isUSD4.07, withinUSD12; theUSD2.85
+provider ledger at closeout is incomplete. See`prelaunch/billing-closeout.json`.
+
+Reproduce analysis from the retained local artifact tree:
+
+```powershell
+$run = 'runs/077-2026-11-06-low-threshold-kernels'
+$artifacts = "$run/transfer/verified-001/artifacts"
+.venv/Scripts/python.exe "$run/report/09_evidence.py" --artifacts $artifacts
+.venv/Scripts/python.exe "$run/report/11_structure.py" --artifacts $artifacts --output "$run/results/structure-evidence.json"
+.venv/Scripts/python.exe "$run/report/14_mechanism.py" --artifacts $artifacts
+.venv/Scripts/python.exe "$run/report/15_profile31.py" --artifacts $artifacts
+.venv/Scripts/python.exe "$run/report/10_plot.py"
+```
+
+These scripts never select a replacement policy. The PDF was rendered with
+Poppler and visually checked; all84 cells occupy one quality-X/latency-Y panel.
+The manuscript and promoted research findings remain unchanged.

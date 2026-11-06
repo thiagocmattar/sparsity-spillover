@@ -77,8 +77,19 @@ def main():
         actual = sum(v['padded_tensorcore_product_positions'] for v in sparse.values())
         logical_sparse = sum(v['logical_dense_products'] for v in sparse.values())
         logical_all = sum(v['logical_dense_products'] for v in diagnostic['work'].values())
+        checkpoint_rows = [r for r in table['rows'] if r['condition']==cid]
+        existing = min((r for r in checkpoint_rows if r['mode'] in ('native','previous') and r['qualified']),
+                       key=lambda r:r['latency_ms'])
+        new_row = next(r for r in checkpoint_rows if r['mode']=='new')
         evidence[cid] = {'contrasts':contrasts,
+            'strongest_existing_reference':existing,
+            'new_speedup_vs_strongest_existing':existing['latency_ms']/new_row['latency_ms'] if new_row['qualified'] else None,
             'max_abs_pooled_loss_delta_new':max(abs(r['loss']['new_graph']-r['loss']['native']) for r in runs),
+            'new_numerical_checks':{
+                'block_evaluations':sum(len(q['gates']['new_graph']) for q in qualities),
+                'max_abs_logit_error':max(g['max_abs'] for q in qualities for g in q['gates']['new_graph']),
+                'max_relative_l2':max(g['relative_l2'] for q in qualities for g in q['gates']['new_graph']),
+                'all_pass':all(g['pass'] for q in qualities for g in q['gates']['new_graph'])},
             'selected_sparse_sites':list(sparse), 'sparse_site_work':sparse,
             'sparse_site_padded_product_positions':actual,
             'sparse_site_same_tiling_dense_positions':denominator,

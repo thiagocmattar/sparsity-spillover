@@ -24,7 +24,7 @@ def main():
         'native':('Native PyTorch','#666666'),
         'previous':('Previous kernel','#E69F00'),
         'dense':('Efficient dense','#0072B2'),
-        'new':('New frozen policy','#D55E00'),
+        'new':('Selected policy','#D55E00'),
         'no_skip':('No-skip diagnostic','#CC79A7'),
         'h_dense':('h-dense ablation','#009E73'),
         'z_dense':('z-dense ablation','#56B4E9')}
@@ -34,7 +34,8 @@ def main():
     fig = plt.figure(figsize=(11.8, 7.0))
     ax = fig.add_axes([.085, .24, .66, .64])
     for size, style in styles.items():
-        for mode, (_, color) in modes.items():
+        for mode in sorted(modes, key=lambda name:name=='new'):
+            _,color=modes[mode]
             group = [r for r in rows if r['size']==size and r['mode']==mode]
             threshold = sorted((r for r in group if r['kappa'] is not None), key=lambda r:r['kappa'])
             ax.plot([r['loss_bf16'] for r in threshold], [r['latency_ms'] for r in threshold],
@@ -72,7 +73,7 @@ def main():
                   for k,marker in markers.items()]
     fig.legend(handles=thresholds, loc='lower left', bbox_to_anchor=(.085,.12),
                ncol=6, frameon=False, handletextpad=.4, columnspacing=1.2)
-    fig.text(.085,.07,'All 84 measured cells retained; overlapping Base routes may share markers. Error bars span three process geometric means.',fontsize=8.5)
+    fig.text(.085,.07,'All 84 cells retained; overlapping routes share markers, with selected policy on top. Bars span three process geometric means.',fontsize=8.5)
     fig.text(.085,.035,'Full validation: 500 documents / 338 blocks; 1,444-token tail excluded. 1,344 timing pairs per cell. GPU '+data['gpu_uuid'],fontsize=8)
     dest = ROOT/'figures/01-complete-quality-latency.pdf'
     dest.parent.mkdir(exist_ok=True)
