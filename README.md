@@ -1,5 +1,10 @@
 # Activation Sparsity Research
 
+This research thread closed on 7 December 2026. The
+[storage closeout](analyses/047-2026-11-09-storage-cleanup/README.md#december-closeout)
+records which local training artifacts were retired. The
+[submission supplement](suplementary.zip) contains the paper's companion code and measurements.
+
 Lean guided-research repository for studying activation pressure, exact-zero
 gates, logical product opportunities, and quality trade-offs in randomly
 initialized Pythia pretraining.

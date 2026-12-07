@@ -20,3 +20,31 @@ recorded for it.
 On 7 December 2026 the research thread closed. The owner authorized deletion
 of old trained models and checkpoints, superseding the November retention
 request. Historical run manifests describe the files at retrieval time.
+
+## December closeout
+
+The final Run077 research record and November audit were verified on GitHub
+at `65d3efb7` before the local cleanup. The deletion inventory covered loose
+files under `runs/`, `data/`, `tmp/`, `.tmp/` and `.pytest_tmp/`. Every selected
+path was Git-ignored. Each selected file was checked against its recorded NTFS
+identity, size and modification time before removal.
+
+| Removed from this checkout | File paths | Logical bytes |
+| --- | ---: | ---: |
+| Model weights, including initialization and temporary copies | 2,274 | 235,996,122,316 |
+| Optimizer, training and recovery states | 560 | 153,505,305,651 |
+| Tokenized MiniPile training and validation streams | 2 | 5,969,620,336 |
+| **Total** | **2,836** | **395,471,048,303** |
+
+Drive free space rose from **274.35 GiB to 550.16 GiB**, a gain of **275.81 GiB**.
+The logical total counts every file path. Accounting for hard links and NTFS
+compression gives 275.80 GiB of file storage released. All 2,836 paths were
+verified absent after deletion.
+
+The code, manuscript, run reports, figures and committed measurements remain
+in Git. The [submission supplement](../../suplementary.zip) matches the SHA-256
+in the [packaging verification](../032-2026-09-21-reproduction-handoff/zip-verification.json).
+Mixed-content transfer archives and ignored raw diagnostics were kept locally.
+Re-evaluating a retired checkpoint requires another copy of its weights or
+retraining. The token streams can be rebuilt from the pinned revisions in
+[the data protocol](../../research/DATA.md).
